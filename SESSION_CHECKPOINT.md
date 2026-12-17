@@ -2,7 +2,7 @@
 
 > Léelo **primero** al iniciar cada sesión y actualízalo después de cada incremento relevante (D-021).
 
-**Última actualización:** 2026-12-17 · Sprint **Final Commercial Readiness** terminado (D-033 a D-036). Diseño congelado. La compuerta G1–G8 está cerrada y lo que sigue son acciones del fundador (`docs/OPERATIONS_GUIDE.md`).
+**Última actualización:** 2026-12-17 · La landing está desplegada en Netlify (privada) por el fundador. Error del formulario: causa raíz corregida (D-037, `credentials: same-origin`). ZIP nuevo listo. Compuerta G1–G8 cerrada.
 
 ## Fase actual
 **Fase 0 — Validación comercial.** El gate GO **no** se ha superado: no hay pagos ni datos reales. El juego Flutter sigue pausado (`apps/mobile/PAUSED.md`). No se desarrollan mundos nuevos.
@@ -21,8 +21,8 @@
 Ninguna interrumpida. Se espera al fundador: `docs/OPERATIONS_GUIDE.md`, empezando por el paso 1 (correo del proyecto).
 - **Verificación:** `check.sh` con exit 0: pytest 180, E2E 57/57 y dart 35. Log: `docs/evidence/final-readiness/`.
 
-**Datos del responsable recibidos (2026-12-17):** guardados SOLO en `private/site.config.json` (fuera de git). Build final en `dist/little-mexico-landing-netlify.zip` (reserva desactivada). Dominio `https://playlittlemexico.netlify.app/` ya está en `campaign.json`, URLs y kit de Muse.
-**Pendiente:** que el fundador confirme el texto del aviso (nombre + correo), publique en Netlify y verifique el formulario. Entonces se marcan G2 y G3 en `launch_gate` con fecha y evidencia. Si el subdominio no está disponible: cambiar `site_url` en `private/site.config.json` y `landing.base_url` en `campaign.json`, y regenerar la build, la campaña y el kit.
+**Netlify:** https://playlittlemexico.netlify.app (privado). Responsable visible «playlittlemexico» (`private/site.config.json`, fuera de git). El fundador debe desplegar el ZIP nuevo y confirmar el registro en el panel; con eso se marcan G2 y G3. Si persiste un 401 con la protección activa, probar el sitio público (LAUNCH_GUIDE §5b).
+**Regenerar la build:** `python3 tools/deploy/build_netlify.py --config private/site.config.json && node tools/review/verify_netlify_build.js`
 
 **Al llegar el resumen de Stripe test:** compararlo con `docs/STRIPE_TEST_MODE.md` §3 y marcar G4 en `launch_gate` (con fecha y evidencia).
 

@@ -60,6 +60,14 @@ Decisión: Netlify para hosting y formulario (D-016); dominio en Cloudflare Regi
 - [ ] Vista previa del enlace en Meta: pega la URL en https://developers.facebook.com/tools/debug/ y verifica imagen y título.
 - [ ] Prueba cada URL de anuncio de `MUSE_CAMPAIGN_KIT/03_URLS.csv` (cambia `{DOMINIO}`): el titular cambia según `msg`.
 
+## 5b. Si el formulario muestra «No pudimos registrarte» (D-037)
+- **Causa raíz encontrada:** con el sitio **privado** (protegido), la landing enviaba el formulario sin la cookie de acceso (`credentials: "omit"`). Netlify lo rechazaba con 401 y no se guardaba nada. Se corrigió en el ZIP de 2026-12-17 (`credentials: "same-origin"`).
+- El mensaje ahora muestra el código de error, por ejemplo «(401)» o «(404)»:
+  - **401:** el sitio sigue protegido y el navegador no tiene acceso. Vuelve a entrar con la contraseña o la cuenta, o desactiva la protección.
+  - **404:** Netlify no detectó el formulario en ese despliegue. Revisa Forms → `beta-padres` y vuelve a desplegar.
+- Si aún falla con el sitio privado, haz la prueba con el sitio **público** un momento. Para la campaña tendrá que ser público de todos modos.
+- Revisa también **Forms → beta-padres → Spam**: los envíos marcados como spam no aparecen en «Verified».
+
 ## 6. Operación semanal (≈ 15 min)
 1. **Forms → beta-padres → Download as CSV**. Guarda el archivo **fuera del repositorio** o en `private/` (ignorado por git). Nunca lo subas.
 2. Pasa a `business/analytics/experiment_metrics.csv` **solo totales** por anuncio y día (leads, selecciones de mundos). Nada de correos.

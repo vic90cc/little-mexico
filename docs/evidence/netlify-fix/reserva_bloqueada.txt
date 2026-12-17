@@ -1,0 +1,16 @@
+$ build_netlify.py --enable-reservation   (sin deploy/reservation.config.json)
+falta deploy/reservation.config.json (ver docs/RESERVATIONS_LIVE.md §4)
+
+$ con Payment Link de TEST en build pública
+Reserva NO habilitada:
+  - un Payment Link de modo TEST solo se permite en --preview (nunca en el sitio público)
+
+$ con Payment Link LIVE + fechas, pero términos en BORRADOR
+Reserva NO habilitada:
+  - docs/RESERVATION_TERMS.md sigue en BORRADOR: falta la versión final revisada
+
+$ vista previa (--preview) con Payment Link de TEST
+Listo: <scratch>/r4
+ZIP:   <scratch>/r4
+AVISO: vista previa con datos de ejemplo. No la publiques.
+reservationUrl: "https://buy.stripe.com/test_SYN12345678", reservationLive: true 

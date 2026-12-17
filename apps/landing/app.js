@@ -525,7 +525,9 @@
     if ((TEST || LIVE_READY) && CFG.leadEndpoint) {
       sendErr.hidden = true;
       submitBtn.disabled = true;
-      var opts = { method: "POST", credentials: "omit" };
+      // Mismo origen: el navegador debe enviar la cookie de acceso si el sitio está protegido en Netlify
+      // (con "omit" el POST llegaba sin ella → 401 → «No pudimos registrarte»). No hay cookies propias.
+      var opts = { method: "POST", credentials: "same-origin" };
       if (LIVE) {
         // Netlify Forms: urlencoded con form-name y los mismos nombres que el formulario estático oculto.
         payload.news = false;
@@ -543,7 +545,12 @@
       // Única llamada de red de la landing: modo test (servidor local) o live (Netlify Forms, mismo dominio).
       fetch(CFG.leadEndpoint, opts)
         .then(function (r) { if (!r.ok) throw new Error(String(r.status)); done(); })
-        .catch(function () { sendErr.hidden = false; })
+        .catch(function (e) {
+          // Código visible (p. ej. «401») para diagnosticar sin herramientas; nunca incluye datos de la persona.
+          var code = /^\d{3}$/.test(e && e.message) ? " (" + e.message + ")" : "";
+          sendErr.textContent = I18N[lang].e_send + code;
+          sendErr.hidden = false;
+        })
         .then(function () { submitBtn.disabled = false; });
       return;
     }

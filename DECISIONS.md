@@ -279,3 +279,10 @@ El brief del sprint pedía 3 a 5 años, pero el fundador confirmó **3 a 6** («
 - **Build:** `build_netlify.py --enable-reservation` solo acepta un Payment Link `test_` en `--preview`. Un Payment Link live exige las fechas de A5, de la revisión legal y de la revisión fiscal, y términos sin BORRADOR. Por defecto la reserva sigue apagada.
 - **Honestidad:** con la reserva activa, la landing ya no dice «no cobramos nada»; explica que solo existe la reserva opcional y reembolsable.
 - **Documentos:** `docs/RESERVATIONS_LIVE.md` y `docs/STRIPE_TEST_MODE.md` §3 (prueba real en modo test, distinta de la simulación).
+
+## D-037 · 2026-12-17 · Netlify Forms en sitio privado: causa raíz y medición sin rastreadores
+- **Síntoma:** el formulario `beta-padres` se detectaba, pero cada envío mostraba error y no llegaba al panel.
+- **Causa raíz:** el `fetch` usaba `credentials: "omit"`. Con el sitio privado, el POST salía sin la cookie de acceso y la respuesta era 401. **Corrección:** `same-origin`. El error ahora muestra el código HTTP. Hay pruebas de regresión con un sitio protegido simulado.
+- **Responsable visible:** «playlittlemexico». Los datos del responsable viven solo en `private/site.config.json`, fuera de git.
+- **Medición del embudo:** solo agregados de Meta, Netlify Forms y Stripe, sin píxel ni analítica (`docs/FUNNEL_MEASUREMENT.md`, `tools/analytics/leads_summary.py`). Netlify Analytics (de pago) no se usa sin aprobación.
+- **Pendientes de lanzamiento público:** `docs/LAUNCH_BLOCKERS.md`. Destaca la revisión legal del aviso con un responsable seudónimo.

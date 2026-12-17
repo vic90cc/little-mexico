@@ -12,12 +12,14 @@ const ROOT = path.resolve(__dirname, '../..');
 const OUT = path.join(ROOT, 'dist/netlify-test');  // nunca la carpeta que se publica
 const EVIDENCE = path.join(ROOT, 'docs/evidence/live');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.ttf': 'font/ttf', '.pdf': 'application/pdf', '.png': 'image/png', '.txt': 'text/plain', '.webp': 'image/webp' };
-let browser, server, base, posts = [], configOverride = null;
+let browser, server, base, posts = [], configOverride = null, protectedSite = false;
 
 before(async () => {
   execFileSync('python3', ['tools/deploy/build_netlify.py', '--config', 'tests/fixtures/site.config.test.json', '--out', 'dist/netlify-test'], { cwd: ROOT });
   fs.mkdirSync(EVIDENCE, { recursive: true });
   server = http.createServer((req, res) => {
+    // Sitio privado en Netlify: todo (también el POST del formulario) exige la cookie de acceso.
+    if (protectedSite && !(req.headers.cookie || '').includes('nf_access=1')) { res.writeHead(401); return res.end('Unauthorized'); }
     if (req.method === 'POST' && req.url === '/') {
       let b = ''; req.on('data', (c) => (b += c));
       req.on('end', () => { posts.push({ type: req.headers['content-type'], body: b }); res.writeHead(200, { 'Content-Type': 'text/html' }); res.end('ok'); });
@@ -263,4 +265,41 @@ test('reserva en el sitio publicado (D-036): solo con build habilitada; texto ho
   } finally {
     configOverride = null;
   }
+});
+
+
+test('regresión: en un sitio PRIVADO de Netlify el envío lleva la cookie de acceso (causa raíz del error 401)', async () => {
+  protectedSite = true; posts = [];
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await ctx.addCookies([{ name: 'nf_access', value: '1', url: base }]);
+  try {
+    for (const lang of ['es', 'en']) {
+      const page = await ctx.newPage();
+      await page.goto(`${base}/?lang=${lang}&utm_content=LA14-B-reel`);
+      await page.fill('#email', `privado-${lang}@example.com`);
+      await page.check('#adult'); await page.check('#privacy');
+      await page.click('#submit');
+      await page.waitForSelector('#ok-p', { state: 'visible' });
+      assert.equal(await page.isHidden('#send-err'), true, lang);
+      await page.close();
+    }
+    assert.equal(posts.length, 2);
+    assert.match(posts[1].body, /utm_content=LA14-B-reel/);
+  } finally { protectedSite = false; await ctx.close(); }
+});
+
+test('si Netlify rechaza el envío, el mensaje de error muestra el código (sin datos de la persona)', async () => {
+  protectedSite = true;
+  const ctx = await browser.newContext();   // sin cookie de acceso → 401 en todo; se carga la página con la cookie y luego se borra
+  await ctx.addCookies([{ name: 'nf_access', value: '1', url: base }]);
+  const page = await ctx.newPage();
+  await page.goto(`${base}/?lang=en`);
+  await ctx.clearCookies();
+  await page.fill('#email', 'x@example.com'); await page.check('#adult'); await page.check('#privacy');
+  await page.click('#submit');
+  await page.waitForSelector('#send-err', { state: 'visible' });
+  const t = await page.textContent('#send-err');
+  assert.match(t, /couldn't sign you up.*\(401\)/);
+  assert.doesNotMatch(t, /@/);
+  protectedSite = false; await ctx.close();
 });

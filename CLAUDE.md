@@ -78,7 +78,9 @@ python3 business/muse/validate.py <archivos>
 python3 tools/campaign/build_campaign.py [--check|--gate]  # LA14: campaign.json = fuente única (D-035) → CONFIG.md, ADS.md, calendario, CSVs; --gate = compuerta G1–G8
 node tools/video/render.js                     # los 13 videos (A1, B1, A2, B2 + Reels LA14-A/B/C en bilingüe, ES y EN; D-030) → content/video/ (Playwright + ffmpeg)
 node tools/art/build_ad_stills.js              # imágenes fijas de anuncios → content/ads/ y og.png
-python3 tools/deploy/build_netlify.py [--preview] [--enable-reservation]  # dist/netlify/ (deploy/site.config.json; reserva solo con A5, D-036)
+python3 tools/deploy/build_netlify.py --config private/site.config.json [--enable-reservation]  # build REAL (datos del responsable fuera de git; reserva solo con A5, D-036)
+node tools/review/verify_netlify_build.js       # verifica dist/netlify como sitio privado de Netlify: 54 comprobaciones (D-037)
+python3 tools/analytics/leads_summary.py private/netlify/beta-padres.csv --known private/known.txt  # registros agregados, sin correos
 python3 tools/review/build_review_zip.py        # dist/Little_Mexico_Prelaunch_Review_v2.zip (auditoría externa; escanea secretos y correos)
 node tools/review/capture_landing.js           # 8 capturas ES/EN · escritorio/móvil → docs/evidence/prelaunch/
 node tools/landing/measure_mobile.js           # mediciones del layout móvil (CRO, D-029)
