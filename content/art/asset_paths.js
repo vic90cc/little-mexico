@@ -1,6 +1,7 @@
 // GENERADO por tools/art/assets.py desde asset_manifest.json. No editar a mano.
 window.ASSET_PATHS = {
  "brand.favicon": "content/art/final/brand/brand.favicon.png",
+ "brand.logo.horizontal": "content/art/final/brand/brand.logo.horizontal.png",
  "character.milo.main": "content/art/final/characters/character.milo.main.png",
  "screen.build_house": "content/art/final/screens/screen.build_house.png",
  "screen.color_houses": "content/art/final/screens/screen.color_houses.png",
@@ -22,17 +23,17 @@ window.ASSET_PATHS = {
  "vocab.sol": "content/art/final/vocab/vocab.sol.png",
  "vocab.taco": "content/art/final/vocab/vocab.taco.png",
  "vocab.tortuga": "content/art/final/vocab/vocab.tortuga.png",
- "world.day_of_the_dead.icon": "content/art/vocab/flor.svg",
- "world.enchanted_caribbean.icon": "content/art/vocab/tortuga.svg",
- "world.first_spanish_words.icon": "content/art/vocab/sol.svg",
- "world.grandparents_games.icon": "content/art/vocab/globo.svg",
- "world.little_artisans.icon": "content/art/vocab/maceta.svg",
- "world.little_market.icon": "content/art/vocab/aguacate.svg",
- "world.magical_posadas.icon": "content/art/vocab/pinata.svg",
+ "world.day_of_the_dead.icon": "content/art/final/worlds/world.day_of_the_dead.icon.png",
+ "world.enchanted_caribbean.icon": "content/art/final/worlds/world.enchanted_caribbean.icon.png",
+ "world.first_spanish_words.icon": "content/art/final/worlds/world.first_spanish_words.icon.png",
+ "world.grandparents_games.icon": "content/art/final/worlds/world.grandparents_games.icon.png",
+ "world.little_artisans.icon": "content/art/final/worlds/world.little_artisans.icon.png",
+ "world.little_market.icon": "content/art/final/worlds/world.little_market.icon.png",
+ "world.magical_posadas.icon": "content/art/final/worlds/world.magical_posadas.icon.png",
  "world.magical_village.icon": "content/art/final/worlds/world.magical_village.icon.png",
- "world.maya_jungle.icon": "content/art/vocab/arbol.svg",
+ "world.maya_jungle.icon": "content/art/final/worlds/world.maya_jungle.icon.png",
  "world.mexican_kitchen.icon": "content/art/final/worlds/world.mexican_kitchen.icon.png",
- "world.mexico_sings_dances.icon": "content/art/vocab/corazon.svg",
- "world.monarch_forest.icon": "content/art/vocab/mariposa.svg",
- "world.xochimilco.icon": "content/art/vocab/ajolote.svg"
+ "world.mexico_sings_dances.icon": "content/art/final/worlds/world.mexico_sings_dances.icon.png",
+ "world.monarch_forest.icon": "content/art/final/worlds/world.monarch_forest.icon.png",
+ "world.xochimilco.icon": "content/art/final/worlds/world.xochimilco.icon.png"
 };

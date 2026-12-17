@@ -1,0 +1,22 @@
+## Art Pack 3.0 (dry-run)
+11 archivos reconocidos; 0 errores
+Validación OK (sin cambios). Repite con --apply para integrarlo.
+
+## Art Pack 4.0 completo (dry-run)
+AVISO: 11 slots requeridos seguirán con placeholder: world.first_spanish_words.icon, world.grandparents_games.icon, world.xochimilco.icon, world.day_of_the_dead.icon, world.magical_posadas.icon, world.little_artisans.icon, world.maya_jungle.icon, world.monarch_forest.icon, world.mexico_sings_dances.icon, world.little_market.icon, world.enchanted_caribbean.icon
+ERROR: brand.app_icon.png: pesa 1575 KB; máximo 1500 KB
+2 archivos reconocidos; 1 errores
+Art Pack RECHAZADO: no se cambió nada.
+
+## Art Pack 4.0 sin brand.app_icon (dry-run)
+AVISO: 11 slots requeridos seguirán con placeholder: world.first_spanish_words.icon, world.grandparents_games.icon, world.xochimilco.icon, world.day_of_the_dead.icon, world.magical_posadas.icon, world.little_artisans.icon, world.maya_jungle.icon, world.monarch_forest.icon, world.mexico_sings_dances.icon, world.little_market.icon, world.enchanted_caribbean.icon
+1 archivos reconocidos; 0 errores
+Validación OK (sin cambios). Repite con --apply para integrarlo.
+
+## --apply 3.0
+11 archivos reconocidos; 0 errores
+Integrados 11 recursos. Siguiente: python3 tools/landing/build_catalog_js.py && python3 tools/lead_magnet/build_loteria.py && node tools/lead_magnet/print_pdf.js && node tools/art/build_ad_stills.js && node tools/video/render.js && bash scripts/check.sh
+
+## --apply 4.0 (solo logotipo)
+1 archivos reconocidos; 0 errores
+Integrados 1 recursos. Siguiente: python3 tools/landing/build_catalog_js.py && python3 tools/lead_magnet/build_loteria.py && node tools/lead_magnet/print_pdf.js && node tools/art/build_ad_stills.js && node tools/video/render.js && bash scripts/check.sh

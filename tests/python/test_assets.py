@@ -198,9 +198,14 @@ def test_no_hardcoded_art_paths_in_code():
 # ---------- validación del Art Pack ----------
 
 def test_valid_pack_passes_and_reports_missing_required(tmp_path):
+    # Desde el Art Pack 3.0 los 35 requeridos son finales: simulamos uno pendiente en una copia.
+    m = json.loads(json.dumps(M))
+    for s in m["slots"]:
+        if s["id"] == "world.xochimilco.icon":
+            s["status"] = "placeholder"
     pack = make_pack(tmp_path, {"vocab.sol.png": png(1024, 1024), "screen.map.svg": SVG_OK,
                                 "README.md": "notas"})
-    r = assets.validate_pack(pack, M)
+    r = assets.validate_pack(pack, m)
     assert r["ok"], r["errors"]
     assert set(r["files"]) == {"vocab.sol", "screen.map"}
     assert "world.xochimilco.icon" in r["missing_required"]
@@ -260,7 +265,7 @@ def test_apply_integrates_pack_and_updates_derived_files(tmp_path):
     reg = assets.slots(m)
     assert reg["vocab.sol"]["file"] == "content/art/final/vocab/vocab.sol.png"
     assert reg["vocab.sol"]["status"] == "final" and reg["vocab.sol"]["placeholder_file"] == "content/art/vocab/sol.svg"
-    assert reg["world.xochimilco.icon"]["status"] == "placeholder"
+    assert reg["brand.app_icon"]["status"] == "missing", "un slot no incluido en el paquete no cambia"
     assert (repo / "content/art/vocab/sol.svg").is_file(), "el placeholder se conserva"
     data = (repo / "content/art/final/vocab/vocab.sol.png").read_bytes()
     assert assets.png_info(data)["metadata"] == [] and b"someone" not in data

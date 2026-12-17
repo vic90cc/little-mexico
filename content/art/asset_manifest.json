@@ -69,8 +69,8 @@
     "es": "Logotipo horizontal «Little México» con Milo",
     "en": "Horizontal logo «Little México» with Milo"
    },
-   "file": null,
-   "status": "missing",
+   "file": "content/art/final/brand/brand.logo.horizontal.png",
+   "status": "final",
    "required": false,
    "spec": {
     "formats": [
@@ -86,7 +86,8 @@
    },
    "consumers": [
     "futuro: landing, anuncios"
-   ]
+   ],
+   "pack_version": "4.0"
   },
   {
    "id": "brand.app_icon",
@@ -1005,8 +1006,8 @@
     "es": "Ícono del mundo «Mis primeras palabras en español»",
     "en": "World icon «My First Spanish Words»"
    },
-   "file": "content/art/vocab/sol.svg",
-   "status": "placeholder",
+   "file": "content/art/final/worlds/world.first_spanish_words.icon.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -1024,7 +1025,9 @@
     "landing",
     "parent_store",
     "ads"
-   ]
+   ],
+   "placeholder_file": "content/art/vocab/sol.svg",
+   "pack_version": "3.0"
   },
   {
    "id": "world.grandparents_games.icon",
@@ -1033,8 +1036,8 @@
     "es": "Ícono del mundo «Juegos de mis abuelitos»",
     "en": "World icon «My Grandparents' Games»"
    },
-   "file": "content/art/vocab/globo.svg",
-   "status": "placeholder",
+   "file": "content/art/final/worlds/world.grandparents_games.icon.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -1052,7 +1055,9 @@
     "landing",
     "parent_store",
     "ads"
-   ]
+   ],
+   "placeholder_file": "content/art/vocab/globo.svg",
+   "pack_version": "3.0"
   },
   {
    "id": "world.xochimilco.icon",
@@ -1061,8 +1066,8 @@
     "es": "Ícono del mundo «Aventura en Xochimilco»",
     "en": "World icon «Xochimilco Adventure»"
    },
-   "file": "content/art/vocab/ajolote.svg",
-   "status": "placeholder",
+   "file": "content/art/final/worlds/world.xochimilco.icon.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -1080,7 +1085,9 @@
     "landing",
     "parent_store",
     "ads"
-   ]
+   ],
+   "placeholder_file": "content/art/vocab/ajolote.svg",
+   "pack_version": "3.0"
   },
   {
    "id": "world.day_of_the_dead.icon",
@@ -1089,8 +1096,8 @@
     "es": "Ícono del mundo «Día de Muertos»",
     "en": "World icon «Day of the Dead»"
    },
-   "file": "content/art/vocab/flor.svg",
-   "status": "placeholder",
+   "file": "content/art/final/worlds/world.day_of_the_dead.icon.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -1108,7 +1115,9 @@
     "landing",
     "parent_store",
     "ads"
-   ]
+   ],
+   "placeholder_file": "content/art/vocab/flor.svg",
+   "pack_version": "3.0"
   },
   {
    "id": "world.magical_posadas.icon",
@@ -1117,8 +1126,8 @@
     "es": "Ícono del mundo «Posadas mágicas»",
     "en": "World icon «Magical Posadas»"
    },
-   "file": "content/art/vocab/pinata.svg",
-   "status": "placeholder",
+   "file": "content/art/final/worlds/world.magical_posadas.icon.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -1136,7 +1145,9 @@
     "landing",
     "parent_store",
     "ads"
-   ]
+   ],
+   "placeholder_file": "content/art/vocab/pinata.svg",
+   "pack_version": "3.0"
   },
   {
    "id": "world.little_artisans.icon",
@@ -1145,8 +1156,8 @@
     "es": "Ícono del mundo «Taller de pequeños artesanos»",
     "en": "World icon «Little Artisans Workshop»"
    },
-   "file": "content/art/vocab/maceta.svg",
-   "status": "placeholder",
+   "file": "content/art/final/worlds/world.little_artisans.icon.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -1164,7 +1175,9 @@
     "landing",
     "parent_store",
     "ads"
-   ]
+   ],
+   "placeholder_file": "content/art/vocab/maceta.svg",
+   "pack_version": "3.0"
   },
   {
    "id": "world.maya_jungle.icon",
@@ -1173,8 +1186,8 @@
     "es": "Ícono del mundo «Secretos de la selva maya»",
     "en": "World icon «Secrets of the Maya Jungle»"
    },
-   "file": "content/art/vocab/arbol.svg",
-   "status": "placeholder",
+   "file": "content/art/final/worlds/world.maya_jungle.icon.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -1192,7 +1205,9 @@
     "landing",
     "parent_store",
     "ads"
-   ]
+   ],
+   "placeholder_file": "content/art/vocab/arbol.svg",
+   "pack_version": "3.0"
   },
   {
    "id": "world.monarch_forest.icon",
@@ -1201,8 +1216,8 @@
     "es": "Ícono del mundo «El bosque de las monarcas»",
     "en": "World icon «The Monarch Forest»"
    },
-   "file": "content/art/vocab/mariposa.svg",
-   "status": "placeholder",
+   "file": "content/art/final/worlds/world.monarch_forest.icon.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -1220,7 +1235,9 @@
     "landing",
     "parent_store",
     "ads"
-   ]
+   ],
+   "placeholder_file": "content/art/vocab/mariposa.svg",
+   "pack_version": "3.0"
   },
   {
    "id": "world.mexico_sings_dances.icon",
@@ -1229,8 +1246,8 @@
     "es": "Ícono del mundo «México canta y baila»",
     "en": "World icon «Mexico Sings and Dances»"
    },
-   "file": "content/art/vocab/corazon.svg",
-   "status": "placeholder",
+   "file": "content/art/final/worlds/world.mexico_sings_dances.icon.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -1248,7 +1265,9 @@
     "landing",
     "parent_store",
     "ads"
-   ]
+   ],
+   "placeholder_file": "content/art/vocab/corazon.svg",
+   "pack_version": "3.0"
   },
   {
    "id": "world.little_market.icon",
@@ -1257,8 +1276,8 @@
     "es": "Ícono del mundo «Mi pequeño mercadito»",
     "en": "World icon «My Little Market»"
    },
-   "file": "content/art/vocab/aguacate.svg",
-   "status": "placeholder",
+   "file": "content/art/final/worlds/world.little_market.icon.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -1276,7 +1295,9 @@
     "landing",
     "parent_store",
     "ads"
-   ]
+   ],
+   "placeholder_file": "content/art/vocab/aguacate.svg",
+   "pack_version": "3.0"
   },
   {
    "id": "world.enchanted_caribbean.icon",
@@ -1285,8 +1306,8 @@
     "es": "Ícono del mundo «El Caribe encantado»",
     "en": "World icon «The Enchanted Caribbean»"
    },
-   "file": "content/art/vocab/tortuga.svg",
-   "status": "placeholder",
+   "file": "content/art/final/worlds/world.enchanted_caribbean.icon.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -1304,7 +1325,9 @@
     "landing",
     "parent_store",
     "ads"
-   ]
+   ],
+   "placeholder_file": "content/art/vocab/tortuga.svg",
+   "pack_version": "3.0"
   }
  ],
  "art_packs": [
@@ -1346,6 +1369,34 @@
     "vocab.sol",
     "vocab.taco",
     "vocab.tortuga"
+   ]
+  },
+  {
+   "pack_version": "3.0",
+   "created": "2026-12-17",
+   "tool": "ChatGPT (generación de imágenes; encuadre y compresión técnica de PNG)",
+   "rights_note": "Arte generado para Little México sin intención de imitar marcas ni personajes de terceros. Dirección general de arte aprobada por el fundador; estos 11 diseños individuales, revisión cultural y confirmación de derechos de uso comercial todavía requieren aprobación antes de aplicar o publicar.",
+   "slots": [
+    "world.day_of_the_dead.icon",
+    "world.enchanted_caribbean.icon",
+    "world.first_spanish_words.icon",
+    "world.grandparents_games.icon",
+    "world.little_artisans.icon",
+    "world.little_market.icon",
+    "world.magical_posadas.icon",
+    "world.maya_jungle.icon",
+    "world.mexico_sings_dances.icon",
+    "world.monarch_forest.icon",
+    "world.xochimilco.icon"
+   ]
+  },
+  {
+   "pack_version": "4.0",
+   "created": "2026-12-17",
+   "tool": "ChatGPT (generación de imágenes y preparación técnica de PNG)",
+   "rights_note": "Arte generado para Little México, sin intención de imitar marcas ni personajes de terceros; los diseños y disponibilidad de la marca Little México están sujetos a aprobación del fundador y revisión de derechos antes de publicar.",
+   "slots": [
+    "brand.logo.horizontal"
    ]
   }
  ]

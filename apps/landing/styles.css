@@ -30,6 +30,8 @@ a { color: var(--rosa-dk); }
 .top { display: flex; align-items: center; gap: 12px; padding: 12px clamp(16px, 4vw, 48px); flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--tinta); font-size: 1.6rem; }
 .brand b { color: var(--rosa); }
+.brand .logo { display: block; width: 200px; height: auto; } /* logotipo aprobado (Art Pack 4.0) */
+@media (max-width: 420px) { .brand .logo { width: 168px; } }
 .badge { background: var(--morado); color: #fff; font-weight: 800; font-size: .8rem; padding: 4px 12px; border-radius: 99px; letter-spacing: .02em; }
 .lang { margin-left: auto; display: flex; gap: 4px; background: #fff; border-radius: 99px; padding: 4px; box-shadow: var(--shadow); }
 .lang button { border: 0; background: transparent; font: 800 .95rem "Nunito", sans-serif; padding: 8px 14px; border-radius: 99px; cursor: pointer; color: var(--tinta); min-height: 40px; }

@@ -128,7 +128,7 @@ window.CATALOG = {
     "cultural": "pending",
     "pedagogical": "pending"
    },
-   "art": "assets/art/vocab/sol.svg"
+   "art": "assets/art/web/world.first_spanish_words.icon-128-bce26592e0.webp"
   },
   {
    "world_id": "grandparents_games",
@@ -161,7 +161,7 @@ window.CATALOG = {
     "cultural": "pending",
     "pedagogical": "pending"
    },
-   "art": "assets/art/vocab/globo.svg"
+   "art": "assets/art/web/world.grandparents_games.icon-128-071d0fe5a1.webp"
   },
   {
    "world_id": "xochimilco",
@@ -194,7 +194,7 @@ window.CATALOG = {
     "cultural": "pending",
     "pedagogical": "pending"
    },
-   "art": "assets/art/vocab/ajolote.svg"
+   "art": "assets/art/web/world.xochimilco.icon-128-7835559baf.webp"
   },
   {
    "world_id": "day_of_the_dead",
@@ -227,7 +227,7 @@ window.CATALOG = {
     "cultural": "pending",
     "pedagogical": "pending"
    },
-   "art": "assets/art/vocab/flor.svg"
+   "art": "assets/art/web/world.day_of_the_dead.icon-128-0014698aaa.webp"
   },
   {
    "world_id": "magical_posadas",
@@ -260,7 +260,7 @@ window.CATALOG = {
     "cultural": "pending",
     "pedagogical": "pending"
    },
-   "art": "assets/art/vocab/pinata.svg"
+   "art": "assets/art/web/world.magical_posadas.icon-128-75b9a32c68.webp"
   },
   {
    "world_id": "little_artisans",
@@ -293,7 +293,7 @@ window.CATALOG = {
     "cultural": "pending",
     "pedagogical": "pending"
    },
-   "art": "assets/art/vocab/maceta.svg"
+   "art": "assets/art/web/world.little_artisans.icon-128-b8d06176b4.webp"
   },
   {
    "world_id": "maya_jungle",
@@ -326,7 +326,7 @@ window.CATALOG = {
     "cultural": "pending",
     "pedagogical": "pending"
    },
-   "art": "assets/art/vocab/arbol.svg"
+   "art": "assets/art/web/world.maya_jungle.icon-128-84b9632802.webp"
   },
   {
    "world_id": "monarch_forest",
@@ -359,7 +359,7 @@ window.CATALOG = {
     "cultural": "pending",
     "pedagogical": "pending"
    },
-   "art": "assets/art/vocab/mariposa.svg"
+   "art": "assets/art/web/world.monarch_forest.icon-128-f2e7dc378c.webp"
   },
   {
    "world_id": "mexico_sings_dances",
@@ -392,7 +392,7 @@ window.CATALOG = {
     "cultural": "pending",
     "pedagogical": "pending"
    },
-   "art": "assets/art/vocab/corazon.svg"
+   "art": "assets/art/web/world.mexico_sings_dances.icon-128-6cc2507562.webp"
   },
   {
    "world_id": "little_market",
@@ -425,7 +425,7 @@ window.CATALOG = {
     "cultural": "pending",
     "pedagogical": "pending"
    },
-   "art": "assets/art/vocab/aguacate.svg"
+   "art": "assets/art/web/world.little_market.icon-128-b13205db63.webp"
   },
   {
    "world_id": "enchanted_caribbean",
@@ -458,7 +458,7 @@ window.CATALOG = {
     "cultural": "pending",
     "pedagogical": "pending"
    },
-   "art": "assets/art/vocab/tortuga.svg"
+   "art": "assets/art/web/world.enchanted_caribbean.icon-128-c43b2f7469.webp"
   }
  ],
  "products": [
