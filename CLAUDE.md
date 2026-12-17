@@ -99,7 +99,7 @@ python3 tools/test_server/server.py            # MODO PRUEBA local (formulario y
 - `apps/landing/config.js` permanece en `demo` dentro del repositorio; el modo `test` solo lo inyecta el servidor local; el modo `live` solo lo genera `tools/deploy/build_netlify.py` en `dist/` (ignorado por git) con los datos del fundador (D-017). Publicar es acción del fundador.
 - **Arte (D-022):** el arte definitivo viene de fuera (ChatGPT, Little México Art Pack). No se rediseña arte aquí. El código referencia arte **solo por `asset_id`** del manifiesto, nunca por ruta. Para un slot nuevo, agrega una entrada al manifiesto con su `spec` y documéntala en docs/ART_PACK_SPEC.md.
 - Datos sintéticos solo en `tests/fixtures/`, con ids `SYN-`.
-- Commits pequeños y descriptivos, sin datos personales ni secretos (`.env` está en .gitignore). Repositorio remoto: `vic90cc/radar-competitivo-ai-saas-de-inteligencia-competitiva` (rama `main`). El fundador autorizó guardar ahí el trabajo de la sesión.
+- Commits pequeños y descriptivos, sin datos personales ni secretos (`.env` está en .gitignore). Repositorio remoto: **`vic90cc/little-mexico` (PÚBLICO)**, rama `main`; el fundador autorizó subir ahí el trabajo. Al ser público, revisa antes de cada push que no haya correos, nombres personales ni secretos (`git log -p | grep -i gmail`). El repositorio anterior (`radar-competitivo-…`, privado) es solo respaldo histórico.
 
 ## Definition of Done (Fase 0)
 Un entregable está terminado cuando:

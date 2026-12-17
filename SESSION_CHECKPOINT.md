@@ -8,7 +8,7 @@
 **Fase 0 — Validación comercial.** El gate GO **no** se ha superado: no hay pagos ni datos reales. El juego Flutter sigue pausado (`apps/mobile/PAUSED.md`). No se desarrollan mundos nuevos.
 
 ## Último checkpoint funcional
-- **Repositorio:** `vic90cc/radar-competitivo-ai-saas-de-inteligencia-competitiva`, rama `main`, en `/home/user/radar-competitivo-ai-saas-de-inteligencia-competitiva`.
+- **Repositorio:** `vic90cc/little-mexico` (**público**), rama `main`. Copia local de trabajo: `/home/user/radar-competitivo-ai-saas-de-inteligencia-competitiva` (remoto `origin` = little-mexico; `radar-old` = respaldo privado anterior). El historial se reescribió el 2026-12-17 para quitar un commit con un correo personal, así que los hashes citados en documentos anteriores a esa fecha ya no coinciden.
 - **Commit:** el último de `main` («Prelaunch Readiness…»), ya subido.
 - **Verificación:** `PATH=/opt/flutter/bin:$PATH bash scripts/check.sh` con exit 0:
   - pytest 169;
