@@ -8,7 +8,7 @@ Little México (nombre de trabajo; marca pendiente) es un parque cultural mexica
 **Modelo comercial (v2, D-011):** un mundo gratis + mundos y paquetes de **pago único**; sin suscripción obligatoria, anuncios ni monedas virtuales. Regla: `.claude/rules/monetization.md`.
 
 **Contexto estratégico vigente (Recovery V3.1, 2026-12-17):**
-- **Público:** niños de 2 a 6 años, inicialmente de 3 a 5. El personaje principal es Milo, un ajolote rosa.
+- **Público:** niños de 2 a 6 años; las actividades se diseñan para 3 a 5 y la landing y los anuncios dicen «3 a 6 años» (D-027). El personaje principal es Milo, un ajolote rosa.
 - **Mercados:** EUA es el principal, con piloto aprobado en Los Ángeles; México es el secundario.
 - **Mundos:** *Mi pueblito mágico* es el mundo gratuito. *La cocina de la abuela* es el primer candidato premium, sujeto a validación.
 - **Precios EUA (hipótesis, en `catalog.json`):** 1 mundo US$4.99 · 2 por US$8.99 · 3 por US$12.99 · 6 por US$22.99 · 12 por US$39.99.

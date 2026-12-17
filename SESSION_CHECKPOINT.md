@@ -15,7 +15,7 @@
 - **Verificación:** `bash scripts/check.sh` con exit 0: pytest 149, E2E 49/49; `dart analyze` sin hallazgos y `dart test` 35 (con `PATH=/opt/flutter/bin:$PATH`). Evidencia: `docs/evidence/la14/` y `docs/evidence/art-pack-v3-v4/`.
 
 ## Tarea en ejecución
-Ninguna interrumpida. **El experimento LA14 está listo para aprobar:** 6 anuncios, 3 Reels, 14 días orgánicos y el plan. Se esperan la aprobación de A1–A3 y la decisión sobre la edad que se anuncia (3–6 o 3–5).
+Ninguna interrumpida. **El experimento LA14 está listo para aprobar:** 6 anuncios, 3 Reels, 14 días orgánicos y el plan. Se espera la aprobación de A1–A3. La edad ya está decidida: 3 a 6 años (D-027). El ZIP de auditoría se envió a ChatGPT y estamos esperando su respuesta.
 
 ## Paquete de auditoría (después de LA14)
 - `tools/review/build_review_zip.py` → `dist/Little_Mexico_Prelaunch_Review.zip`. Las fuentes nuevas están en `docs/review/` (README, ESTADO_FORMULARIO_Y_RESERVA y BLOQUEOS_Y_APROBACIONES); las capturas y el log, en `docs/evidence/prelaunch/`.
@@ -87,6 +87,7 @@ Ninguna interrumpida. **El experimento LA14 está listo para aprobar:** 6 anunci
 | D-022 | Arte definitivo externo (ChatGPT); recursos por asset_id. Art Pack 1.0 integrado (Milo oficial aprobado por el fundador) |
 | D-024 | Variantes web ligeras del arte en la landing (ART-6) |
 | D-025 | Experimento LA14 **listo para aprobar** (sustituye la propuesta D-019): 3 ángulos × $172 MXN, ≤ $600 con IVA |
+| D-027 | Edad anunciada: 3 a 6 años (catálogo sin cambios) |
 | D-026 | Art Packs 3.0 y 4.0: 35/35 requeridos finales y logotipo; `brand.app_icon` pendiente por peso |
 | D-023 | Vocabulario de la lotería: nopal, pirámide, flor = dalia, casa colonial; cempasúchil reservado para Día de Muertos. Art Pack 2.0 integrado |
 
@@ -102,7 +103,7 @@ Ninguna interrumpida. **El experimento LA14 está listo para aprobar:** 6 anunci
 1. A8, búsqueda de marca.
 2. A2: responsable y correo del aviso.
 3. A1: dominio (opcional, con gasto) y publicación en Netlify.
-4. Aprobar el plan LA14 (D-025), decidir la edad anunciada (3–6 o 3–5) y entregar el kit a Muse.
+4. Aprobar el plan LA14 (D-025) y entregar el kit a Muse.
 5. A3: Meta Ads, ≤ $600 MXN con IVA.
 6. A6: revisión cultural y de derechos. Del Art Pack 2.0 faltan sol, luna, estrella, corazón, maceta, ajolote, aguacate y tortuga.
 7. A5: reserva de US$5, más adelante.
@@ -112,5 +113,5 @@ Ninguna interrumpida. **El experimento LA14 está listo para aprobar:** 6 anunci
   1. `python3 tools/deploy/build_netlify.py` y entregar el ZIP para Netlify Drop;
   2. con la URL publicada, sustituir `{DOMINIO}` en `campaign.json` → `landing.base_url`;
   3. `python3 tools/campaign/build_campaign.py`, `bash scripts/check.sh`, commit y push.
-- **Si decide anunciar 3–6 años:** cambiar el texto de edad en la landing (ES/EN) y sus pruebas.
+- **Si llega la respuesta de la auditoría de ChatGPT:** revisarla punto por punto contra el código, como se hizo con la de Muse (`business/muse/reports/`). Corregir lo verificable sin aprobación y listar lo que sí la requiere.
 - **Si llega un `brand.app_icon` ≤ 1500 KB:** `python3 tools/art/assets.py import <zip>`, después `--apply`.

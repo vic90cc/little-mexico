@@ -182,3 +182,12 @@ Formato: ID · fecha · decisión · alternativas · razón · evidencia · apro
 - **4.0:** se integró `brand.logo.horizontal`, que ahora aparece en el encabezado de la landing, los anuncios y los videos.
 - **`brand.app_icon` rechazado:** pesa 1575 KB y el máximo de la especificación es 1500 KB. La recompresión sin pérdida no lo bajó del límite y el límite **no se relajó**. Hay que pedir a ChatGPT una versión que cumpla. Es opcional en la fase 0.
 - **Paquetes v1_4 y v2 reenviados:** idénticos a los ya integrados; no se hizo nada.
+
+## D-027 · 2026-12-17 · Edad anunciada: 3 a 6 años
+- **Decisión (del fundador):** la landing, los anuncios y el kit de Muse dicen «3 a 6 años» («ages 3 to 6»). Así se corrige la incongruencia con LA14, donde la landing decía 3–5.
+- **Cambios:**
+  - textos de la landing: eyebrow ES/EN, meta description y el lead del mensaje `edu`;
+  - videos A1/B1 regenerados;
+  - ficha de producto del kit de Muse;
+  - prueba `test_ad_age_range_matches_landing_d027`.
+- **Sin cambios:** `catalog.json` (`age_range: "3-5"` es la edad de **diseño** de las actividades, no se muestra al público y el fundador pidió no tocar el catálogo), precios y compras. La edad de diseño sigue siendo «inicialmente 3 a 5» dentro del público de 2 a 6 años.

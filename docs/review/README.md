@@ -6,7 +6,7 @@
 > **Etiquetas:** HECHO (verificado en el repositorio) · HIPÓTESIS (por medir) · PENDIENTE (requiere al fundador).
 
 ## Qué es
-- **Producto:** Little México (nombre de trabajo) es el **concepto** de una app infantil sobre cultura mexicana y primeras palabras en español, para niños de 3 a 5 años (hasta 6). Su guía es Milo, un ajolote rosa.
+- **Producto:** Little México (nombre de trabajo) es el **concepto** de una app infantil sobre cultura mexicana y primeras palabras en español, para niños de 3 a 6 años. Su guía es Milo, un ajolote rosa.
 - **Comprador:** una persona adulta. Mercado principal: Los Ángeles (EUA); México es el secundario.
 - **Modelo previsto:** un mundo gratis y mundos de **pago único** (US$4.99, hipótesis), sin anuncios ni suscripción.
 - **La app no existe todavía.** La fase actual valida si hay adultos dispuestos a registrarse, reservar o pagar.
@@ -58,7 +58,7 @@
 ## Limitaciones que el auditor debe conocer
 - **Arte:** se generó con IA (ChatGPT) siguiendo una especificación propia. La revisión cultural y de derechos está **pendiente** para parte del arte.
 - **Imágenes de la landing:** son **conceptos ilustrados**, no capturas de un juego que funcione. La landing lo dice.
-- **Edades:** los anuncios de LA14 dicen 3–6 años y la landing 3–5. Está pendiente que el fundador decida.
+- **Edades:** los anuncios y la landing dicen 3 a 6 años (D-027). Las actividades se diseñan para 3 a 5.
 - **Sin cifras de mercado:** no hay métricas reales, ventas, testimonios ni registros. Todas las cifras de mercado y de CPC/CTR son **hipótesis**.
 - **Sin verificar:** las políticas de Meta, las categorías de segmentación de padres, el IVA de la cuenta y la disponibilidad de la marca.
 - **Sin revisión legal:** el cumplimiento de COPPA, LFPDPPP y las reglas de las tiendas no se ha declarado.

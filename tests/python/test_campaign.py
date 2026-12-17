@@ -2,6 +2,7 @@
 import copy
 import importlib.util
 import json
+import re
 import pathlib
 
 import pytest
@@ -103,3 +104,12 @@ def test_organic_captions_get_the_disclaimer_and_hashtags():
     for p in C["organic"]:
         cap = bc.full_caption(C, p)
         assert "App en desarrollo" in cap and "In development" in cap and "#LittleMexico" in cap
+
+
+def test_ad_age_range_matches_landing_d027():
+    """D-027: los anuncios y la landing anuncian la misma edad (3 a 6 años)."""
+    app = (ROOT / "apps/landing/app.js").read_text(encoding="utf-8")
+    assert "peques de 3 a 6 años" in app and "ages 3 to 6" in app
+    texts = json.dumps(C["ads"], ensure_ascii=False)
+    assert "3–5" not in texts and "3 a 5" not in texts
+    assert "3–6" in texts or "3 a 6" in texts

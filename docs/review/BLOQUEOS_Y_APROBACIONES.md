@@ -5,7 +5,7 @@
 ## Aprobaciones (orden recomendado)
 | # | Id | Acción | Costo / riesgo | Desbloquea | Estado |
 |---|---|---|---|---|---|
-| 1 | — | Revisar y aprobar el plan LA14 (anuncios, Reels y calendario) y **decidir la edad que se anuncia**: los anuncios dicen 3–6, la landing 3–5 | $0 | LA14 | ⏳ |
+| 1 | — | Revisar y aprobar el plan LA14 (anuncios, Reels y calendario); la edad ya está decidida: 3 a 6 años (D-027) | $0 | LA14 | ⏳ |
 | 2 | A8 | Búsqueda de marca «Little México» (USPTO, IMPI, tiendas, dominios) | $0 (o consulta legal) | Usar el nombre en anuncios | ⏳ |
 | 3 | A2 | Responsable y correo de contacto del aviso de privacidad. Activar Netlify Forms | Captación de datos de adultos | Formulario real | ⏳ |
 | 4 | A1 | Publicar la landing en Netlify. Dominio opcional | $0 (dominio ≈ US$10–11/año, ESTIMACIÓN) | URL de los anuncios | ⏳ |

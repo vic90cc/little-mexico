@@ -59,7 +59,7 @@ Presupuesto de tiempo del fundador: 4 h/semana. Gasto acumulado: $0 de $5,000 MX
 | 7 | Producir los videos de concepto A1 (raíces) y B1 (español) desde los SVG | C | — | MP4 de 15 y 20 s, rótulo «concepto», sin niños identificables | 🟡 hechos sin voz; falta tu revisión |
 | 8 | Brief para Muse: mensajes C y D, ofertas A y B (`business/muse/input/`) | C | — | Brief validado; copy sin urgencia ni promesas | ✅ `dist/MUSE_CAMPAIGN_KIT.zip` + `business/muse/MUSE_NEXT_PROMPT.md` + 7 imágenes en `content/ads/`; tú se lo entregas a Muse |
 | 9 | Aprobar **A3** y lanzar **LA14** (D-025): 3 conjuntos × $172 MXN, días 3–9, 6 anuncios | F | 60 | Checklist de `business/campaigns/la-14d/PLAN.md` §9 completo | ⛔ A3 · todo preparado (anuncios, Reels, calendario, CSV para Ads Manager) |
-| 9b | Corregir la incongruencia de edades: los anuncios dicen 3–6, la landing 3–5 | F → C | 5 | Decisión del fundador; si es 3–6, cambiar el texto de la landing y las pruebas | ⏳ |
+| 9b | Corregir la incongruencia de edades entre anuncios y landing | F → C | 5 | Decisión del fundador | ✅ 3 a 6 años (D-027) |
 | 10 | Decidir **A5**: reserva reembolsable de US$5 (Stripe) | F | 30 | Payment Link probado en test; términos revisados | ⛔ A5 |
 
 ## P1 — Mejorar la calidad de la señal

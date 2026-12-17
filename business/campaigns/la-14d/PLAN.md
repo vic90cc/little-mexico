@@ -116,11 +116,11 @@ Anuncio FB/IG (bilingüe, «en desarrollo»)
 - [ ] **A3** Cuenta de Meta Ads y método de pago. Aprobar los 6 anuncios, los 3 Reels y este plan con su gasto ≤ $600 MXN.
 - [ ] **A6** Solo si se usa la lotería el día 7: revisión cultural y publicación.
 - [ ] **A8** Búsqueda de marca «Little México» antes de pagar anuncios con ese nombre.
-- [ ] Decidir si los anuncios dicen «3 a 6 años» o «3 a 5». La landing dice 3–5; los anuncios dicen 3–6, según tu instrucción. Ver riesgo 1.
+- [x] Edad anunciada: **3 a 6 años** en los anuncios y en la landing (D-027).
 - [ ] Revisar en Ads Manager si existe la opción de etiquetar contenido creado con IA. El arte se hizo con ChatGPT.
 
 ## 10. Riesgos
-1. **Edades distintas:** los anuncios dicen 3–6 y la landing 3–5. Es una incongruencia menor, pero se puede ver como engañosa. Recomendación: que la landing diga «3 a 6 años». Requiere tu aprobación porque cambia el texto del producto.
+1. **Edades:** resuelto. Anuncios y landing dicen 3 a 6 años (D-027).
 2. **Políticas de Meta:**
    - productos para niños;
    - prohibición de aludir a atributos personales;
