@@ -55,11 +55,12 @@ window.CATALOG = {
      "first words"
     ]
    },
-   "art": "assets/art/vocab/casa.svg",
+   "art_id": "world.magical_village.icon",
    "approvals": {
     "cultural": "pending",
     "pedagogical": "pending"
-   }
+   },
+   "art": "assets/art/vocab/casa.svg"
   },
   {
    "world_id": "mexican_kitchen",
@@ -89,11 +90,12 @@ window.CATALOG = {
      "food vocabulary"
     ]
    },
-   "art": "assets/art/vocab/taco.svg",
+   "art_id": "world.mexican_kitchen.icon",
    "approvals": {
     "cultural": "pending",
     "pedagogical": "pending"
-   }
+   },
+   "art": "assets/art/vocab/taco.svg"
   },
   {
    "world_id": "first_spanish_words",
@@ -121,11 +123,12 @@ window.CATALOG = {
      "memory"
     ]
    },
-   "art": "assets/art/vocab/sol.svg",
+   "art_id": "world.first_spanish_words.icon",
    "approvals": {
     "cultural": "pending",
     "pedagogical": "pending"
-   }
+   },
+   "art": "assets/art/vocab/sol.svg"
   },
   {
    "world_id": "grandparents_games",
@@ -153,11 +156,12 @@ window.CATALOG = {
      "memory"
     ]
    },
-   "art": "assets/art/vocab/globo.svg",
+   "art_id": "world.grandparents_games.icon",
    "approvals": {
     "cultural": "pending",
     "pedagogical": "pending"
-   }
+   },
+   "art": "assets/art/vocab/globo.svg"
   },
   {
    "world_id": "xochimilco",
@@ -185,11 +189,12 @@ window.CATALOG = {
      "water care"
     ]
    },
-   "art": "assets/art/vocab/ajolote.svg",
+   "art_id": "world.xochimilco.icon",
    "approvals": {
     "cultural": "pending",
     "pedagogical": "pending"
-   }
+   },
+   "art": "assets/art/vocab/ajolote.svg"
   },
   {
    "world_id": "day_of_the_dead",
@@ -217,11 +222,12 @@ window.CATALOG = {
      "emotions"
     ]
    },
-   "art": "assets/art/vocab/flor.svg",
+   "art_id": "world.day_of_the_dead.icon",
    "approvals": {
     "cultural": "pending",
     "pedagogical": "pending"
-   }
+   },
+   "art": "assets/art/vocab/flor.svg"
   },
   {
    "world_id": "magical_posadas",
@@ -249,11 +255,12 @@ window.CATALOG = {
      "sharing"
     ]
    },
-   "art": "assets/art/vocab/pinata.svg",
+   "art_id": "world.magical_posadas.icon",
    "approvals": {
     "cultural": "pending",
     "pedagogical": "pending"
-   }
+   },
+   "art": "assets/art/vocab/pinata.svg"
   },
   {
    "world_id": "little_artisans",
@@ -281,11 +288,12 @@ window.CATALOG = {
      "colors"
     ]
    },
-   "art": "assets/art/vocab/maceta.svg",
+   "art_id": "world.little_artisans.icon",
    "approvals": {
     "cultural": "pending",
     "pedagogical": "pending"
-   }
+   },
+   "art": "assets/art/vocab/maceta.svg"
   },
   {
    "world_id": "maya_jungle",
@@ -313,11 +321,12 @@ window.CATALOG = {
      "logic"
     ]
    },
-   "art": "assets/art/vocab/arbol.svg",
+   "art_id": "world.maya_jungle.icon",
    "approvals": {
     "cultural": "pending",
     "pedagogical": "pending"
-   }
+   },
+   "art": "assets/art/vocab/arbol.svg"
   },
   {
    "world_id": "monarch_forest",
@@ -345,11 +354,12 @@ window.CATALOG = {
      "nature"
     ]
    },
-   "art": "assets/art/vocab/mariposa.svg",
+   "art_id": "world.monarch_forest.icon",
    "approvals": {
     "cultural": "pending",
     "pedagogical": "pending"
-   }
+   },
+   "art": "assets/art/vocab/mariposa.svg"
   },
   {
    "world_id": "mexico_sings_dances",
@@ -377,11 +387,12 @@ window.CATALOG = {
      "movement"
     ]
    },
-   "art": "assets/art/vocab/corazon.svg",
+   "art_id": "world.mexico_sings_dances.icon",
    "approvals": {
     "cultural": "pending",
     "pedagogical": "pending"
-   }
+   },
+   "art": "assets/art/vocab/corazon.svg"
   },
   {
    "world_id": "little_market",
@@ -409,11 +420,12 @@ window.CATALOG = {
      "vocabulary"
     ]
    },
-   "art": "assets/art/vocab/aguacate.svg",
+   "art_id": "world.little_market.icon",
    "approvals": {
     "cultural": "pending",
     "pedagogical": "pending"
-   }
+   },
+   "art": "assets/art/vocab/aguacate.svg"
   },
   {
    "world_id": "enchanted_caribbean",
@@ -441,11 +453,12 @@ window.CATALOG = {
      "environmental care"
     ]
    },
-   "art": "assets/art/vocab/tortuga.svg",
+   "art_id": "world.enchanted_caribbean.icon",
    "approvals": {
     "cultural": "pending",
     "pedagogical": "pending"
-   }
+   },
+   "art": "assets/art/vocab/tortuga.svg"
   }
  ],
  "products": [

@@ -35,6 +35,15 @@ Presupuesto de tiempo del fundador: 4 h/semana. Gasto acumulado: $0 de $5,000 MX
 | 11 | Pruebas y evidencias | ✅ 102 / 33 / 35 | `docs/evidence/test-runs/` |
 | 12–13 | PROJECT_STATUS y BACKLOG | ✅ | este archivo |
 
+## Arte externo (D-022)
+
+| # | Tarea | Resp. | Estado |
+|---|---|---|---|
+| ART-1 | Manifiesto de recursos por asset_id, importador con validación y especificación para ChatGPT | C | ✅ `docs/ART_PACK_SPEC.md` |
+| ART-2 | Producir el Little México Art Pack (35 slots requeridos; entregas parciales aceptadas) | F (ChatGPT) | ⏳ |
+| ART-3 | Integrar el paquete: validar, `--apply`, regenerar anuncios, videos y lotería, pruebas, capturas | C | ⏳ tras ART-2 |
+| ART-4 | Revisión visual y cultural del arte integrado (A6) | F | ⏳ tras ART-3 |
+
 ## P0 — Llegar a la primera señal de pago
 
 | # | Tarea | Resp. | Min F | Criterio de aceptación | Estado |

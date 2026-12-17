@@ -28,10 +28,12 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#FFF4DC
 <div class="picado" id="picado"></div>
 <div class="tag" id="tag">CONCEPTO</div>
 <div id="root"></div>
+<script src="../../content/art/asset_paths.js"></script>
 <script>
 const COLORS=['#E83E8C','#FFB52E','#19B5B0','#7954B3','#38A169'];
 document.getElementById('picado').innerHTML=Array.from({length:14},(_,i)=>`<i style="background:${COLORS[i%5]}"></i>`).join('');
-const A='../../content/art/';
+// Arte por asset_id (D-022): content/art/asset_manifest.json → asset_paths.js
+const R=(id)=>{const p=window.ASSET_PATHS[id];if(!p)throw new Error('asset_id sin archivo: '+id);return '../../'+p};
 const ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3);
 const clamp=(x)=>Math.max(0,Math.min(1,x));
 // fade window: visible between a and b with 0.35s fades
@@ -41,70 +43,70 @@ const pop=(t,a)=>{const k=clamp((t-a)/.45);return k<=0?0:1+Math.sin(k*Math.PI)*.
 const ADS={
  'A1-plaza-es':{dur:15,lang:'es',tag:'CONCEPTO',scenes:[
   {a:0,b:3.15,html:`<div class="glow" style="left:240px;top:420px;width:600px;height:600px"></div>
-     <img id="milo" src="${A}characters/milo.svg" style="position:absolute;left:290px;top:440px;width:500px">
+     <img id="milo" src="${R('character.milo.main')}" style="position:absolute;left:290px;top:440px;width:500px">
      <div class="c big" style="top:1150px;font-size:96px">¿Tus hijos crecen<br>lejos de México?</div>`,
    anim:(t,el)=>{el.querySelector('#milo').style.transform=`translateY(${(1-ease(t/0.8))*500}px) rotate(${Math.sin(t*6)*4}deg)`}},
   {a:2.85,b:9.15,html:`<div style="position:absolute;left:0;top:330px;width:1080px;height:900px;overflow:hidden;border-radius:0 0 60px 60px">
-       <img id="map" src="${A}mockups/map.svg" style="position:absolute;height:900px;top:0"></div>
+       <img id="map" src="${R('screen.map')}" style="position:absolute;height:900px;top:0"></div>
      <div class="c big" style="top:1300px;font-size:84px">Estamos creando un<br>pedacito de México<br>para jugar</div>`,
    anim:(t,el)=>{const k=clamp((t-3)/6);el.querySelector('#map').style.left=`${-k*520}px`}},
   {a:8.85,b:13.15,html:`<div class="pass"><h3>Mi pasaporte</h3><div class="sub" style="font-size:40px">Mi pueblito mágico</div>
-       <div class="stamps"><div class="stamp" id="s0"><img src="${A}vocab/casa.svg"></div><div class="stamp" id="s1"><img src="${A}vocab/pinata.svg"></div><div class="stamp" id="s2"><img src="${A}vocab/flor.svg"></div></div></div>
+       <div class="stamps"><div class="stamp" id="s0"><img src="${R('vocab.casa')}"></div><div class="stamp" id="s1"><img src="${R('vocab.pinata')}"></div><div class="stamp" id="s2"><img src="${R('vocab.flor')}"></div></div></div>
      <div class="c big" style="top:1420px;font-size:80px">Explora, juega y<br>colecciona estampas</div>`,
    anim:(t,el)=>{[0,1,2].forEach(i=>{const s=pop(t,9.4+i*.9);el.querySelector('#s'+i).style.transform=`scale(${s})`})}},
   {a:12.85,b:15.5,html:`<div style="position:absolute;top:560px;left:0;right:0;text-align:center">
-       <div class="logo"><img src="${A}characters/milo.svg" style="width:170px">Little <b>México</b></div>
+       <div class="logo"><img src="${R('character.milo.main')}" style="width:170px">Little <b>México</b></div>
        <div class="sub" style="margin:50px 80px 70px">Un mundo gratis · sin anuncios<br>Sin mensualidades obligatorias</div>
        <div class="pill">Únete a la beta para padres</div>
        <div class="sub" style="margin-top:60px;font-size:42px">Concepto en desarrollo · la app aún no existe</div></div>`}]},
  'B1-palabras-en':{dur:20,lang:'en',tag:'CONCEPT',scenes:[
   ...[['sol','el sol','the sun',0,3.15],['casa','la casa','the house',2.85,5.65],['flor','la flor','the flower',5.35,8.15]].map(([img,w,tr,a,b])=>({a,b,
-   html:`<img class="wimg" id="w" src="${A}vocab/${img}.svg" style="margin-top:420px"><div class="word">${w}</div><div class="trans">${tr}</div>`,
+   html:`<img class="wimg" id="w" src="${R('vocab.'+img)}" style="margin-top:420px"><div class="word">${w}</div><div class="trans">${tr}</div>`,
    anim:(t,el)=>{el.querySelector('#w').style.transform=`scale(${pop(t,a)})`}})),
   {a:7.85,b:14.15,html:`<div class="glow" style="left:240px;top:380px;width:600px;height:600px"></div>
-     <img id="milo" src="${A}characters/milo.svg" style="position:absolute;left:290px;top:400px;width:500px">
-     <div class="stamp" id="st" style="position:absolute;left:425px;top:1080px"><img src="${A}vocab/sol.svg"></div>
+     <img id="milo" src="${R('character.milo.main')}" style="position:absolute;left:290px;top:400px;width:500px">
+     <div class="stamp" id="st" style="position:absolute;left:425px;top:1080px"><img src="${R('vocab.sol')}"></div>
      <div class="c big" style="top:1400px;font-size:110px;color:#E83E8C">¡Muy bien!</div>`,
    anim:(t,el)=>{el.querySelector('#milo').style.transform=`translateY(${-Math.abs(Math.sin((t-8)*3.2))*90}px)`;
      const s=pop(t,9.5);const st=el.querySelector('#st');st.style.transform=`scale(${s})`;st.style.boxShadow=`0 0 ${40+30*Math.sin(t*5)}px #FFB52E`}},
   {a:13.85,b:18.15,html:`<div class="c big" style="top:620px;font-size:118px">Spanish<br>through play</div>
      <div class="c sub" style="top:1000px;font-size:62px">Mexican culture inside</div>
-     <img src="${A}mockups/color_houses.svg" style="position:absolute;left:140px;width:800px;top:1180px;border-radius:30px">`},
+     <img src="${R('screen.color_houses')}" style="position:absolute;left:140px;width:800px;top:1180px;border-radius:30px">`},
   {a:17.85,b:20.5,html:`<div style="position:absolute;top:560px;left:0;right:0;text-align:center">
-       <div class="logo"><img src="${A}characters/milo.svg" style="width:170px">Little <b>México</b></div>
+       <div class="logo"><img src="${R('character.milo.main')}" style="width:170px">Little <b>México</b></div>
        <div class="sub" style="margin:50px 80px 70px">One free world · no ads<br>Buy your favorite adventures once</div>
        <div class="pill">Join the parent beta</div>
        <div class="sub" style="margin-top:60px;font-size:42px">Concept in development · the app doesn't exist yet</div></div>`}]},
  'A2-roots-en':{dur:15,lang:'en',tag:'CONCEPT',scenes:[
   {a:0,b:3.65,html:`<div class="glow" style="left:240px;top:400px;width:600px;height:600px"></div>
-     <img id="milo" src="${A}characters/milo.svg" style="position:absolute;left:290px;top:420px;width:500px">
+     <img id="milo" src="${R('character.milo.main')}" style="position:absolute;left:290px;top:420px;width:500px">
      <div class="c big" style="top:1130px;font-size:92px">We live in<br>Los Angeles.</div>
      <div class="c sub" style="top:1380px;font-size:58px">But our kids will know<br>where they come from.</div>`,
    anim:(t,el)=>{el.querySelector('#milo').style.transform=`translateY(${(1-ease(t/0.8))*500}px) rotate(${Math.sin(t*6)*4}deg)`}},
   {a:3.35,b:9.15,html:`<div class="c big" style="top:250px;font-size:84px;color:#7954B3">Lotería with Milo</div>
      <div id="board" style="position:absolute;left:150px;top:440px;width:780px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;background:#fff;padding:30px;border-radius:40px;border:8px solid #E83E8C;box-sizing:border-box">
-       ${['sol','casa','flor','pinata','ajolote','luna','taco','corazon','estrella'].map((v,i)=>`<div style="position:relative;background:#FFF4DC;border-radius:22px;height:210px;display:flex;align-items:center;justify-content:center"><img src="${A}vocab/${v}.svg" style="width:150px"><i id="b${i}" style="position:absolute;width:120px;height:120px;border-radius:50%;background:#FFB52Ecc;transform:scale(0)"></i></div>`).join('')}</div>
+       ${['sol','casa','flor','pinata','ajolote','luna','taco','corazon','estrella'].map((v,i)=>`<div style="position:relative;background:#FFF4DC;border-radius:22px;height:210px;display:flex;align-items:center;justify-content:center"><img src="${R('vocab.'+v)}" style="width:150px"><i id="b${i}" style="position:absolute;width:120px;height:120px;border-radius:50%;background:#FFB52Ecc;transform:scale(0)"></i></div>`).join('')}</div>
      <div class="c big" style="top:1330px;font-size:78px">Play the games<br>we grew up with</div>`,
    anim:(t,el)=>{[4,0,8].forEach((i,k)=>{el.querySelector('#b'+i).style.transform=`scale(${pop(t,4.6+k*1.2)})`})}},
   {a:8.85,b:12.15,html:`<div class="c big" style="top:520px;font-size:110px">Mexican<br>culture games</div>
      <div class="c sub" style="top:900px;font-size:64px">for ages 3–5 · in Spanish & English</div>
-     <img src="${A}mockups/map.svg" style="position:absolute;left:90px;width:900px;top:1120px;border-radius:30px">`},
+     <img src="${R('screen.map')}" style="position:absolute;left:90px;width:900px;top:1120px;border-radius:30px">`},
   {a:11.85,b:15.5,html:`<div style="position:absolute;top:560px;left:0;right:0;text-align:center">
-       <div class="logo"><img src="${A}characters/milo.svg" style="width:170px">Little <b>México</b></div>
+       <div class="logo"><img src="${R('character.milo.main')}" style="width:170px">Little <b>México</b></div>
        <div class="sub" style="margin:50px 80px 70px">One free world · no ads<br>One-time modules · no subscription required</div>
        <div class="pill">Join the parent beta</div>
        <div class="sub" style="margin-top:60px;font-size:42px">Concept in development · the app doesn't exist yet</div></div>`}]},
  'B2-words-en':{dur:15,lang:'en',tag:'CONCEPT',scenes:[
   ...[['pinata','la piñata','the piñata',0,3.15],['taco','el taco','the taco',2.85,5.65],['ajolote','el ajolote','the axolotl',5.35,8.15]].map(([img,w,tr,a,b])=>({a,b,
-   html:`<div class="c big" style="top:260px;font-size:90px;color:#7954B3">¿Qué es esto?</div><img class="wimg" id="w" src="${A}vocab/${img}.svg" style="margin-top:440px"><div class="word">${w}</div><div class="trans">${tr}</div>`,
+   html:`<div class="c big" style="top:260px;font-size:90px;color:#7954B3">¿Qué es esto?</div><img class="wimg" id="w" src="${R('vocab.'+img)}" style="margin-top:440px"><div class="word">${w}</div><div class="trans">${tr}</div>`,
    anim:(t,el)=>{el.querySelector('#w').style.transform=`scale(${pop(t,a)})`}})),
   {a:7.85,b:11.65,html:`<div class="glow" style="left:240px;top:380px;width:600px;height:600px"></div>
-     <img id="milo" src="${A}characters/milo.svg" style="position:absolute;left:290px;top:400px;width:500px">
+     <img id="milo" src="${R('character.milo.main')}" style="position:absolute;left:290px;top:400px;width:500px">
      <div class="c big" style="top:1130px;font-size:110px;color:#E83E8C">¡Muy bien!</div>
      <div class="c sub" style="top:1330px;font-size:60px">First Spanish words,<br>through the games we grew up with</div>`,
    anim:(t,el)=>{el.querySelector('#milo').style.transform=`translateY(${-Math.abs(Math.sin((t-8)*3.2))*90}px)`}},
   {a:11.35,b:15.5,html:`<div style="position:absolute;top:560px;left:0;right:0;text-align:center">
-       <div class="logo"><img src="${A}characters/milo.svg" style="width:170px">Little <b>México</b></div>
+       <div class="logo"><img src="${R('character.milo.main')}" style="width:170px">Little <b>México</b></div>
        <div class="sub" style="margin:50px 80px 70px">Ages 3–5 · one free world · no ads<br>No subscription required</div>
        <div class="pill">Join the parent beta</div>
        <div class="sub" style="margin-top:60px;font-size:42px">Concept in development · the app doesn't exist yet</div></div>`}]}

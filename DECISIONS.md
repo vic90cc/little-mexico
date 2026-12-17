@@ -128,3 +128,13 @@ Formato: ID · fecha · decisión · alternativas · razón · evidencia · apro
 ## D-021 · 2026-12-17 · Checkpoint de continuidad obligatorio
 - **Decisión:** `SESSION_CHECKPOINT.md` registra fase, último checkpoint funcional, tarea en curso, archivos modificados, bloqueos, decisiones, presupuesto, autorizaciones y siguiente acción exacta. Se lee al iniciar cada sesión (CLAUDE.md) y se actualiza después de cada incremento relevante.
 - **Razón:** se perdió contexto entre sesiones; el repositorio debe bastar para continuar.
+
+## D-022 · 2026-12-17 · Arte definitivo externo (ChatGPT) y recursos desacoplados por asset_id
+- **Decisión (del fundador):** la dirección artística y el arte definitivo se hacen fuera, con ChatGPT, y llegarán como **Little México Art Pack**. Claude Code no rediseña personajes, logotipos, escenarios ni ilustraciones; el arte actual queda como **placeholder temporal**.
+- **Implementación:**
+  - `content/art/asset_manifest.json` define 45 slots (35 requeridos, 10 opcionales) con su especificación técnica;
+  - el código usa `asset_id`: el catálogo guarda `art_id`, `index.html` usa `data-asset` y los generadores usan `asset_paths.js`;
+  - `tools/art/assets.py` valida e integra el paquete;
+  - la especificación para ChatGPT está en docs/ART_PACK_SPEC.md.
+- **Garantía:** integrar arte no modifica `catalog.json`, precios, compras ni textos. Una prueba lo verifica con un paquete sintético.
+- **Formatos:** PNG o SVG, sRGB; transparencia donde aplica; proporciones exactas (1:1, 16:9, 4:1). Los SVG no pueden tener scripts ni recursos externos, y los metadatos de los PNG se eliminan.

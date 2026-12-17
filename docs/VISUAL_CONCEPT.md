@@ -1,5 +1,7 @@
 # Concepto visual (Fase 0)
 
+> **D-022 (2026-12-17):** la dirección artística y el arte definitivo se hacen **fuera de este repositorio, con ChatGPT** (Little México Art Pack). Todo lo descrito aquí es **placeholder temporal** y no se sigue rediseñando. Formatos y requisitos de integración: [ART_PACK_SPEC.md](ART_PACK_SPEC.md).
+
 **Estado:** concepto y prototipo. Todo el arte es **original**: vectores escritos en código por el equipo. Es **provisional**: no es arte final ni pasó revisión cultural o pedagógica. Cada mockup lleva una etiqueta visible «CONCEPTO · PROTOTIPO».
 
 ## Milo (protagonista)

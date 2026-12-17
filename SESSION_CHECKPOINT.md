@@ -2,36 +2,39 @@
 
 > Léelo **primero** al iniciar cada sesión y actualízalo después de cada incremento relevante (D-021).
 
-**Última actualización:** 2026-12-17 · Recovery V3.1
+**Última actualización:** 2026-12-17 · arquitectura del Art Pack (D-022) · repositorio en GitHub
 
 ## Fase actual
 **Fase 0 — Validación comercial.** El gate GO **no** se ha superado: no hay pagos ni datos reales. El juego Flutter sigue pausado (`apps/mobile/PAUSED.md`). No se desarrollan mundos nuevos.
 
 ## Último checkpoint funcional
-- **Commit:** `bedfdf5` (Recovery V3.1); el anterior, `f461382`, contiene la revisión de Muse y los videos A2/B2.
-- **Árbol:** limpio después del commit.
-- **Verificación:** `bash scripts/check.sh` con exit 0.
-  - pytest: 102 passed;
-  - E2E: 33/33;
-  - dart: 35 passed, sin problemas en el análisis.
-  - Evidencia: `docs/evidence/test-runs/2026-12-17-recovery/`.
+- **Repositorio:** `vic90cc/radar-competitivo-ai-saas-de-inteligencia-competitiva`, rama `main`, en `/home/user/radar-competitivo-ai-saas-de-inteligencia-competitiva`.
+  - Contiene el historial completo de Little México; el README inicial se reemplazó.
+  - La carpeta antigua `/home/user/little-mexico` ya no se usa.
+- **Commit:** el último de `main` («Arquitectura de recursos…»), ya subido.
+- **Verificación:** `bash scripts/check.sh` con exit 0: pytest 122, E2E 33/33, dart 35. Evidencia: `docs/evidence/test-runs/2026-12-17-art-pack-arch/`.
 
 ## Tarea en ejecución
-Ninguna interrumpida. El Commercial Readiness Sprint V3.0 está completo en la parte que corresponde a Claude; el estado por entregable está en BACKLOG.md. Lo que falta depende del fundador.
+Ninguna interrumpida. **En espera del Little México Art Pack** (ChatGPT, externo; D-022). No se rediseña arte en este repositorio.
 
-## Archivos modificados en el último incremento (Recovery V3.1)
+## Archivos del último incremento (D-022)
 - **Nuevos:**
-  - `SESSION_CHECKPOINT.md`;
-  - `docs/evidence/test-runs/2026-12-17-recovery/`.
-- **Contexto, estado y alcance:**
-  - `CLAUDE.md`: contexto vigente y obligación de leer este archivo;
-  - `DECISIONS.md`: D-018 sustituida, D-020, D-021;
-  - `PROJECT_STATUS.md`, `BACKLOG.md` (tabla V3.0), `NEXT_ACTIONS.md`;
-  - `FOUNDER_ACTIONS.md`: Etsy fuera.
-- **Muse y pruebas:**
-  - `business/muse/reports/*` y `business/muse/input/2026-12-17_respuesta_a_muse.md`: Etsy fuera;
-  - `docs/TEST_STRATEGY.md`;
-  - `tests/landing/live.test.js`: +2 pruebas con las URLs de la primera tanda.
+  - `content/art/asset_manifest.json` (45 slots);
+  - `content/art/asset_paths.js` (generado);
+  - `tools/art/assets.py`;
+  - `tests/python/test_assets.py`;
+  - `docs/ART_PACK_SPEC.md`.
+- **Modificados para usar asset_id:**
+  - `business/catalog/catalog.json` (`art` → `art_id`);
+  - `tools/landing/build_catalog_js.py`;
+  - `apps/landing/index.html` (`data-asset`);
+  - `tools/video/ad.html`, `tools/art/stills.html`;
+  - `tools/lead_magnet/build_loteria.py` (además, rutas de fuentes relativas);
+  - `tools/art/sync_landing_assets.sh`, `scripts/check.sh`.
+- **Documentación:**
+  - `CLAUDE.md`, `DECISIONS.md` (D-022), `docs/ARCHITECTURE.md`, `docs/VISUAL_CONCEPT.md`;
+  - `.claude/agents/content-creative.md`;
+  - `PROJECT_STATUS.md`, `BACKLOG.md` (ART-1…4), `NEXT_ACTIONS.md`.
 
 ## Pruebas pendientes (no ejecutables sin el fundador)
 - Netlify real: publicación, detección del formulario y correo de notificación.
@@ -55,6 +58,7 @@ Ninguna interrumpida. El Commercial Readiness Sprint V3.0 está completo en la p
 | D-017 | Modo live solo en `dist/` |
 | D-020 | Etsy fuera de Little México |
 | D-021 | Este checkpoint |
+| D-022 | Arte definitivo externo (ChatGPT); recursos por asset_id; el arte actual es placeholder |
 
 **Propuesta pendiente de tu aprobación:** D-019, la primera tanda:
 - A2-roots-en + B2-words-en, $300 MXN cada uno;
@@ -62,7 +66,7 @@ Ninguna interrumpida. El Commercial Readiness Sprint V3.0 está completo en la p
 - reglas de paro combinadas.
 
 ## Presupuesto utilizado
-**$0 MXN** de $5,000 (medios: $0 de $2,000). Sin servicios contratados, sin publicación, sin contactos, sin cobros y sin push.
+**$0 MXN** de $5,000 (medios: $0 de $2,000). Sin servicios contratados, sin publicación, sin contactos y sin cobros. Push autorizado solo al repositorio privado del proyecto.
 
 ## Autorizaciones pendientes (en orden)
 1. A8, búsqueda de marca.
@@ -74,5 +78,11 @@ Ninguna interrumpida. El Commercial Readiness Sprint V3.0 está completo en la p
 7. A5: reserva de US$5, más adelante.
 
 ## Siguiente acción exacta
-- **Fundador:** llenar `deploy/site.config.json` (`controller`, `contact_email`, `site_url`) o dictarle esos 3 datos a Claude.
-- **Claude, con esos datos:** ejecutar `python3 tools/deploy/build_netlify.py`, comprobar que `dist/netlify/` se genera sin la franja de vista previa, volver a correr `node --test tests/landing/live.test.js` y entregar `dist/little-mexico-landing-netlify.zip` para que el fundador lo arrastre a Netlify Drop (`docs/LAUNCH_GUIDE.md` §3).
+- **Si llega el Art Pack:**
+  1. `python3 tools/art/assets.py import <zip>` y revisar los errores;
+  2. si todo está bien, repetir con `--apply`;
+  3. regenerar con `build_catalog_js`, la lotería, `sync_landing_assets`, `build_ad_stills` y `render.js`;
+  4. `bash scripts/check.sh`;
+  5. capturas para el fundador;
+  6. commit y push.
+- **Si llegan los 3 datos del aviso:** `python3 tools/deploy/build_netlify.py`, luego `node --test tests/landing/live.test.js`, y entregar el ZIP para Netlify Drop.

@@ -19,29 +19,31 @@ html,body{margin:0;background:#FFF4DC;font-family:Nunito,sans-serif;color:#3A254
 .glow{position:absolute;border-radius:50%;background:radial-gradient(circle,#FFB52E 0,#FFB52E99 45%,#FFF4DC00 70%)}
 .mock{border-radius:24px;box-shadow:0 12px 30px #3a254022}
 </style></head><body><div id="c"></div>
+<script src="../../content/art/asset_paths.js"></script>
 <script>
-const A='../../content/art/';
+// Arte por asset_id (D-022): content/art/asset_manifest.json → asset_paths.js
+const R=(id)=>{const p=window.ASSET_PATHS[id];if(!p)throw new Error('asset_id sin archivo: '+id);return '../../'+p};
 const pic=()=>`<div class="picado">${Array.from({length:12},(_,i)=>`<i style="background:${['#E83E8C','#FFB52E','#19B5B0','#7954B3','#38A169'][i%5]}"></i>`).join('')}</div>`;
-const brand=()=>`<div class="brand"><img src="${A}characters/milo.svg" alt="">Little <b>México</b></div>`;
+const brand=()=>`<div class="brand"><img src="${R('character.milo.main')}" alt="">Little <b>México</b></div>`;
 const LAYOUTS={
  roots:(s)=>`${pic()}<div class="tag">${s.tag}</div>
    <div style="position:absolute;left:60px;right:60px;top:150px"><p class="h">${s.h}</p><p class="l">${s.l}</p></div>
-   <img class="mock" src="${A}mockups/map.svg" style="position:absolute;left:150px;width:${s.w-300}px;bottom:140px">
+   <img class="mock" src="${R('screen.map')}" style="position:absolute;left:150px;width:${s.w-300}px;bottom:140px">
    <div class="foot">${brand()}<span class="note">${s.note}</span></div>`,
  spanish:(s)=>`${pic()}<div class="tag">${s.tag}</div>
    <div style="position:absolute;left:60px;right:60px;top:150px"><p class="h">${s.h}</p></div>
-   <div class="words" style="position:absolute;left:60px;right:60px;bottom:150px">${s.words.map(([id,es,en])=>`<div class="w"><img src="${A}vocab/${id}.svg" alt=""><b>${es}</b><span>${en}</span></div>`).join('')}</div>
+   <div class="words" style="position:absolute;left:60px;right:60px;bottom:150px">${s.words.map(([id,es,en])=>`<div class="w"><img src="${R('vocab.'+id)}" alt=""><b>${es}</b><span>${en}</span></div>`).join('')}</div>
    <div class="foot">${brand()}<span class="note">${s.note}</span></div>`,
  nofee:(s)=>`${pic()}<div class="tag">${s.tag}</div>
    <div style="position:absolute;left:60px;right:60px;top:150px"><p class="h">${s.h}</p><p class="l">${s.l}</p></div>
-   <div class="worlds" style="position:absolute;left:60px;right:60px;bottom:160px">${['casa','taco','sol','globo','flor','mariposa'].map((x,i)=>`<div class="world ${i?'':'free'}"><img src="${A}vocab/${x}.svg" alt="">${i?'':`<span class="free-tag">${s.free}</span>`}</div>`).join('')}</div>
+   <div class="worlds" style="position:absolute;left:60px;right:60px;bottom:160px">${['magical_village','mexican_kitchen','first_spanish_words','grandparents_games','day_of_the_dead','monarch_forest'].map((x,i)=>`<div class="world ${i?'':'free'}"><img src="${R('world.'+x+'.icon')}" alt="">${i?'':`<span class="free-tag">${s.free}</span>`}</div>`).join('')}</div>
    <div class="foot">${brand()}<span class="note">${s.note}</span></div>`,
  houses:(s)=>`${pic()}<div class="tag">${s.tag}</div>
    <div style="position:absolute;left:60px;right:60px;top:150px"><p class="h">${s.h}</p><p class="l">${s.l}</p></div>
-   <img class="mock" src="${A}mockups/color_houses.svg" style="position:absolute;left:150px;width:${s.w-300}px;bottom:140px">
+   <img class="mock" src="${R('screen.color_houses')}" style="position:absolute;left:150px;width:${s.w-300}px;bottom:140px">
    <div class="foot">${brand()}<span class="note">${s.note}</span></div>`,
  og:(s)=>`${pic()}<div class="glow" style="left:760px;top:90px;width:420px;height:420px"></div>
-   <img src="${A}characters/milo.svg" style="position:absolute;left:820px;top:110px;width:320px">
+   <img src="${R('character.milo.main')}" style="position:absolute;left:820px;top:110px;width:320px">
    <div style="position:absolute;left:60px;top:130px;width:700px"><p class="h" style="font-size:64px">${s.h}</p><p class="l" style="font-size:30px">${s.l}</p></div>
    <div class="foot">${brand()}<span class="note">${s.note}</span></div>`,
 };

@@ -54,7 +54,7 @@
           "first words"
         ]
       },
-      "art": "assets/art/vocab/casa.svg",
+      "art_id": "world.magical_village.icon",
       "approvals": {
         "cultural": "pending",
         "pedagogical": "pending"
@@ -88,7 +88,7 @@
           "food vocabulary"
         ]
       },
-      "art": "assets/art/vocab/taco.svg",
+      "art_id": "world.mexican_kitchen.icon",
       "approvals": {
         "cultural": "pending",
         "pedagogical": "pending"
@@ -120,7 +120,7 @@
           "memory"
         ]
       },
-      "art": "assets/art/vocab/sol.svg",
+      "art_id": "world.first_spanish_words.icon",
       "approvals": {
         "cultural": "pending",
         "pedagogical": "pending"
@@ -152,7 +152,7 @@
           "memory"
         ]
       },
-      "art": "assets/art/vocab/globo.svg",
+      "art_id": "world.grandparents_games.icon",
       "approvals": {
         "cultural": "pending",
         "pedagogical": "pending"
@@ -184,7 +184,7 @@
           "water care"
         ]
       },
-      "art": "assets/art/vocab/ajolote.svg",
+      "art_id": "world.xochimilco.icon",
       "approvals": {
         "cultural": "pending",
         "pedagogical": "pending"
@@ -216,7 +216,7 @@
           "emotions"
         ]
       },
-      "art": "assets/art/vocab/flor.svg",
+      "art_id": "world.day_of_the_dead.icon",
       "approvals": {
         "cultural": "pending",
         "pedagogical": "pending"
@@ -248,7 +248,7 @@
           "sharing"
         ]
       },
-      "art": "assets/art/vocab/pinata.svg",
+      "art_id": "world.magical_posadas.icon",
       "approvals": {
         "cultural": "pending",
         "pedagogical": "pending"
@@ -280,7 +280,7 @@
           "colors"
         ]
       },
-      "art": "assets/art/vocab/maceta.svg",
+      "art_id": "world.little_artisans.icon",
       "approvals": {
         "cultural": "pending",
         "pedagogical": "pending"
@@ -312,7 +312,7 @@
           "logic"
         ]
       },
-      "art": "assets/art/vocab/arbol.svg",
+      "art_id": "world.maya_jungle.icon",
       "approvals": {
         "cultural": "pending",
         "pedagogical": "pending"
@@ -344,7 +344,7 @@
           "nature"
         ]
       },
-      "art": "assets/art/vocab/mariposa.svg",
+      "art_id": "world.monarch_forest.icon",
       "approvals": {
         "cultural": "pending",
         "pedagogical": "pending"
@@ -376,7 +376,7 @@
           "movement"
         ]
       },
-      "art": "assets/art/vocab/corazon.svg",
+      "art_id": "world.mexico_sings_dances.icon",
       "approvals": {
         "cultural": "pending",
         "pedagogical": "pending"
@@ -408,7 +408,7 @@
           "vocabulary"
         ]
       },
-      "art": "assets/art/vocab/aguacate.svg",
+      "art_id": "world.little_market.icon",
       "approvals": {
         "cultural": "pending",
         "pedagogical": "pending"
@@ -440,7 +440,7 @@
           "environmental care"
         ]
       },
-      "art": "assets/art/vocab/tortuga.svg",
+      "art_id": "world.enchanted_caribbean.icon",
       "approvals": {
         "cultural": "pending",
         "pedagogical": "pending"

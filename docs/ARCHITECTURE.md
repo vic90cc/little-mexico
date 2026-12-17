@@ -17,6 +17,16 @@ apps/mobile/ (PAUSADO) ── en Fase 1 dependerá de little_commerce (path depe
 ```
 Principio: el acceso se decide **por mundo**. Un producto (individual o paquete) solo es un conjunto de `world_ids`; añadir un mundo o paquete es un cambio de datos, no de código (probado).
 
+## Recursos gráficos desacoplados (D-022)
+- **Identificadores:** el código usa un `asset_id` estable (`character.milo.main`, `screen.map`, `vocab.sol`, `world.<world_id>.icon`…), nunca una ruta. `content/art/asset_manifest.json` resuelve cada id a su archivo vigente, con su estado (placeholder / final), su especificación técnica y quién lo usa.
+- **Consumidores:**
+  - el catálogo guarda `art_id`, y `build_catalog_js.py` le pasa a la landing y a la tienda parental la ruta ya resuelta;
+  - `index.html` marca cada imagen con `data-asset`, y `assets.py sync` reescribe `src` y ajusta el alto proporcional;
+  - los generadores de videos e imágenes usan `asset_paths.js`, que se genera desde el manifiesto;
+  - la lotería imprimible resuelve por id.
+- **Integración:** `python3 tools/art/assets.py import <pack> [--apply]` valida el Art Pack (formato, proporción, tamaño, transparencia, seguridad del SVG, procedencia) y copia los archivos a `content/art/final/`. Los placeholders se conservan. Ver docs/ART_PACK_SPEC.md.
+- **Flutter (en pausa):** cuando se reanude, el `pubspec.yaml` y las rutas del juego se generarán desde el mismo manifiesto.
+
 ## Entidades del brief §5 → implementación
 | Entidad | Dónde | Estado |
 |---|---|---|

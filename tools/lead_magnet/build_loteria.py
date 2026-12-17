@@ -2,19 +2,25 @@
 """Genera business/lead_magnet/loteria-de-milo.html (imprimible, tamaño carta).
 
 Contenido: portada con instrucciones ES/EN, 4 tablas 3x3 y 16 cartas para recortar.
-Arte: ilustraciones vectoriales originales de content/art (provisionales).
+Arte: se resuelve por asset_id desde content/art/asset_manifest.json (placeholders hasta el Art Pack).
 Determinista: semilla fija, mismas tablas en cada ejecución.
 """
-import base64, json, pathlib, random
+import base64, json, pathlib, random, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-items = json.loads((ROOT / "content/art/vocab/index.json").read_text(encoding="utf-8"))
-def uri(path):
-    return "data:image/svg+xml;base64," + base64.b64encode((ROOT / path).read_bytes()).decode()
+sys.path.insert(0, str(ROOT / "tools/art"))
+import assets  # noqa: E402  (arte por asset_id, D-022)
+
+MANIFEST = assets.load()
+items = json.loads((ROOT / "content/art/vocab/index.json").read_text(encoding="utf-8"))  # palabras ES/EN
+def uri(asset_id):
+    path = assets.resolve(asset_id, MANIFEST)
+    mime = "image/png" if path.endswith(".png") else "image/svg+xml"
+    return f"data:{mime};base64," + base64.b64encode((ROOT / path).read_bytes()).decode()
 for it in items:
-    it["uri"] = uri(it["file"])
-milo = uri("content/art/characters/milo.svg")
-fonts = (ROOT / "apps/landing/assets/fonts").as_uri()
+    it["uri"] = uri("vocab." + it["id"])
+milo = uri("character.milo.main")
+fonts = "../../apps/landing/assets/fonts"  # relativo a business/lead_magnet/: portable entre máquinas
 
 rng = random.Random(2026)
 boards = []

@@ -1,0 +1,1263 @@
+{
+ "_note": "Registro de recursos gráficos (D-022). El código usa asset_id; este archivo los resuelve. Todo es PLACEHOLDER hasta que llegue el Little México Art Pack (docs/ART_PACK_SPEC.md). Se edita con tools/art/assets.py.",
+ "manifest_version": 1,
+ "slots": [
+  {
+   "id": "character.milo.main",
+   "group": "characters",
+   "description": {
+    "es": "Milo de cuerpo completo, de frente, saludando (personaje principal)",
+    "en": "Milo full body, front, waving"
+   },
+   "file": "content/art/characters/milo.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 900,
+    "recommended_px": "1024×1024",
+    "max_kb": 1200,
+    "transparent": true
+   },
+   "consumers": [
+    "landing",
+    "ads",
+    "video",
+    "lead_magnet",
+    "favicon"
+   ]
+  },
+  {
+   "id": "brand.favicon",
+   "group": "brand",
+   "description": {
+    "es": "Ícono pequeño del sitio (cara de Milo, legible a 32 px)",
+    "en": "Site icon (Milo's face, readable at 32 px)"
+   },
+   "file": "content/art/characters/milo.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 512,
+    "recommended_px": "512×512",
+    "max_kb": 200,
+    "transparent": true
+   },
+   "consumers": [
+    "landing"
+   ]
+  },
+  {
+   "id": "brand.logo.horizontal",
+   "group": "brand",
+   "description": {
+    "es": "Logotipo horizontal «Little México» con Milo",
+    "en": "Horizontal logo «Little México» with Milo"
+   },
+   "file": null,
+   "status": "missing",
+   "required": false,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 4.0,
+    "aspect_label": "4:1",
+    "min_width": 1200,
+    "recommended_px": "1600×400",
+    "max_kb": 600,
+    "transparent": true
+   },
+   "consumers": [
+    "futuro: landing, anuncios"
+   ]
+  },
+  {
+   "id": "brand.app_icon",
+   "group": "brand",
+   "description": {
+    "es": "Ícono de la app para tiendas (sin transparencia, sin texto)",
+    "en": "App store icon (opaque, no text)"
+   },
+   "file": null,
+   "status": "missing",
+   "required": false,
+   "spec": {
+    "formats": [
+     "png"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 1024,
+    "recommended_px": "1024×1024",
+    "max_kb": 1500,
+    "transparent": false,
+    "opaque": true
+   },
+   "consumers": [
+    "futuro: App Store / Google Play"
+   ]
+  },
+  {
+   "id": "character.milo.celebrate",
+   "group": "characters",
+   "description": {
+    "es": "Milo celebrando (brazos arriba)",
+    "en": "Milo pose: celebrate"
+   },
+   "file": null,
+   "status": "missing",
+   "required": false,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 900,
+    "recommended_px": "1024×1024",
+    "max_kb": 1200,
+    "transparent": true
+   },
+   "consumers": [
+    "futuro: juego, anuncios"
+   ]
+  },
+  {
+   "id": "character.milo.think",
+   "group": "characters",
+   "description": {
+    "es": "Milo pensando",
+    "en": "Milo pose: think"
+   },
+   "file": null,
+   "status": "missing",
+   "required": false,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 900,
+    "recommended_px": "1024×1024",
+    "max_kb": 1200,
+    "transparent": true
+   },
+   "consumers": [
+    "futuro: juego, anuncios"
+   ]
+  },
+  {
+   "id": "character.milo.point",
+   "group": "characters",
+   "description": {
+    "es": "Milo señalando a la derecha",
+    "en": "Milo pose: point"
+   },
+   "file": null,
+   "status": "missing",
+   "required": false,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 900,
+    "recommended_px": "1024×1024",
+    "max_kb": 1200,
+    "transparent": true
+   },
+   "consumers": [
+    "futuro: juego, anuncios"
+   ]
+  },
+  {
+   "id": "character.balam.main",
+   "group": "characters",
+   "description": {
+    "es": "Balam, el jaguar",
+    "en": "Balam, el jaguar"
+   },
+   "file": null,
+   "status": "missing",
+   "required": false,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 900,
+    "recommended_px": "1024×1024",
+    "max_kb": 1200,
+    "transparent": true
+   },
+   "consumers": [
+    "futuro: juego"
+   ]
+  },
+  {
+   "id": "character.quetzali.main",
+   "group": "characters",
+   "description": {
+    "es": "Quetzali, el quetzal",
+    "en": "Quetzali, el quetzal"
+   },
+   "file": null,
+   "status": "missing",
+   "required": false,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 900,
+    "recommended_px": "1024×1024",
+    "max_kb": 1200,
+    "transparent": true
+   },
+   "consumers": [
+    "futuro: juego"
+   ]
+  },
+  {
+   "id": "character.moni.main",
+   "group": "characters",
+   "description": {
+    "es": "Moni, la mariposa monarca",
+    "en": "Moni, la mariposa monarca"
+   },
+   "file": null,
+   "status": "missing",
+   "required": false,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 900,
+    "recommended_px": "1024×1024",
+    "max_kb": 1200,
+    "transparent": true
+   },
+   "consumers": [
+    "futuro: juego"
+   ]
+  },
+  {
+   "id": "character.xolo.main",
+   "group": "characters",
+   "description": {
+    "es": "Xolo, el xoloitzcuintle",
+    "en": "Xolo, el xoloitzcuintle"
+   },
+   "file": null,
+   "status": "missing",
+   "required": false,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 900,
+    "recommended_px": "1024×1024",
+    "max_kb": 1200,
+    "transparent": true
+   },
+   "consumers": [
+    "futuro: juego"
+   ]
+  },
+  {
+   "id": "character.tita.main",
+   "group": "characters",
+   "description": {
+    "es": "Tita, la tortuga marina",
+    "en": "Tita, la tortuga marina"
+   },
+   "file": null,
+   "status": "missing",
+   "required": false,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 900,
+    "recommended_px": "1024×1024",
+    "max_kb": 1200,
+    "transparent": true
+   },
+   "consumers": [
+    "futuro: juego"
+   ]
+  },
+  {
+   "id": "screen.map",
+   "group": "screens",
+   "description": {
+    "es": "Mapa de Mi pueblito mágico (pantalla de concepto)",
+    "en": "Mapa de Mi pueblito mágico (pantalla de concepto)"
+   },
+   "file": "content/art/mockups/map.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.7777777777777777,
+    "aspect_label": "16:9",
+    "min_width": 1280,
+    "recommended_px": "1600×900",
+    "max_kb": 1500,
+    "transparent": false
+   },
+   "consumers": [
+    "landing",
+    "ads",
+    "video"
+   ]
+  },
+  {
+   "id": "screen.color_houses",
+   "group": "screens",
+   "description": {
+    "es": "Juego Las casas de colores (pantalla de concepto)",
+    "en": "Juego Las casas de colores (pantalla de concepto)"
+   },
+   "file": "content/art/mockups/color_houses.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.7777777777777777,
+    "aspect_label": "16:9",
+    "min_width": 1280,
+    "recommended_px": "1600×900",
+    "max_kb": 1500,
+    "transparent": false
+   },
+   "consumers": [
+    "landing",
+    "ads",
+    "video"
+   ]
+  },
+  {
+   "id": "screen.build_house",
+   "group": "screens",
+   "description": {
+    "es": "Juego Construye tu casita (pantalla de concepto)",
+    "en": "Juego Construye tu casita (pantalla de concepto)"
+   },
+   "file": "content/art/mockups/build_house.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.7777777777777777,
+    "aspect_label": "16:9",
+    "min_width": 1280,
+    "recommended_px": "1600×900",
+    "max_kb": 1500,
+    "transparent": false
+   },
+   "consumers": [
+    "landing",
+    "ads",
+    "video"
+   ]
+  },
+  {
+   "id": "screen.count_pots",
+   "group": "screens",
+   "description": {
+    "es": "Juego Cuenta las macetas (pantalla de concepto)",
+    "en": "Juego Cuenta las macetas (pantalla de concepto)"
+   },
+   "file": "content/art/mockups/count_pots.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.7777777777777777,
+    "aspect_label": "16:9",
+    "min_width": 1280,
+    "recommended_px": "1600×900",
+    "max_kb": 1500,
+    "transparent": false
+   },
+   "consumers": [
+    "landing",
+    "ads",
+    "video"
+   ]
+  },
+  {
+   "id": "vocab.sol",
+   "group": "vocab",
+   "description": {
+    "es": "Ilustración de vocabulario: el sol",
+    "en": "Vocabulary illustration: the sun"
+   },
+   "file": "content/art/vocab/sol.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 512,
+    "recommended_px": "1024×1024",
+    "max_kb": 400,
+    "transparent": true
+   },
+   "consumers": [
+    "landing",
+    "ads",
+    "video",
+    "lead_magnet"
+   ]
+  },
+  {
+   "id": "vocab.luna",
+   "group": "vocab",
+   "description": {
+    "es": "Ilustración de vocabulario: la luna",
+    "en": "Vocabulary illustration: the moon"
+   },
+   "file": "content/art/vocab/luna.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 512,
+    "recommended_px": "1024×1024",
+    "max_kb": 400,
+    "transparent": true
+   },
+   "consumers": [
+    "landing",
+    "ads",
+    "video",
+    "lead_magnet"
+   ]
+  },
+  {
+   "id": "vocab.estrella",
+   "group": "vocab",
+   "description": {
+    "es": "Ilustración de vocabulario: la estrella",
+    "en": "Vocabulary illustration: the star"
+   },
+   "file": "content/art/vocab/estrella.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 512,
+    "recommended_px": "1024×1024",
+    "max_kb": 400,
+    "transparent": true
+   },
+   "consumers": [
+    "landing",
+    "ads",
+    "video",
+    "lead_magnet"
+   ]
+  },
+  {
+   "id": "vocab.corazon",
+   "group": "vocab",
+   "description": {
+    "es": "Ilustración de vocabulario: el corazón",
+    "en": "Vocabulary illustration: the heart"
+   },
+   "file": "content/art/vocab/corazon.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 512,
+    "recommended_px": "1024×1024",
+    "max_kb": 400,
+    "transparent": true
+   },
+   "consumers": [
+    "landing",
+    "ads",
+    "video",
+    "lead_magnet"
+   ]
+  },
+  {
+   "id": "vocab.casa",
+   "group": "vocab",
+   "description": {
+    "es": "Ilustración de vocabulario: la casa",
+    "en": "Vocabulary illustration: the house"
+   },
+   "file": "content/art/vocab/casa.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 512,
+    "recommended_px": "1024×1024",
+    "max_kb": 400,
+    "transparent": true
+   },
+   "consumers": [
+    "landing",
+    "ads",
+    "video",
+    "lead_magnet"
+   ]
+  },
+  {
+   "id": "vocab.flor",
+   "group": "vocab",
+   "description": {
+    "es": "Ilustración de vocabulario: la flor",
+    "en": "Vocabulary illustration: the flower"
+   },
+   "file": "content/art/vocab/flor.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 512,
+    "recommended_px": "1024×1024",
+    "max_kb": 400,
+    "transparent": true
+   },
+   "consumers": [
+    "landing",
+    "ads",
+    "video",
+    "lead_magnet"
+   ]
+  },
+  {
+   "id": "vocab.arbol",
+   "group": "vocab",
+   "description": {
+    "es": "Ilustración de vocabulario: el árbol",
+    "en": "Vocabulary illustration: the tree"
+   },
+   "file": "content/art/vocab/arbol.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 512,
+    "recommended_px": "1024×1024",
+    "max_kb": 400,
+    "transparent": true
+   },
+   "consumers": [
+    "landing",
+    "ads",
+    "video",
+    "lead_magnet"
+   ]
+  },
+  {
+   "id": "vocab.globo",
+   "group": "vocab",
+   "description": {
+    "es": "Ilustración de vocabulario: el globo",
+    "en": "Vocabulary illustration: the balloon"
+   },
+   "file": "content/art/vocab/globo.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 512,
+    "recommended_px": "1024×1024",
+    "max_kb": 400,
+    "transparent": true
+   },
+   "consumers": [
+    "landing",
+    "ads",
+    "video",
+    "lead_magnet"
+   ]
+  },
+  {
+   "id": "vocab.maceta",
+   "group": "vocab",
+   "description": {
+    "es": "Ilustración de vocabulario: la maceta",
+    "en": "Vocabulary illustration: the flower pot"
+   },
+   "file": "content/art/vocab/maceta.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 512,
+    "recommended_px": "1024×1024",
+    "max_kb": 400,
+    "transparent": true
+   },
+   "consumers": [
+    "landing",
+    "ads",
+    "video",
+    "lead_magnet"
+   ]
+  },
+  {
+   "id": "vocab.ajolote",
+   "group": "vocab",
+   "description": {
+    "es": "Ilustración de vocabulario: el ajolote",
+    "en": "Vocabulary illustration: the axolotl"
+   },
+   "file": "content/art/vocab/ajolote.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 512,
+    "recommended_px": "1024×1024",
+    "max_kb": 400,
+    "transparent": true
+   },
+   "consumers": [
+    "landing",
+    "ads",
+    "video",
+    "lead_magnet"
+   ]
+  },
+  {
+   "id": "vocab.aguacate",
+   "group": "vocab",
+   "description": {
+    "es": "Ilustración de vocabulario: el aguacate",
+    "en": "Vocabulary illustration: the avocado"
+   },
+   "file": "content/art/vocab/aguacate.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 512,
+    "recommended_px": "1024×1024",
+    "max_kb": 400,
+    "transparent": true
+   },
+   "consumers": [
+    "landing",
+    "ads",
+    "video",
+    "lead_magnet"
+   ]
+  },
+  {
+   "id": "vocab.tortuga",
+   "group": "vocab",
+   "description": {
+    "es": "Ilustración de vocabulario: la tortuga",
+    "en": "Vocabulary illustration: the turtle"
+   },
+   "file": "content/art/vocab/tortuga.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 512,
+    "recommended_px": "1024×1024",
+    "max_kb": 400,
+    "transparent": true
+   },
+   "consumers": [
+    "landing",
+    "ads",
+    "video",
+    "lead_magnet"
+   ]
+  },
+  {
+   "id": "vocab.mariposa",
+   "group": "vocab",
+   "description": {
+    "es": "Ilustración de vocabulario: la mariposa",
+    "en": "Vocabulary illustration: the butterfly"
+   },
+   "file": "content/art/vocab/mariposa.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 512,
+    "recommended_px": "1024×1024",
+    "max_kb": 400,
+    "transparent": true
+   },
+   "consumers": [
+    "landing",
+    "ads",
+    "video",
+    "lead_magnet"
+   ]
+  },
+  {
+   "id": "vocab.pez",
+   "group": "vocab",
+   "description": {
+    "es": "Ilustración de vocabulario: el pez",
+    "en": "Vocabulary illustration: the fish"
+   },
+   "file": "content/art/vocab/pez.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 512,
+    "recommended_px": "1024×1024",
+    "max_kb": 400,
+    "transparent": true
+   },
+   "consumers": [
+    "landing",
+    "ads",
+    "video",
+    "lead_magnet"
+   ]
+  },
+  {
+   "id": "vocab.pinata",
+   "group": "vocab",
+   "description": {
+    "es": "Ilustración de vocabulario: la piñata",
+    "en": "Vocabulary illustration: the piñata"
+   },
+   "file": "content/art/vocab/pinata.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 512,
+    "recommended_px": "1024×1024",
+    "max_kb": 400,
+    "transparent": true
+   },
+   "consumers": [
+    "landing",
+    "ads",
+    "video",
+    "lead_magnet"
+   ]
+  },
+  {
+   "id": "vocab.taco",
+   "group": "vocab",
+   "description": {
+    "es": "Ilustración de vocabulario: el taco",
+    "en": "Vocabulary illustration: the taco"
+   },
+   "file": "content/art/vocab/taco.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 512,
+    "recommended_px": "1024×1024",
+    "max_kb": 400,
+    "transparent": true
+   },
+   "consumers": [
+    "landing",
+    "ads",
+    "video",
+    "lead_magnet"
+   ]
+  },
+  {
+   "id": "world.magical_village.icon",
+   "group": "worlds",
+   "description": {
+    "es": "Ícono del mundo «Mi pueblito mágico»",
+    "en": "World icon «My Magical Village»"
+   },
+   "file": "content/art/vocab/casa.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 512,
+    "recommended_px": "1024×1024",
+    "max_kb": 400,
+    "transparent": true
+   },
+   "consumers": [
+    "landing",
+    "parent_store",
+    "ads"
+   ]
+  },
+  {
+   "id": "world.mexican_kitchen.icon",
+   "group": "worlds",
+   "description": {
+    "es": "Ícono del mundo «La cocina de la abuela»",
+    "en": "World icon «Grandma's Kitchen»"
+   },
+   "file": "content/art/vocab/taco.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 512,
+    "recommended_px": "1024×1024",
+    "max_kb": 400,
+    "transparent": true
+   },
+   "consumers": [
+    "landing",
+    "parent_store",
+    "ads"
+   ]
+  },
+  {
+   "id": "world.first_spanish_words.icon",
+   "group": "worlds",
+   "description": {
+    "es": "Ícono del mundo «Mis primeras palabras en español»",
+    "en": "World icon «My First Spanish Words»"
+   },
+   "file": "content/art/vocab/sol.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 512,
+    "recommended_px": "1024×1024",
+    "max_kb": 400,
+    "transparent": true
+   },
+   "consumers": [
+    "landing",
+    "parent_store",
+    "ads"
+   ]
+  },
+  {
+   "id": "world.grandparents_games.icon",
+   "group": "worlds",
+   "description": {
+    "es": "Ícono del mundo «Juegos de mis abuelitos»",
+    "en": "World icon «My Grandparents' Games»"
+   },
+   "file": "content/art/vocab/globo.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 512,
+    "recommended_px": "1024×1024",
+    "max_kb": 400,
+    "transparent": true
+   },
+   "consumers": [
+    "landing",
+    "parent_store",
+    "ads"
+   ]
+  },
+  {
+   "id": "world.xochimilco.icon",
+   "group": "worlds",
+   "description": {
+    "es": "Ícono del mundo «Aventura en Xochimilco»",
+    "en": "World icon «Xochimilco Adventure»"
+   },
+   "file": "content/art/vocab/ajolote.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 512,
+    "recommended_px": "1024×1024",
+    "max_kb": 400,
+    "transparent": true
+   },
+   "consumers": [
+    "landing",
+    "parent_store",
+    "ads"
+   ]
+  },
+  {
+   "id": "world.day_of_the_dead.icon",
+   "group": "worlds",
+   "description": {
+    "es": "Ícono del mundo «Día de Muertos»",
+    "en": "World icon «Day of the Dead»"
+   },
+   "file": "content/art/vocab/flor.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 512,
+    "recommended_px": "1024×1024",
+    "max_kb": 400,
+    "transparent": true
+   },
+   "consumers": [
+    "landing",
+    "parent_store",
+    "ads"
+   ]
+  },
+  {
+   "id": "world.magical_posadas.icon",
+   "group": "worlds",
+   "description": {
+    "es": "Ícono del mundo «Posadas mágicas»",
+    "en": "World icon «Magical Posadas»"
+   },
+   "file": "content/art/vocab/pinata.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 512,
+    "recommended_px": "1024×1024",
+    "max_kb": 400,
+    "transparent": true
+   },
+   "consumers": [
+    "landing",
+    "parent_store",
+    "ads"
+   ]
+  },
+  {
+   "id": "world.little_artisans.icon",
+   "group": "worlds",
+   "description": {
+    "es": "Ícono del mundo «Taller de pequeños artesanos»",
+    "en": "World icon «Little Artisans Workshop»"
+   },
+   "file": "content/art/vocab/maceta.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 512,
+    "recommended_px": "1024×1024",
+    "max_kb": 400,
+    "transparent": true
+   },
+   "consumers": [
+    "landing",
+    "parent_store",
+    "ads"
+   ]
+  },
+  {
+   "id": "world.maya_jungle.icon",
+   "group": "worlds",
+   "description": {
+    "es": "Ícono del mundo «Secretos de la selva maya»",
+    "en": "World icon «Secrets of the Maya Jungle»"
+   },
+   "file": "content/art/vocab/arbol.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 512,
+    "recommended_px": "1024×1024",
+    "max_kb": 400,
+    "transparent": true
+   },
+   "consumers": [
+    "landing",
+    "parent_store",
+    "ads"
+   ]
+  },
+  {
+   "id": "world.monarch_forest.icon",
+   "group": "worlds",
+   "description": {
+    "es": "Ícono del mundo «El bosque de las monarcas»",
+    "en": "World icon «The Monarch Forest»"
+   },
+   "file": "content/art/vocab/mariposa.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 512,
+    "recommended_px": "1024×1024",
+    "max_kb": 400,
+    "transparent": true
+   },
+   "consumers": [
+    "landing",
+    "parent_store",
+    "ads"
+   ]
+  },
+  {
+   "id": "world.mexico_sings_dances.icon",
+   "group": "worlds",
+   "description": {
+    "es": "Ícono del mundo «México canta y baila»",
+    "en": "World icon «Mexico Sings and Dances»"
+   },
+   "file": "content/art/vocab/corazon.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 512,
+    "recommended_px": "1024×1024",
+    "max_kb": 400,
+    "transparent": true
+   },
+   "consumers": [
+    "landing",
+    "parent_store",
+    "ads"
+   ]
+  },
+  {
+   "id": "world.little_market.icon",
+   "group": "worlds",
+   "description": {
+    "es": "Ícono del mundo «Mi pequeño mercadito»",
+    "en": "World icon «My Little Market»"
+   },
+   "file": "content/art/vocab/aguacate.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 512,
+    "recommended_px": "1024×1024",
+    "max_kb": 400,
+    "transparent": true
+   },
+   "consumers": [
+    "landing",
+    "parent_store",
+    "ads"
+   ]
+  },
+  {
+   "id": "world.enchanted_caribbean.icon",
+   "group": "worlds",
+   "description": {
+    "es": "Ícono del mundo «El Caribe encantado»",
+    "en": "World icon «The Enchanted Caribbean»"
+   },
+   "file": "content/art/vocab/tortuga.svg",
+   "status": "placeholder",
+   "required": true,
+   "spec": {
+    "formats": [
+     "png",
+     "svg"
+    ],
+    "aspect": 1.0,
+    "aspect_label": "1:1",
+    "min_width": 512,
+    "recommended_px": "1024×1024",
+    "max_kb": 400,
+    "transparent": true
+   },
+   "consumers": [
+    "landing",
+    "parent_store",
+    "ads"
+   ]
+  }
+ ],
+ "art_packs": []
+}

@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
-# Copia el arte (fuente: content/art) y el lead magnet a la landing estática.
+# Sincroniza el arte con la landing desde el manifiesto (D-022) y copia el lead magnet.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-mkdir -p "$ROOT/apps/landing/assets/art"
-cp -r "$ROOT/content/art/characters" "$ROOT/content/art/mockups" "$ROOT/content/art/vocab" "$ROOT/apps/landing/assets/art/"
+python3 "$ROOT/tools/art/assets.py" sync
 if [ -f "$ROOT/business/lead_magnet/loteria-de-milo.pdf" ]; then
   cp "$ROOT/business/lead_magnet/loteria-de-milo.pdf" "$ROOT/apps/landing/assets/loteria-de-milo.pdf"
 fi

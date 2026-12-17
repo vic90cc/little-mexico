@@ -1,0 +1,210 @@
+"""Registro de recursos gráficos (D-022): el código usa asset_id y un Art Pack externo se integra sin tocar la lógica.
+
+Los Art Packs de estas pruebas son SINTÉTICOS (generados aquí, en carpetas temporales).
+"""
+import importlib.util
+import json
+import pathlib
+import re
+import shutil
+import struct
+import zipfile
+import zlib
+
+import pytest
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+spec = importlib.util.spec_from_file_location("assets", ROOT / "tools/art/assets.py")
+assets = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(assets)
+M = assets.load()
+REG = assets.slots(M)
+
+
+def png(w, h, alpha=True, text=None):
+    def chunk(t, d):
+        return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xFFFFFFFF)
+    ctype, bpp = (6, 4) if alpha else (2, 3)
+    raw = b"".join(b"\x00" + b"\x00" * (w * bpp) for _ in range(h))
+    out = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, ctype, 0, 0, 0))
+    if text:
+        out += chunk(b"tEXt", text)
+    return out + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b"")
+
+
+SVG_OK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900"><rect width="1600" height="900" fill="#FFF4DC"/></svg>'
+META = {"pack_version": "SYN-0.1", "created": "2026-12-17", "tool": "SINTÉTICO de prueba", "rights_note": "solo pruebas"}
+
+
+def make_pack(tmp, files, meta=META, name="pack"):
+    d = tmp / name
+    d.mkdir()
+    if meta is not None:
+        (d / "pack.json").write_text(json.dumps(meta), encoding="utf-8")
+    for name, data in files.items():
+        (d / name).write_bytes(data if isinstance(data, bytes) else data.encode())
+    return d
+
+
+def repo_copy(tmp):
+    """Copia mínima del repo para integrar sin tocar el real."""
+    r = tmp / "repo"
+    shutil.copytree(ROOT / "content/art", r / "content/art")
+    (r / "apps/landing").mkdir(parents=True)
+    shutil.copy2(ROOT / "apps/landing/index.html", r / "apps/landing/index.html")
+    (r / "business/catalog").mkdir(parents=True)
+    shutil.copy2(ROOT / "business/catalog/catalog.json", r / "business/catalog/catalog.json")
+    return r
+
+
+# ---------- estado del repositorio ----------
+
+def test_manifest_is_consistent_and_everything_is_placeholder():
+    assert assets.check() == []
+    for s in M["slots"]:
+        assert assets.ID_RE.match(s["id"]) and s["group"] and s["description"]["es"] and s["description"]["en"]
+        assert set(s["spec"]["formats"]) <= set(assets.FORMATS)
+        if s["required"]:
+            assert s["file"] and (ROOT / s["file"]).is_file()
+        assert s["status"] in ("placeholder", "missing"), "hasta el Art Pack todo es placeholder"
+    assert M["art_packs"] == []
+
+
+def test_every_catalog_world_has_an_icon_slot():
+    cat = json.loads((ROOT / "business/catalog/catalog.json").read_text(encoding="utf-8"))
+    for w in cat["worlds"]:
+        assert "art" not in w, "el catálogo no guarda rutas de arte"
+        assert REG[w["art_id"]]["group"] == "worlds"
+
+
+def test_generated_files_are_in_sync():
+    js = (ROOT / "content/art/asset_paths.js").read_text(encoding="utf-8")
+    paths = json.loads(re.search(r"window\.ASSET_PATHS = (\{.*\});", js, re.S).group(1))
+    assert paths == {s["id"]: s["file"] for s in M["slots"] if s["file"]}, "ejecuta python3 tools/art/assets.py sync"
+    html = (ROOT / "apps/landing/index.html").read_text(encoding="utf-8")
+    assert assets.rewrite_html(html, M) == html, "ejecuta python3 tools/art/assets.py sync"
+    for s in M["slots"]:
+        if s["file"]:
+            assert (ROOT / "apps/landing" / assets.landing_src(s["id"], M)).is_file(), s["id"]
+
+
+def test_no_hardcoded_art_paths_in_code():
+    html = (ROOT / "apps/landing/index.html").read_text(encoding="utf-8")
+    for tag in re.findall(r"<(?:img|link)\b[^>]*>", html):
+        if "assets/art/" in tag:
+            assert "data-asset=" in tag, tag
+    for f in ["tools/video/ad.html", "tools/art/stills.html"]:
+        src = (ROOT / f).read_text(encoding="utf-8")
+        code = re.sub(r"//[^\n]*", "", src)
+        assert not re.search(r"content/art/(?!asset_paths\.js)", code), f
+        for aid in re.findall(r"R\('([a-z0-9_.]+)'\)", src):
+            assert aid in REG, (f, aid)
+        for prefix in re.findall(r"R\('([a-z_]+\.)'\+", src):
+            assert any(i.startswith(prefix) for i in REG), (f, prefix)
+    for f in ["tools/lead_magnet/build_loteria.py", "apps/landing/app.js", "apps/parent-store-prototype/store.js"]:
+        assert not re.search(r"(?:art|vocab|mockups|characters)/[\w.-]+\.(?:svg|png)", (ROOT / f).read_text(encoding="utf-8")), f
+
+
+# ---------- validación del Art Pack ----------
+
+def test_valid_pack_passes_and_reports_missing_required(tmp_path):
+    pack = make_pack(tmp_path, {"vocab.sol.png": png(1024, 1024), "screen.map.svg": SVG_OK,
+                                "README.md": "notas"})
+    r = assets.validate_pack(pack, M)
+    assert r["ok"], r["errors"]
+    assert set(r["files"]) == {"vocab.sol", "screen.map"}
+    assert "vocab.luna" in r["missing_required"]
+
+
+@pytest.mark.parametrize("name,data,msg", [
+    ("vocab.sol.png", png(1024, 768), "proporción"),
+    ("vocab.sol.png", png(256, 256), "ancho mínimo"),
+    ("vocab.sol.png", png(1024, 1024, alpha=False), "transparente"),
+    ("vocab.sol.jpg", b"\xff\xd8\xff", "no permitido"),
+    ("brand.app_icon.png", png(1024, 1024, alpha=True), "no debe tener transparencia"),
+    ("screen.map.svg", SVG_OK.replace("<rect", "<script>alert(1)</script><rect"), "<script>"),
+    ("screen.map.svg", SVG_OK.replace("<rect", '<image href="https://x.example/a.png"/><rect'), "externas"),
+    ("screen.map.svg", SVG_OK.replace("<rect", '<rect onclick="x()"'), "eventos"),
+    ("screen.map.svg", SVG_OK.replace('viewBox="0 0 1600 900"', ""), "viewBox"),
+    ("vocab.inexistente.png", png(512, 512), "ningún asset_id"),
+])
+def test_invalid_files_are_rejected(tmp_path, name, data, msg):
+    r = assets.validate_pack(make_pack(tmp_path, {name: data}), M)
+    assert not r["ok"]
+    assert any(msg in e for e in r["errors"]), r["errors"]
+
+
+def test_pack_requires_provenance(tmp_path):
+    r = assets.validate_pack(make_pack(tmp_path, {"vocab.sol.png": png(512, 512)}, meta=None), M)
+    assert not r["ok"] and any("pack.json" in e for e in r["errors"])
+    r = assets.validate_pack(make_pack(tmp_path, {"vocab.sol.png": png(512, 512)}, meta={"pack_version": "1"}, name="b"), M)
+    assert any("rights_note" in e for e in r["errors"])
+
+
+def test_zip_slip_is_refused(tmp_path):
+    z = tmp_path / "pack.zip"
+    with zipfile.ZipFile(z, "w") as f:
+        f.writestr("../evil.png", png(512, 512))
+    with pytest.raises(SystemExit):
+        assets._open_pack(z)
+
+
+# ---------- integración sin tocar la lógica ----------
+
+def test_apply_integrates_pack_and_updates_derived_files(tmp_path):
+    repo = repo_copy(tmp_path)
+    m = assets.load(repo / "content/art/asset_manifest.json")
+    pack = make_pack(tmp_path, {"vocab.sol.png": png(1024, 1024, text=b"Author\x00someone"),
+                                "screen.map.png": png(1600, 1000, alpha=False),  # 16:10 → rechazado
+                                })
+    assert not assets.validate_pack(pack, m)["ok"]
+    (pack / "screen.map.png").unlink()
+    (pack / "screen.map.png").write_bytes(png(1600, 900, alpha=False))
+    (pack / "world.mexican_kitchen.icon.png").write_bytes(png(1024, 1024))
+    r = assets.validate_pack(pack, m)
+    assert r["ok"], r["errors"]
+    assert any("metadatos tEXt" in w for w in r["warnings"])
+    changed = assets.apply_pack(r, m, root=repo)
+    assets.sync(m, root=repo)
+    assert sorted(changed) == ["screen.map", "vocab.sol", "world.mexican_kitchen.icon"]
+    reg = assets.slots(m)
+    assert reg["vocab.sol"]["file"] == "content/art/final/vocab/vocab.sol.png"
+    assert reg["vocab.sol"]["status"] == "final" and reg["vocab.sol"]["placeholder_file"] == "content/art/vocab/sol.svg"
+    assert reg["vocab.luna"]["status"] == "placeholder"
+    assert (repo / "content/art/vocab/sol.svg").is_file(), "el placeholder se conserva"
+    data = (repo / "content/art/final/vocab/vocab.sol.png").read_bytes()
+    assert assets.png_info(data)["metadata"] == [] and b"someone" not in data
+    html = (repo / "apps/landing/index.html").read_text(encoding="utf-8")
+    tag = re.search(r'<img data-asset="screen\.map"[^>]*>', html).group(0)
+    assert 'src="assets/art/final/screens/screen.map.png"' in tag and 'width="800" height="450"' in tag
+    assert 'data-asset="vocab.sol" src="assets/art/final/vocab/vocab.sol.png"' in html
+    assert (repo / "apps/landing/assets/art/final/vocab/vocab.sol.png").is_file()
+    paths = (repo / "content/art/asset_paths.js").read_text(encoding="utf-8")
+    assert '"world.mexican_kitchen.icon": "content/art/final/worlds/world.mexican_kitchen.icon.png"' in paths
+    assert m["art_packs"][-1]["pack_version"] == "SYN-0.1"
+    # El catálogo (lógica de negocio) no cambió: solo guarda art_id
+    assert (repo / "business/catalog/catalog.json").read_bytes() == (ROOT / "business/catalog/catalog.json").read_bytes()
+    assert assets.check(m, root=repo) == []
+
+
+def test_catalog_js_resolves_world_art_through_manifest():
+    js = (ROOT / "apps/landing/catalog.js").read_text(encoding="utf-8")
+    cat = json.loads(re.search(r"window\.CATALOG = (\{.*?\});\nwindow\.EXPERIMENTS", js, re.S).group(1))
+    for w in cat["worlds"]:
+        assert w["art"] == assets.landing_src(w["art_id"], M)
+
+
+def test_art_pack_spec_documents_every_slot():
+    doc = (ROOT / "docs/ART_PACK_SPEC.md").read_text(encoding="utf-8")
+    for s in M["slots"]:
+        aid = s["id"]
+        if aid.startswith("world."):
+            assert aid.split(".")[1] in doc, aid
+        elif aid.startswith("character.milo.") and aid != "character.milo.main":
+            assert "." + aid.split(".")[-1] in doc, aid
+        else:
+            assert aid in doc, aid
+        sp = s["spec"]
+        assert sp["aspect_label"] in doc and f"{sp['min_width']} px" in doc
+    assert f"Requeridos ({sum(s['required'] for s in M['slots'])})" in doc
+    assert f"Opcionales ({sum(not s['required'] for s in M['slots'])})" in doc

@@ -6,9 +6,16 @@ Un test verifica que el archivo generado coincide con las fuentes.
 """
 import json
 import pathlib
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools/art"))
+import assets  # noqa: E402  (registro de recursos, D-022)
+
 catalog = json.loads((ROOT / "business/catalog/catalog.json").read_text(encoding="utf-8"))
+_manifest = assets.load()
+for _w in catalog["worlds"]:  # el catálogo guarda art_id; la landing recibe la ruta resuelta
+    _w["art"] = assets.landing_src(_w["art_id"], _manifest)
 experiments = json.loads((ROOT / "business/experiments/experiments.json").read_text(encoding="utf-8"))
 out = ROOT / "apps/landing/catalog.js"
 out.write_text(

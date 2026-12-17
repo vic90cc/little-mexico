@@ -13,6 +13,8 @@ def test_catalog_js_matches_sources():
     js = (ROOT / "apps/landing/catalog.js").read_text(encoding="utf-8")
     cat = json.loads(re.search(r"window\.CATALOG = (\{.*?\});\nwindow\.EXPERIMENTS", js, re.S).group(1))
     exp = json.loads(re.search(r"window\.EXPERIMENTS = (\{.*\});", js, re.S).group(1))
+    for w in cat["worlds"]:  # la ruta la agrega el build desde el manifiesto de recursos (D-022)
+        w.pop("art")
     assert cat == CATALOG and exp == EXPERIMENTS, "ejecuta tools/landing/build_catalog_js.py"
 
 
@@ -68,7 +70,10 @@ def test_every_premium_world_has_single_product_and_grand_has_all():
 
 
 def test_world_art_exists():
-    for w in CATALOG["worlds"]:
+    js = (ROOT / "apps/landing/catalog.js").read_text(encoding="utf-8")
+    cat = json.loads(re.search(r"window\.CATALOG = (\{.*?\});\nwindow\.EXPERIMENTS", js, re.S).group(1))
+    for w in cat["worlds"]:
+        assert w["art_id"] == f"world.{w['world_id']}.icon"
         assert (ROOT / "apps/landing" / w["art"]).exists(), w["art"]
 
 

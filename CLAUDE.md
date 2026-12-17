@@ -46,7 +46,7 @@ business/            investigación, segmentos, plan, validación, campaña, Fin
   analytics/         experiment_metrics.csv (SOLO REAL) + analyze.py
   finops/            escenarios de compra única + rentabilidad por mundo
   lead_magnet/       lotería de Milo (HTML → PDF; borrador)
-content/art/         SVG originales: Milo, mockups, vocabulario
+content/art/         arte PLACEHOLDER + asset_manifest.json (slots por asset_id, D-022); final/ = Art Pack integrado
 content/video/       videos de concepto para anuncios (generados; sin voz)
 content/ads/         imágenes fijas 1080×1080 para anuncios (generadas)
 deploy/              site.config.json (datos del responsable para publicar; vacío en el repo)
@@ -66,7 +66,8 @@ python3 -m pytest -q tests/python              # catálogo, análisis, FinOps, p
 node --test tests/landing/*.test.js            # E2E de la landing (Chromium local de Playwright)
 python3 tools/landing/build_catalog_js.py      # tras editar catalog.json o experiments.json
 (cd packages/little_commerce && dart test)     # lógica de compras (PATH=/opt/flutter/bin:$PATH en este contenedor)
-python3 tools/art/build_vocab_svgs.py && python3 tools/art/build_mockups.py && bash tools/art/sync_landing_assets.sh
+python3 tools/art/assets.py check|report|sync     # registro de recursos por asset_id (D-022)
+python3 tools/art/assets.py import <pack.zip> [--apply]  # validar / integrar el Little México Art Pack (docs/ART_PACK_SPEC.md)
 python3 tools/lead_magnet/build_loteria.py && node tools/lead_magnet/print_pdf.js && bash tools/art/sync_landing_assets.sh
 python3 business/analytics/analyze.py [--synthetic]
 python3 business/finops/scenarios.py && python3 business/finops/world_profitability.py
@@ -85,8 +86,9 @@ python3 tools/test_server/server.py            # MODO PRUEBA local (formulario y
 - Etiqueta todo dato como HECHO / ESTIMACIÓN / HIPÓTESIS / PENDIENTE, y todo arte como concepto, prototipo o final.
 - Los precios y productos solo se cambian en `business/catalog/catalog.json` (modelo v2 aprobado el 2026-12-17; precios = hipótesis). `product_id` ≠ `world_id`.
 - `apps/landing/config.js` permanece en `demo` dentro del repositorio; el modo `test` solo lo inyecta el servidor local; el modo `live` solo lo genera `tools/deploy/build_netlify.py` en `dist/` (ignorado por git) con los datos del fundador (D-017). Publicar es acción del fundador.
+- **Arte (D-022):** el arte definitivo viene de fuera (ChatGPT, Little México Art Pack). No se rediseña arte aquí. El código referencia arte **solo por `asset_id`** del manifiesto, nunca por ruta. Para un slot nuevo, agrega una entrada al manifiesto con su `spec` y documéntala en docs/ART_PACK_SPEC.md.
 - Datos sintéticos solo en `tests/fixtures/`, con ids `SYN-`.
-- Commits locales, pequeños y descriptivos, sin datos personales ni secretos (`.env` está en .gitignore).
+- Commits pequeños y descriptivos, sin datos personales ni secretos (`.env` está en .gitignore). Repositorio remoto: `vic90cc/radar-competitivo-ai-saas-de-inteligencia-competitiva` (rama `main`). El fundador autorizó guardar ahí el trabajo de la sesión.
 
 ## Definition of Done (Fase 0)
 Un entregable está terminado cuando:
