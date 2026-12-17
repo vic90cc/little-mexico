@@ -77,6 +77,7 @@ python3 tools/campaign/build_campaign.py [--check]  # experimento LA14: valida c
 node tools/video/render.js                     # los 7 videos (A1, B1, A2, B2 + Reels LA14-A/B/C) → content/video/ (Playwright + ffmpeg)
 node tools/art/build_ad_stills.js              # imágenes fijas de anuncios → content/ads/ y og.png
 python3 tools/deploy/build_netlify.py [--preview]  # carpeta publicable dist/netlify/ (requiere deploy/site.config.json; guía docs/LAUNCH_GUIDE.md)
+python3 tools/review/build_review_zip.py        # dist/Little_Mexico_Prelaunch_Review.zip (auditoría externa; escanea secretos y correos)
 python3 tools/muse/build_kit.py                # dist/MUSE_CAMPAIGN_KIT.zip (+ business/muse/MUSE_NEXT_PROMPT.md)
 python3 -m http.server -d apps/landing 8080    # vista previa en modo demo: http://localhost:8080/?lang=en&msg=spanish&offer=bundle3
 python3 tools/test_server/server.py            # MODO PRUEBA local (formulario y reserva simulada): http://127.0.0.1:8787/ (docs/TEST_MODE.md)

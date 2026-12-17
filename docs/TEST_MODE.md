@@ -67,4 +67,4 @@ Así no hace falta ninguna clave secreta en el repositorio: un Payment Link es u
 - **A2:** un proveedor real para el formulario, con su política de datos revisada; el aviso de privacidad final, con el nombre del responsable y un correo de contacto; y el doble opt-in real por correo.
 - **A5:** un Payment Link de Stripe en modo live, el alta fiscal y la cuenta bancaria. También hay que revisar los términos de Stripe para preventas reembolsables.
 - **Textos:** con la reserva activa, la landing debe dejar de decir «No cobramos nada en esta etapa» y explicar la reserva opcional. También habrá que actualizar el test de honestidad (`tests/landing/landing.test.js`), que hoy exige ese texto.
-- El modo `live` no existe en el código. Añadirlo será un cambio explícito y revisado.
+- **Actualización (D-017):** el modo `live` ya existe, pero solo para el formulario (Netlify Forms). Lo genera `tools/deploy/build_netlify.py` en `dist/` y lleva la reserva desactivada (`reservationUrl: null`). Ver `docs/LAUNCH_GUIDE.md`.

@@ -17,6 +17,10 @@
 ## Tarea en ejecución
 Ninguna interrumpida. **El experimento LA14 está listo para aprobar:** 6 anuncios, 3 Reels, 14 días orgánicos y el plan. Se esperan la aprobación de A1–A3 y la decisión sobre la edad que se anuncia (3–6 o 3–5).
 
+## Paquete de auditoría (después de LA14)
+- `tools/review/build_review_zip.py` → `dist/Little_Mexico_Prelaunch_Review.zip`. Las fuentes nuevas están en `docs/review/` (README, ESTADO_FORMULARIO_Y_RESERVA y BLOQUEOS_Y_APROBACIONES); las capturas y el log, en `docs/evidence/prelaunch/`.
+- `docs/TEST_MODE.md` §3 decía que el modo live no existía. Ya se corrigió, según D-017.
+
 ## Archivos del incremento LA14 + Art Packs 3.0 y 4.0
 - **Campaña:**
   - `business/campaigns/la-14d/`: `campaign.json` (fuente única), `PLAN.md` y los generados `ADS.md`, `ORGANIC_CALENDAR.md`, `ads_manager_setup.csv`, `urls.csv` y `organic_calendar.csv`;
