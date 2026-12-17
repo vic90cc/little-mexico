@@ -1,0 +1,27 @@
+# Embudo de validación — DATOS REALES
+
+Sin filas. No hay datos reales todavía: ninguna campaña se ha lanzado.
+ESCENARIOS HIPOTÉTICOS DE COMPRA ÚNICA — no son pronósticos ni resultados
+escenario       AOV 1ª órd/comp   ARPPU neto/comp  neto-CAC mundos p/CAC  contrib-fijos MXN/mes  equilibrio comp/mes
+brief_ejemplo     4.99     1.00    4.99      4.24     -5.76            3                -10,365                  n/d
+conservador       5.79     1.10    6.29      4.07    -13.93            6                 -5,514                  n/d
+base              7.79     1.25    9.04      7.33     -2.67            3                 -3,387                  n/d
+optimista        10.19     1.60   14.38     11.82      4.82            2                 12,519                  5.8
+Nota: 'mundos p/CAC' = compras de un mundo individual necesarias para recuperar el CAC.
+RENTABILIDAD POR MUNDO — HIPÓTESIS (ventas reales: solo si actual_units tiene datos de la tienda)
+mundo                         horas  costo 1er año  neto/unidad  equilibrio   vendidas     margen
+mexican_kitchen                  36           0.00         4.11           0  sin datos  sin datos
+mexican_kitchen_full_cost        36         875.00         4.11         213  sin datos  sin datos
+first_spanish_words              44           0.00         4.11           0  sin datos  sin datos
+ 1. La cocina de la abuela                65.0
+ 2. Día de Muertos                        60.0
+ 3. Mis primeras palabras en español      60.0
+ 4. Mi pequeño mercadito                  55.0
+ 5. Posadas mágicas                       55.0
+ 6. Juegos de mis abuelitos               53.0
+ 7. El bosque de las monarcas             50.0
+ 8. Aventura en Xochimilco                50.0
+ 9. Taller de pequeños artesanos          49.0
+10. Secretos de la selva maya             47.0
+11. México canta y baila                  46.0
+12. El Caribe encantado                   44.0

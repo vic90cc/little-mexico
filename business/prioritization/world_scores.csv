@@ -1,0 +1,13 @@
+world_id,willingness_to_pay,observed_demand,differentiation,addon_potential,engine_reuse,dev_cost_inverse,seasonality,evidence
+mexican_kitchen,4,0,4,4,5,4,3,HIPÓTESIS: tema cotidiano y familiar; reutiliza clasificación/conteo/secuencias del pueblito
+first_spanish_words,4,0,3,5,4,3,2,HIPÓTESIS: atiende el motivo 'practicar español'; requiere mucho audio
+grandparents_games,3,0,5,3,3,3,2,HIPÓTESIS: muy diferenciador (lotería, trompo); mecánicas nuevas
+xochimilco,3,0,4,3,3,3,2,HIPÓTESIS: conecta con Milo; mecánicas de navegación nuevas
+day_of_the_dead,4,0,4,3,4,3,5,HIPÓTESIS: fuerte estacionalidad oct-nov; requiere revisión cultural cuidadosa
+magical_posadas,3,0,4,3,4,3,5,HIPÓTESIS: estacional diciembre
+little_artisans,3,0,4,3,3,3,1,HIPÓTESIS: creatividad; motor de colorear nuevo
+maya_jungle,3,0,4,3,3,2,1,HIPÓTESIS: arte de escenario complejo
+monarch_forest,3,0,3,3,4,3,3,HIPÓTESIS: estacional nov-mar; ciencias naturales
+mexico_sings_dances,3,0,4,3,2,2,2,HIPÓTESIS: música original costosa de producir
+little_market,3,0,3,4,5,4,1,HIPÓTESIS: reutiliza conteo y clasificación; complementa cocina y palabras
+enchanted_caribbean,3,0,3,2,3,3,2,HIPÓTESIS: tema turístico menos distintivo

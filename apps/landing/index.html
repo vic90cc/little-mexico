@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Little México — Un pedacito de México para las grandes aventuras de tus hijos</title>
+  <meta name="description" content="Concepto en desarrollo: parque cultural mexicano digital para niños de 3 a 5 años. Un mundo gratis, sin anuncios y aventuras de pago único. Únete a la beta para padres.">
+  <meta name="robots" content="noindex">
+  <!-- Sin analítica, sin píxeles, sin recursos de terceros: todo es local. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; frame-src 'none'">
+  <link rel="icon" href="assets/art/characters/milo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
+  <div class="mode-banner" id="mode-banner" role="note" hidden data-i18n="mode_test">MODO PRUEBA LOCAL · no es un sitio público · no se cobra · usa solo correos de prueba (@example.com)</div>
+  <div class="papel" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="#" aria-label="Little México">
+      <img src="assets/art/characters/milo.svg" alt="" width="44" height="48">
+      <span>Little <b>México</b></span>
+    </a>
+    <span class="badge" data-i18n="badge">Concepto · en desarrollo</span>
+    <nav class="lang" aria-label="Idioma / Language">
+      <button type="button" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="eyebrow">Para familias con peques de 3 a 5 años</p>
+        <h1 id="headline" data-msg="headline">Un pedacito de México para las grandes aventuras de tus hijos.</h1>
+        <p class="lead" data-msg="lead">Descubre nuestras tradiciones, practica español y juega a tu ritmo. Sin mensualidades obligatorias.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="#beta" id="cta-hero">Quiero probarlo</a>
+          <a class="btn ghost" href="#mundos" data-i18n="cta_worlds">Ver los mundos</a>
+        </div>
+        <p class="honest" data-i18n="honest">La app todavía no está disponible y ningún mundo está a la venta. Lo que ves aquí es un concepto: buscamos familias que quieran probar la primera versión.</p>
+      </div>
+      <div class="hero-art">
+        <div class="sun" aria-hidden="true"></div>
+        <img src="assets/art/characters/milo.svg" alt="Milo, un ajolote rosa con pañoleta turquesa, saluda" data-i18n-alt="milo_alt" width="360" height="396">
+      </div>
+    </section>
+
+    <section class="status" aria-labelledby="status-h">
+      <h2 id="status-h" data-i18n="status_h">Qué existe hoy y qué no</h2>
+      <div class="grid2">
+        <div class="card ok">
+          <h3 data-i18n="today_h">Hoy</h3>
+          <ul>
+            <li data-i18n="today_1">Concepto visual de Milo, el mapa y tres juegos.</li>
+            <li data-i18n="today_2">Lotería imprimible gratuita de 16 palabras en español e inglés.</li>
+            <li data-i18n="today_3">Una lista de espera para la beta de padres.</li>
+          </ul>
+        </div>
+        <div class="card todo">
+          <h3 data-i18n="notyet_h">Todavía no</h3>
+          <ul>
+            <li data-i18n="notyet_1">La app no se puede descargar aún.</li>
+            <li data-i18n="notyet_2">Ningún mundo está terminado ni a la venta; no hay fecha de lanzamiento.</li>
+            <li data-i18n="notyet_3">No cobramos nada en esta etapa.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo" class="demo" aria-labelledby="demo-h">
+      <h2 id="demo-h" data-i18n="demo_h">Así imaginamos el parque</h2>
+      <p class="sub" data-i18n="demo_sub">Imágenes conceptuales (prototipo). El arte final puede cambiar.</p>
+      <div class="gallery">
+        <figure><img src="assets/art/mockups/map.svg" alt="Concepto del mapa: plaza con kiosco, casas de colores y Milo" data-i18n-alt="alt_map" loading="lazy" width="800" height="450"><figcaption data-i18n="cap_map">El pueblito: un mapa para explorar, no un menú.</figcaption></figure>
+        <figure><img src="assets/art/mockups/color_houses.svg" alt="Concepto del juego Las casas de colores" data-i18n-alt="alt_g1" loading="lazy" width="800" height="450"><figcaption data-i18n="cap_g1">Las casas de colores: cada color también tiene un símbolo.</figcaption></figure>
+        <figure><img src="assets/art/mockups/build_house.svg" alt="Concepto del juego Construye tu casita" data-i18n-alt="alt_g2" loading="lazy" width="800" height="450"><figcaption data-i18n="cap_g2">Construye tu casita: rompecabezas de 2 a 4 piezas.</figcaption></figure>
+        <figure><img src="assets/art/mockups/count_pots.svg" alt="Concepto del juego Cuenta las macetas" data-i18n-alt="alt_g3" loading="lazy" width="800" height="450"><figcaption data-i18n="cap_g3">Cuenta las macetas: números del 1 al 3 con puntos.</figcaption></figure>
+      </div>
+      <div class="card friends">
+        <h3 data-i18n="friends_h">Milo y sus amigos</h3>
+        <p data-i18n="friends_p">Milo, el ajolote, es nuestro guía. En diseño (aún sin arte): Balam el jaguar, Quetzali el quetzal, Moni la mariposa monarca, Xolo el xoloitzcuintle y Tita la tortuga marina. Todos son personajes originales.</p>
+      </div>
+    </section>
+
+    <section id="mundos" class="worlds" aria-labelledby="worlds-h">
+      <h2 id="worlds-h" data-i18n="worlds_h">Un mundo gratis y aventuras de pago único</h2>
+      <p class="sub" data-i18n="worlds_sub">Mundos propuestos. El orden en que los construyamos depende de lo que elijan las familias.</p>
+      <div class="free-world" id="free-world"></div>
+      <div class="world-grid" id="world-grid"></div>
+    </section>
+
+    <section class="benefits" aria-labelledby="ben-h">
+      <h2 id="ben-h" data-i18n="ben_h">Lo que queremos construir contigo</h2>
+      <div class="grid4">
+        <div class="card"><h3 data-i18n="b1_h">Sin anuncios</h3><p data-i18n="b1_p">Sin publicidad ni compras dentro del área infantil. Las compras serán solo para adultos.</p></div>
+        <div class="card"><h3 data-i18n="b2_h">Pagos únicos</h3><p data-i18n="b2_p">Compras cada mundo una sola vez y lo conservas, sin cargos recurrentes. Podrás restaurar tus compras.</p></div>
+        <div class="card"><h3 data-i18n="b3_h">Cultura y español</h3><p data-i18n="b3_p">Tradiciones, comida y juegos mexicanos con audio en español de México y apoyo en inglés para adultos.</p></div>
+        <div class="card"><h3 data-i18n="b4_h">Sin conexión</h3><p data-i18n="b4_p">Pensado para funcionar sin internet, con un panel para adultos e imprimibles para jugar en familia.</p></div>
+      </div>
+    </section>
+
+    <section id="precios" class="pricing" aria-labelledby="price-h">
+      <h2 id="price-h" data-i18n="price_h">Precio experimental</h2>
+      <p class="sub" data-i18n="price_sub">Precios tentativos de pago único: pueden cambiar. Ningún mundo está a la venta todavía y en esta etapa no se cobra nada.</p>
+      <div class="plans" id="plans"></div>
+      <div class="sub-exp" id="sub-exp" hidden>
+        <h3 data-i18n="subexp_h">Idea en evaluación: suscripción opcional</h3>
+        <p id="subexp-p"></p>
+      </div>
+      <p class="fine" data-i18n="price_fine">Los paquetes solo se venderán cuando todos sus mundos existan. No vendemos acceso a mundos futuros. Los precios finales los mostrará la tienda de tu país.</p>
+    </section>
+
+    <section class="magnet" aria-labelledby="mag-h">
+      <div class="magnet-art"><img src="assets/art/vocab/sol.svg" alt="" width="70" height="70"><img src="assets/art/vocab/ajolote.svg" alt="" width="70" height="70"><img src="assets/art/vocab/aguacate.svg" alt="" width="70" height="70"><img src="assets/art/vocab/pinata.svg" alt="" width="70" height="70"></div>
+      <div>
+        <h2 id="mag-h" data-i18n="mag_h">Regalo: Lotería de Milo para imprimir</h2>
+        <p data-i18n="mag_p">16 palabras en español e inglés para jugar en familia. Descarga directa, sin registro.</p>
+        <a class="btn secondary" id="magnet-link" href="assets/loteria-de-milo.pdf" download data-i18n="mag_btn">Descargar PDF</a>
+      </div>
+    </section>
+
+    <section id="beta" class="beta" aria-labelledby="beta-h">
+      <h2 id="beta-h" data-i18n="beta_h">Únete a la beta para padres</h2>
+      <p class="sub" data-i18n="beta_sub">Solo para personas adultas. No pedimos ningún dato de niñas o niños.</p>
+      <form id="beta-form" novalidate>
+        <div class="field">
+          <label for="email" data-i18n="f_email">Tu correo electrónico</label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err">
+          <p class="err" id="email-err" role="alert" hidden data-i18n="e_email">Escribe un correo válido.</p>
+        </div>
+        <fieldset class="field">
+          <legend data-i18n="f_interest">¿Qué te interesa más?</legend>
+          <label class="opt"><input type="radio" name="interest" value="roots" checked> <span data-i18n="i_roots">Compartir raíces y tradiciones</span></label>
+          <label class="opt"><input type="radio" name="interest" value="spanish"> <span data-i18n="i_spanish">Que practique español jugando</span></label>
+          <label class="opt"><input type="radio" name="interest" value="both"> <span data-i18n="i_both">Ambas</span></label>
+        </fieldset>
+        <fieldset class="field" aria-describedby="worlds-err">
+          <legend data-i18n="f_worlds">¿Qué mundos te gustaría primero? (opcional, hasta 3)</legend>
+          <div class="world-picks" id="world-picks"></div>
+          <p class="err" id="worlds-err" role="alert" hidden data-i18n="e_worlds">Elige como máximo 3 mundos.</p>
+        </fieldset>
+        <fieldset class="field">
+          <legend data-i18n="f_pay">Si te gusta, ¿cómo preferirías pagar?</legend>
+          <label class="opt"><input type="radio" name="pay_pref" value="singles"> <span data-i18n="p_singles">Comprar solo los mundos que quiera</span></label>
+          <label class="opt"><input type="radio" name="pay_pref" value="bundle"> <span data-i18n="p_bundle">Un paquete de varios mundos</span></label>
+          <label class="opt"><input type="radio" name="pay_pref" value="subscription"> <span data-i18n="p_sub">Una suscripción opcional (si existiera)</span></label>
+          <label class="opt"><input type="radio" name="pay_pref" value="unsure" checked> <span data-i18n="p_unsure">Aún no lo sé</span></label>
+        </fieldset>
+        <label class="check"><input type="checkbox" id="adult" required> <span data-i18n="f_adult">Tengo 18 años o más y soy madre, padre, tutor o familiar.</span></label>
+        <label class="check"><input type="checkbox" id="privacy" required> <span data-i18n="f_privacy">Leí el aviso de privacidad y acepto que me contacten sobre la beta.</span></label>
+        <label class="check"><input type="checkbox" id="news"> <span data-i18n="f_news">Opcional: quiero recibir novedades (puedo darme de baja cuando quiera).</span></label>
+        <p class="err" id="consent-err" role="alert" hidden data-i18n="e_consent">Para continuar, confirma que eres adulto y acepta el aviso de privacidad.</p>
+        <p class="hp" aria-hidden="true"><label>No llenar / Do not fill <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <input type="hidden" name="msg" id="msg">
+        <input type="hidden" name="offer" id="offer">
+        <input type="hidden" name="utm_campaign" id="utm_campaign">
+        <button class="btn primary" type="submit" id="submit">Quiero probarlo</button>
+        <div class="success" id="success" role="status" hidden>
+          <strong data-i18n="ok_h">¡Gracias!</strong>
+          <span id="ok-p" data-i18n="ok_p">Modo demostración: este formulario todavía no envía ni guarda ningún dato.</span>
+        </div>
+        <p class="err" id="send-err" role="alert" hidden data-i18n="e_send">No pudimos registrarte. Inténtalo de nuevo en unos minutos.</p>
+      </form>
+    </section>
+
+    <section id="reserva" class="reserve" aria-labelledby="res-h" hidden>
+      <h2 id="res-h" data-i18n="res_h">Reserva de Familia Fundadora</h2>
+      <p class="sub"><span data-i18n="res_sub">Opcional y 100% reembolsable. La beta para padres sigue siendo gratuita.</span> <strong class="res-amount"></strong></p>
+      <div class="card terms">
+        <h3 data-i18n="res_terms_h">Términos de la reserva</h3>
+        <ul>
+          <li data-i18n="res_t1">Reservas un lugar prioritario en la beta para adultos, el paquete de imprimibles y voz en encuestas de contenido.</li>
+          <li data-i18n="res_t2">La app todavía no existe. La reserva no es la compra de ningún mundo ni un crédito para compras dentro de la app.</li>
+          <li data-i18n="res_t3">Reembolso total cuando lo pidas, sin preguntas, hasta el lanzamiento.</li>
+          <li id="res-t4"></li>
+          <li data-i18n="res_t5">Solo personas adultas. El cobro lo procesa un tercero; nunca pedimos datos de menores.</li>
+        </ul>
+      </div>
+      <label class="check"><input type="checkbox" id="res-accept"> <span data-i18n="res_accept">Tengo 18 años o más y acepto los términos de la reserva.</span></label>
+      <p class="err" id="res-err" role="alert" hidden data-i18n="e_res">Acepta los términos para continuar.</p>
+      <a class="btn secondary" id="res-btn" href="#reserva"></a>
+      <div class="success" id="res-ok" role="status" hidden><strong data-i18n="res_ok_h">¡Reserva recibida!</strong><span data-i18n="res_ok_p">Gracias por apoyar a Little México desde el inicio. Recibirás tu recibo del procesador de pagos.</span></div>
+      <p class="err" id="res-cancel" role="status" hidden data-i18n="res_cancel">No se realizó ningún cargo. Puedes reservar cuando quieras.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h" data-i18n="faq_h">Preguntas frecuentes</h2>
+      <details><summary data-i18n="q1">¿Cuándo estará lista?</summary><p data-i18n="a1">No hay fecha confirmada. Primero queremos saber si a las familias les interesa; con esa respuesta decidiremos si construir la primera versión.</p></details>
+      <details><summary data-i18n="q4">¿Tendré que pagar una mensualidad?</summary><p data-i18n="a4">No. El plan es un mundo gratuito sin anuncios y que cada mundo adicional se compre una sola vez, sin cargos recurrentes. Solo evaluamos una suscripción opcional si las familias la piden.</p></details>
+      <details><summary data-i18n="q6">Si compro un mundo y luego un paquete que lo incluye, ¿pago dos veces?</summary><p data-i18n="a6">La app te mostrará qué mundos ya tienes y cuáles son nuevos, te pedirá confirmar y te dirá si conviene más comprar los mundos sueltos. Las tiendas fijan el precio de cada paquete, así que no podemos descontar lo que ya compraste; por eso no te sugeriremos paquetes que no te aporten nada.</p></details>
+      <details><summary data-i18n="q7">¿Qué pasa si cambio de teléfono?</summary><p data-i18n="a7">Podrás restaurar tus compras con la misma cuenta de la tienda (App Store o Google Play), según sus reglas.</p></details>
+      <details><summary data-i18n="q2">Mi hijo casi no habla español, ¿le sirve?</summary><p data-i18n="a2">La idea es que sea muy visual y con audio corto en español, con apoyo en inglés para los adultos. Lo validaremos con familias reales antes de prometer nada.</p></details>
+      <details><summary data-i18n="q3">¿Qué datos recopilan?</summary><p data-i18n="a3">En esta página, ninguno: el formulario está en modo demostración. En la app, el plan es guardar el progreso solo en el dispositivo, sin cuentas infantiles, sin anuncios y sin rastreo.</p></details>
+      <details><summary data-i18n="q5">¿Más tiempo de pantalla?</summary><p data-i18n="a5">Las actividades durarán de 1 a 3 minutos, con límites de tiempo para adultos y retos para hacer juntos fuera de la pantalla.</p></details>
+    </section>
+
+    <section id="privacidad" class="privacy" aria-labelledby="priv-h">
+      <h2 id="priv-h" data-i18n="priv_h">Aviso de privacidad (versión mínima, borrador)</h2>
+      <p data-i18n="priv_1">Responsable: el equipo de Little México (nombre de trabajo). Esta página no usa cookies, analítica ni píxeles publicitarios.</p>
+      <p data-i18n="priv_2">Cuando el registro se active, solo pediremos el correo de una persona adulta, su interés, los mundos que prefiere y cómo preferiría pagar, para invitarla a la beta y, si lo elige, enviarle novedades. No pedimos datos de menores. Puedes pedir que borremos tus datos en cualquier momento.</p>
+      <p data-i18n="priv_3">Este aviso es un borrador y requiere revisión legal antes de publicarse.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p data-i18n="foot">© 2026 Little México · Nombre de trabajo, disponibilidad de marca pendiente · Concepto, no es un producto disponible.</p>
+  </footer>
+  <script src="config.js"></script>
+  <script src="catalog.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

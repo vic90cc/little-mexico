@@ -1,0 +1,92 @@
+# CLAUDE.md — Little México
+
+**Brief maestro:** [Little_Mexico_Prompt_Maestro_Claude_Code.md](Little_Mexico_Prompt_Maestro_Claude_Code.md). Es la fuente de verdad; este archivo lo resume sin copiarlo.
+
+## Qué es
+Little México (nombre de trabajo; marca pendiente) es un parque cultural mexicano digital para niños de 3 a 5 años. El comprador es una persona adulta: primero familias mexicoamericanas en EUA (piloto en LA) y México como control.
+
+**Modelo comercial (v2, D-011):** un mundo gratis + mundos y paquetes de **pago único**; sin suscripción obligatoria, anuncios ni monedas virtuales. Regla: `.claude/rules/monetization.md`.
+
+**Principio rector:** encontrar adultos que paguen por una experiencia infantil mexicana original y segura, operable con 4 horas por semana y $5,000 MXN. No se trata de hacer un juego enorme.
+
+## Fase actual: **0 — Validación comercial** (ver PROJECT_STATUS.md)
+- **Permitido:** trabajo local y reversible (docs, landing, arte, análisis, pruebas).
+- **Prohibido hasta el GO:** construir el juego Flutter (`apps/mobile/` está en pausa), un backend, compras reales o cuentas de tienda. La lógica de compras se desarrolla solo como paquete Dart simulado.
+- **Gate GO:** ≥5 hogares independientes pagan o reservan por una vía aprobada y el fundador aprueba (business/VALIDATION_PLAN.md §4).
+
+## Siempre requiere aprobación del fundador
+Gastar, publicar, contactar a personas, captar datos, cobrar, hacer push, desplegar, instalar herramientas globales o aceptar licencias. Ver `.claude/rules/approvals-and-budget.md` y la lista A1–A8 en VALIDATION_PLAN.md §6.
+
+## Seguridad infantil (bloqueante)
+Ver `.claude/rules/child-safety.md`. Resumen:
+- ningún dato de menores en ninguna parte;
+- sin trackers;
+- la prueba con la niña de 3 años no deja datos en el repositorio.
+
+## Estructura
+```
+apps/landing/        landing estática ES/EN (index.html, styles.css, app.js, catalog.js generado)
+apps/parent-store-prototype/  prototipo HTML de la tienda parental (compras simuladas)
+apps/mobile/         prototipo Flutter PAUSADO (sin compilar; ver PAUSED.md)
+business/            investigación, segmentos, plan, validación, campaña, FinOps, WORLD_PRIORITIZATION.md
+  catalog/catalog.json   FUENTE ÚNICA de mundos, productos, paquetes, precios y reserva (hipótesis)
+  experiments/       mensajes y ofertas EXP-A…E
+  prioritization/    pesos + puntajes → WORLD_PRIORITIZATION.md
+  muse/              intercambio por archivos con Muse + validate.py
+  analytics/         experiment_metrics.csv (SOLO REAL) + analyze.py
+  finops/            escenarios de compra única + rentabilidad por mundo
+  lead_magnet/       lotería de Milo (HTML → PDF; borrador)
+content/art/         SVG originales: Milo, mockups, vocabulario
+content/video/       videos de concepto para anuncios (generados; sin voz)
+content/ads/         imágenes fijas 1080×1080 para anuncios (generadas)
+deploy/              site.config.json (datos del responsable para publicar; vacío en el repo)
+dist/                builds de publicación y kit de Muse (ignorado por git)
+docs/                MONETIZATION, ARCHITECTURE, PARENT_STORE, TEST_STRATEGY, TEST_MODE, VISUAL_CONCEPT, evidence/
+packages/little_commerce/  Dart puro: catálogo, entitlements, asesor de paquetes, PurchaseProvider simulado
+tests/               python/ (pytest), landing/ (node:test + Playwright), fixtures/ (SINTÉTICOS)
+tools/               generadores de arte, catalog.js y PDF; test_server/ (modo prueba local)
+private/             datos de prueba locales (ignorado por git; nunca se sube)
+.claude/             agents (5 roles), skills (16), rules (seguridad infantil, aprobaciones, monetización)
+```
+
+## Comandos
+```bash
+bash scripts/check.sh                          # todo: catalog.js, pytest, E2E, análisis, FinOps y dart test
+python3 -m pytest -q tests/python              # catálogo, análisis, FinOps, priorización, Muse, servidor
+node --test tests/landing/*.test.js            # E2E de la landing (Chromium local de Playwright)
+python3 tools/landing/build_catalog_js.py      # tras editar catalog.json o experiments.json
+(cd packages/little_commerce && dart test)     # lógica de compras (PATH=/opt/flutter/bin:$PATH en este contenedor)
+python3 tools/art/build_vocab_svgs.py && python3 tools/art/build_mockups.py && bash tools/art/sync_landing_assets.sh
+python3 tools/lead_magnet/build_loteria.py && node tools/lead_magnet/print_pdf.js && bash tools/art/sync_landing_assets.sh
+python3 business/analytics/analyze.py [--synthetic]
+python3 business/finops/scenarios.py && python3 business/finops/world_profitability.py
+python3 business/prioritization/prioritize.py [--write]
+python3 business/muse/validate.py <archivos>
+node tools/video/render.js                     # videos de concepto A1/B1 → content/video/ (Playwright + ffmpeg)
+node tools/art/build_ad_stills.js              # imágenes fijas de anuncios → content/ads/ y og.png
+python3 tools/deploy/build_netlify.py [--preview]  # carpeta publicable dist/netlify/ (requiere deploy/site.config.json; guía docs/LAUNCH_GUIDE.md)
+python3 tools/muse/build_kit.py                # dist/MUSE_CAMPAIGN_KIT.zip (+ business/muse/MUSE_NEXT_PROMPT.md)
+python3 -m http.server -d apps/landing 8080    # vista previa en modo demo: http://localhost:8080/?lang=en&msg=spanish&offer=bundle3
+python3 tools/test_server/server.py            # MODO PRUEBA local (formulario y reserva simulada): http://127.0.0.1:8787/ (docs/TEST_MODE.md)
+```
+
+## Convenciones
+- Documentación en español mexicano; producto en ES-MX y EN-US.
+- Etiqueta todo dato como HECHO / ESTIMACIÓN / HIPÓTESIS / PENDIENTE, y todo arte como concepto, prototipo o final.
+- Los precios y productos solo se cambian en `business/catalog/catalog.json` (modelo v2 aprobado el 2026-12-17; precios = hipótesis). `product_id` ≠ `world_id`.
+- `apps/landing/config.js` permanece en `demo` dentro del repositorio; el modo `test` solo lo inyecta el servidor local; el modo `live` solo lo genera `tools/deploy/build_netlify.py` en `dist/` (ignorado por git) con los datos del fundador (D-017). Publicar es acción del fundador.
+- Datos sintéticos solo en `tests/fixtures/`, con ids `SYN-`.
+- Commits locales, pequeños y descriptivos, sin datos personales ni secretos (`.env` está en .gitignore).
+
+## Definition of Done (Fase 0)
+Un entregable está terminado cuando:
+- funciona de forma local;
+- tiene pruebas ejecutadas en verde (con su comando y fecha en PROJECT_STATUS.md);
+- está etiquetado con honestidad;
+- no tiene recursos externos ni datos de menores;
+- está documentado.
+
+Lo que requiere aprobación queda «listo para aprobar», no «hecho».
+
+## Al continuar una sesión
+Lee PROJECT_STATUS.md, NEXT_ACTIONS.md, BACKLOG.md y DECISIONS.md, y verifica con `bash scripts/check.sh`. Continúa solo con la fase autorizada. Termina con el formato del brief §22 y exactamente 3 siguientes acciones.

@@ -1,0 +1,32 @@
+OK  business/muse/templates/campaign_results.csv
+OK  business/muse/templates/customer_requests.csv
+OK  business/muse/templates/objections.csv
+OK  business/muse/templates/payment_evidence.csv
+OK  business/muse/templates/price_validation.csv
+OK  business/muse/templates/product_recommendation.json
+OK  business/muse/templates/purchase_intent.csv
+ERR business/muse/templates/report.md
+    report.md: falta la columna evidence_type
+    report.md: falta la columna source
+    report.md:2: evidence_type inválido 'None'
+    report.md:3: evidence_type inválido 'None'
+    report.md:4: evidence_type inválido 'None'
+    report.md:5: evidence_type inválido 'None'
+    report.md:6: evidence_type inválido 'None'
+    report.md:7: evidence_type inválido 'None'
+    report.md:8: evidence_type inválido 'None'
+    report.md:9: evidence_type inválido 'None'
+    report.md:10: evidence_type inválido 'None'
+    report.md:11: evidence_type inválido 'None'
+    report.md:12: evidence_type inválido 'None'
+OK  business/muse/templates/world_ranking.csv
+Listo: /home/user/little-mexico/dist/MUSE_CAMPAIGN_KIT
+ZIP:   /home/user/little-mexico/dist/MUSE_CAMPAIGN_KIT.zip  (50 archivos)
+deploy/site.config.json incompleto:
+  - controller vacío (nombre de la persona o empresa responsable de los datos)
+  - contact_email inválido (correo para dudas y borrado de datos)
+  - site_url inválido (p. ej. https://littlemexico.netlify.app o tu dominio, sin / al final)
+exit=1 (esperado 1: falta tu configuración)
+Listo: /home/user/little-mexico/dist/netlify
+ZIP:   /home/user/little-mexico/dist/little-mexico-landing-netlify-PREVIEW.zip
+AVISO: vista previa con datos de ejemplo. No la publiques.

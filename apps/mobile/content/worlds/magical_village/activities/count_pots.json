@@ -1,0 +1,34 @@
+{
+  "id": "count_pots",
+  "world_id": "magical_village",
+  "engine_id": "counting",
+  "version": "0.1.0",
+  "title": {"es": "Cuenta las macetas", "en": "Count the Flower Pots"},
+  "age_min": 3, "age_max": 5,
+  "estimated_minutes": 2,
+  "skills": ["counting", "vocabulary"],
+  "objective": {"es": "Conteo y asociación número–cantidad: tocar cada maceta para contarla y elegir el número correcto."},
+  "icon": "vector:pot",
+  "narration": [
+    {"key": "intro", "id": "vo_count_pots_intro", "text": {"es": "¿Cuántas macetas hay? Tócalas para contarlas."}, "audio": null},
+    {"key": "hint", "id": "vo_count_pots_hint", "text": {"es": "Contemos juntos, una por una."}, "audio": null},
+    {"key": "try_again", "id": "vo_count_pots_try", "text": {"es": "¡Buen intento! Contemos otra vez."}, "audio": null},
+    {"key": "success", "id": "vo_count_pots_success", "text": {"es": "¡Muy bien! Contaste todas las macetas."}, "audio": null}
+  ],
+  "difficulty": {"default": 1, "adaptive": true},
+  "engine_config": {
+    "object_visual": "vector:pot",
+    "rounds": 3,
+    "levels": {
+      "1": {"min": 1, "max": 3, "options": 3},
+      "2": {"min": 2, "max": 5, "options": 3},
+      "3": {"min": 3, "max": 7, "options": 4}
+    }
+  },
+  "visual_assets": ["vector:pot"],
+  "audio_assets": ["assets/audio/sfx/tap.wav", "assets/audio/sfx/place_ok.wav", "assets/audio/sfx/try_again.wav", "assets/audio/sfx/complete.wav"],
+  "reward": {"stamp_id": "stamp_count_pots"},
+  "completion": "all_rounds_solved",
+  "cultural_refs": ["CR-004-cempasuchil"],
+  "review": {"pedagogy": "draft", "culture": "draft", "approval": "prototype"}
+}

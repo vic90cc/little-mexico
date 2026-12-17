@@ -1,0 +1,36 @@
+{
+  "id": "build_house",
+  "world_id": "magical_village",
+  "engine_id": "puzzle",
+  "version": "0.1.0",
+  "title": {"es": "Construye tu casita", "en": "Build Your House"},
+  "age_min": 3, "age_max": 6,
+  "estimated_minutes": 2,
+  "skills": ["spatial", "logic", "coordination"],
+  "objective": {"es": "Orientación espacial: completar la imagen de una casita colocando piezas sobre su silueta."},
+  "icon": "vector:casita",
+  "narration": [
+    {"key": "intro", "id": "vo_build_house_intro", "text": {"es": "¡Vamos a armar la casita! Pon cada pieza en su lugar."}, "audio": null},
+    {"key": "hint", "id": "vo_build_house_hint", "text": {"es": "Esta pieza va donde brilla."}, "audio": null},
+    {"key": "try_again", "id": "vo_build_house_try", "text": {"es": "Mmm, busquemos otro lugar."}, "audio": null},
+    {"key": "success", "id": "vo_build_house_success", "text": {"es": "¡Qué bonita casita construiste!"}, "audio": null}
+  ],
+  "difficulty": {"default": 1, "adaptive": true},
+  "engine_config": {
+    "image": "vector:casita",
+    "silhouette": true,
+    "snap_tolerance": 0.35,
+    "levels": {
+      "1": {"cols": 2, "rows": 1},
+      "2": {"cols": 2, "rows": 2},
+      "3": {"cols": 3, "rows": 2},
+      "4": {"cols": 3, "rows": 3}
+    }
+  },
+  "visual_assets": ["vector:casita"],
+  "audio_assets": ["assets/audio/sfx/place_ok.wav", "assets/audio/sfx/try_again.wav", "assets/audio/sfx/complete.wav"],
+  "reward": {"stamp_id": "stamp_build_house"},
+  "completion": "all_pieces_placed",
+  "cultural_refs": ["CR-001-casas-de-colores", "CR-003-papel-picado"],
+  "review": {"pedagogy": "draft", "culture": "draft", "approval": "prototype"}
+}

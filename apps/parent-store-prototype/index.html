@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'none'">
+<title>Prototipo · Tienda parental — Little México</title>
+<link rel="stylesheet" href="store.css">
+</head><body>
+<div class="proto" role="note">PROTOTIPO DE DISEÑO · compras simuladas · nada se cobra · no es la app</div>
+<main>
+  <section id="gate" class="card gate" aria-labelledby="gate-h">
+    <h1 id="gate-h">Área para adultos</h1>
+    <p>Para entrar, resuelve esta operación.</p>
+    <form id="gate-form"><label for="gate-in" id="gate-q"></label>
+      <input id="gate-in" inputmode="numeric" autocomplete="off" required>
+      <button type="submit">Entrar</button></form>
+    <p id="gate-err" class="err" role="alert" hidden>Respuesta incorrecta. Intenta de nuevo.</p>
+  </section>
+
+  <section id="store" hidden aria-labelledby="store-h">
+    <header class="top"><h1 id="store-h">Little México — Nuevas aventuras</h1>
+      <button id="restore" class="ghost">Restaurar compras</button></header>
+    <p id="restore-msg" class="note" role="status" hidden></p>
+    <p class="owned-line"><b>Tus mundos:</b> <span id="owned-list"></span></p>
+
+    <details class="sim" open><summary>Controles de simulación (solo prototipo)</summary>
+      <label><input type="checkbox" id="sim-released"> Simular que todos los mundos ya están publicados</label>
+      <p class="hint">Hoy ningún mundo premium está publicado, así que sin esta opción todo aparece como «Próximamente».</p>
+      <fieldset><legend>Ya tengo estos mundos:</legend><div id="sim-owned" class="chips"></div></fieldset>
+    </details>
+
+    <h2>Mundos</h2><div id="worlds" class="grid"></div>
+    <h2>Paquetes</h2><div id="bundles" class="grid"></div>
+  </section>
+
+  <dialog id="detail" aria-labelledby="d-title">
+    <h2 id="d-title"></h2>
+    <ul id="d-worlds" class="dlist"></ul>
+    <p id="d-advice" class="advice"></p>
+    <label id="d-overlap" class="overlap" hidden><input type="checkbox" id="d-overlap-ok"> <span id="d-overlap-txt"></span></label>
+    <div class="actions"><button id="d-cancel" class="ghost">Cerrar</button><button id="d-buy">Comprar (simulado)</button></div>
+    <p id="d-result" class="note" role="status" hidden></p>
+  </dialog>
+</main>
+<script src="../landing/catalog.js"></script>
+<script src="store.js"></script>
+</body></html>

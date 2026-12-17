@@ -1,0 +1,36 @@
+// Genera imágenes fijas para anuncios y la imagen para compartir (og) desde business/experiments/experiments.json.
+// Uso: node tools/art/build_ad_stills.js → content/ads/*.png y apps/landing/assets/og.png. Sin red.
+const { chromium } = require('playwright');
+const fs = require('fs'), path = require('path');
+const ROOT = path.resolve(__dirname, '../..');
+const EXP = JSON.parse(fs.readFileSync(path.join(ROOT, 'business/experiments/experiments.json'), 'utf8')).messages;
+const T = { es: { tag: 'CONCEPTO', note: 'App en desarrollo · beta para padres', free: 'GRATIS' },
+            en: { tag: 'CONCEPT', note: 'App in development · parent beta', free: 'FREE' } };
+const WORDS = [['sol', 'el sol', 'the sun'], ['casa', 'la casa', 'the house'], ['flor', 'la flor', 'the flower'],
+               ['mariposa', 'la mariposa', 'the butterfly'], ['taco', 'el taco', 'the taco'], ['tortuga', 'la tortuga', 'the turtle']];
+const SQ = { w: 1080, hh: 1080 };
+const specs = [];
+for (const lang of ['es', 'en']) {
+  for (const msg of ['roots', 'spanish', 'nofee']) {
+    const m = EXP[msg][lang];
+    specs.push({ id: `S-${msg}-${lang}-1080x1080`, layout: msg, h: m.headline, l: m.lead, words: WORDS, ...T[lang], ...SQ });
+  }
+}
+specs.push({ id: 'B2-colores-es-1080x1080', layout: 'houses', h: 'Sus primeras palabras, jugando.', l: 'Colores, números y primeras palabras en español con Milo el ajolote. Sin anuncios.', ...T.es, ...SQ });
+const og = { id: 'og', layout: 'og', h: EXP.roots.es.headline, l: 'Concepto en desarrollo · un mundo gratis, sin anuncios · aventuras de pago único', ...T.es, w: 1200, hh: 630 };
+(async () => {
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 1200, height: 1200 } });
+  p.on('request', (r) => { if (!r.url().startsWith('file://')) throw new Error('externa: ' + r.url()); });
+  await p.goto('file://' + path.join(__dirname, 'stills.html'));
+  await p.evaluate(() => document.fonts.ready);
+  const out = path.join(ROOT, 'content/ads'); fs.mkdirSync(out, { recursive: true });
+  for (const s of [...specs, og]) {
+    await p.evaluate((s) => window.draw(s), s);
+    await p.evaluate(() => document.fonts.ready);
+    const file = s.id === 'og' ? path.join(ROOT, 'apps/landing/assets/og.png') : path.join(out, s.id + '.png');
+    await (await p.$('#c')).screenshot({ path: file });
+    console.log('ok', path.relative(ROOT, file));
+  }
+  await b.close();
+})();

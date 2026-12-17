@@ -1,0 +1,5 @@
+date_start,date_end,campaign_id,creative_id,segment,message_variant,offer_id,locale,geo,spend_usd,impressions,clicks,visits,leads,world_selections,checkout_started,paid_households,orders,revenue_usd,refunds_usd,attribution_notes
+2026-01-05,2026-01-11,SYN-A,SYN-A1,A,roots,OFR-SINGLE-499,es,US-LA,100,20000,300,240,24,40,0,0,0,0,0,SINTETICO solo para tests
+2026-01-05,2026-01-11,SYN-A,SYN-A2,A,roots,OFR-FAMILY-1299,en,US-LA,100,25000,250,200,10,15,0,0,0,0,0,SINTETICO solo para tests
+2026-01-05,2026-01-11,SYN-B,SYN-B1,B,spanish,OFR-SINGLE-499,en,US-LA,100,10000,0,0,0,0,0,0,0,0,0,SINTETICO cero clics
+2026-01-05,2026-01-11,SYN-B,SYN-B2,B,nofee,OFR-FAMILY-1299,en,US-LA,100,40000,400,320,16,30,8,4,5,20,5,SINTETICO con reservas

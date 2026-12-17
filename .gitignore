@@ -1,0 +1,23 @@
+# Secretos: nunca en el repo
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Datos de pruebas familiares o de usuarios reales: nunca en el repo
+private/
+**/family_test_notes*
+**/leads_export*
+# Herramientas
+__pycache__/
+.pytest_cache/
+node_modules/
+.DS_Store
+# Flutter (prototipo en pausa)
+apps/mobile/.dart_tool/
+apps/mobile/build/
+apps/mobile/.flutter-plugins*
+# Dart package
+packages/*/.dart_tool/
+# Builds de publicación (se regeneran)
+dist/

@@ -1,0 +1,114 @@
+{
+  "_status": "Experimentos de la landing (Fase 0). Ningún resultado existe todavía.",
+  "default_message": "roots",
+  "aliases": {
+    "v": {
+      "a": "roots",
+      "b": "spanish"
+    }
+  },
+  "experiments": [
+    {
+      "id": "EXP-A",
+      "name": "Compra única de un mundo (US$4.99)",
+      "param": "offer",
+      "variant": "single",
+      "metric": "leads con selección de mundos y preferencia de pago 'singles'"
+    },
+    {
+      "id": "EXP-B",
+      "name": "Paquete de 3 mundos (US$12.99)",
+      "param": "offer",
+      "variant": "bundle3",
+      "metric": "leads con preferencia 'bundle'"
+    },
+    {
+      "id": "EXP-C",
+      "name": "Identidad mexicana vs aprender español",
+      "param": "msg",
+      "variants": [
+        "roots",
+        "spanish"
+      ],
+      "metric": "CPL y visita→lead por mensaje"
+    },
+    {
+      "id": "EXP-D",
+      "name": "Valor educativo vs sin mensualidades",
+      "param": "msg",
+      "variants": [
+        "edu",
+        "nofee"
+      ],
+      "metric": "CPL y visita→lead por mensaje"
+    },
+    {
+      "id": "EXP-E",
+      "name": "Compra única vs suscripción opcional (solo pregunta)",
+      "param": "offer",
+      "variant": "subopt",
+      "metric": "distribución de preferencia de pago"
+    }
+  ],
+  "offers": {
+    "none": {
+      "offer_id": "OFR-NONE",
+      "highlight": null
+    },
+    "single": {
+      "offer_id": "OFR-SINGLE-499",
+      "highlight": "single"
+    },
+    "bundle3": {
+      "offer_id": "OFR-FAMILY-1299",
+      "highlight": "family_bundle"
+    },
+    "subopt": {
+      "offer_id": "OFR-SUBOPT-599",
+      "highlight": null,
+      "show_subscription_experiment": true
+    }
+  },
+  "messages": {
+    "roots": {
+      "es": {
+        "headline": "Un pedacito de México para las grandes aventuras de tus hijos.",
+        "lead": "Descubre nuestras tradiciones, practica español y juega a tu ritmo. Sin mensualidades obligatorias."
+      },
+      "en": {
+        "headline": "Little adventures. Mexican roots.",
+        "lead": "Discover Mexican culture and Spanish through play. Buy your favorite adventures once."
+      }
+    },
+    "spanish": {
+      "es": {
+        "headline": "Primeras palabras en español, jugando en un México mágico.",
+        "lead": "Juegos cortos para escuchar y practicar español con Milo. Compra solo las aventuras que quieras, sin mensualidades obligatorias."
+      },
+      "en": {
+        "headline": "First Spanish words, played in a magical Mexico.",
+        "lead": "Short games to hear and practice Spanish with Milo. Buy only the adventures you want — no required monthly fees."
+      }
+    },
+    "edu": {
+      "es": {
+        "headline": "Aprender jugando, con la cultura mexicana.",
+        "lead": "Actividades de 1 a 3 minutos con objetivos claros para peques de 3 a 5 años: colores, números y palabras."
+      },
+      "en": {
+        "headline": "Learning through play, with Mexican culture.",
+        "lead": "1–3 minute activities with clear goals for ages 3–5: colors, numbers and words."
+      }
+    },
+    "nofee": {
+      "es": {
+        "headline": "Sin mensualidades: elige las aventuras que te gusten.",
+        "lead": "Un mundo gratis y sin anuncios. Los demás se compran una sola vez cada uno, sin cargos recurrentes."
+      },
+      "en": {
+        "headline": "No monthly fees. Pick the adventures you love.",
+        "lead": "One free, ad-free world. The others are a one-time purchase each, with no recurring charges."
+      }
+    }
+  }
+}

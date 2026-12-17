@@ -1,0 +1,19 @@
+{
+  "world_id": "magical_village",
+  "version": "0.1.0",
+  "schema_version": 1,
+  "title": {"es": "Mi pueblito mágico", "en": "My Magical Village"},
+  "access_type": "free",
+  "product_id": null,
+  "minimum_age": 2,
+  "maximum_age": 6,
+  "activities": ["color_houses", "build_house", "count_pots"],
+  "planned_activities": ["plaza_flowers", "papel_picado_pattern", "village_memory", "color_pinata", "basket_order", "fruit_stand", "magic_fountain", "milo_garden", "village_party"],
+  "stamps": [
+    {"id": "stamp_milo_friend", "title": {"es": "Amigo de Milo"}, "category": "characters", "art": "milo", "color": "pink"},
+    {"id": "stamp_color_houses", "title": {"es": "Casas de colores"}, "category": "places", "art": "house", "color": "pink"},
+    {"id": "stamp_build_house", "title": {"es": "Mi casita"}, "category": "places", "art": "casita", "color": "purple"},
+    {"id": "stamp_count_pots", "title": {"es": "Macetas de cempasúchil"}, "category": "traditions", "art": "pot", "color": "yellow"}
+  ],
+  "review": {"pedagogy": "draft", "culture": "draft", "approval": "prototype"}
+}

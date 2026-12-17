@@ -1,0 +1,12 @@
+{
+  "_status": "Pesos aprobados en el brief v2 §14. Puntajes de 0 a 5; 0 en demanda observada = sin evidencia todavía.",
+  "weights": {
+    "willingness_to_pay": 0.25,
+    "observed_demand": 0.20,
+    "differentiation": 0.15,
+    "addon_potential": 0.15,
+    "engine_reuse": 0.10,
+    "dev_cost_inverse": 0.10,
+    "seasonality": 0.05
+  }
+}

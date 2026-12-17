@@ -1,0 +1,8 @@
+{
+  "_instrucciones": "Llena los 3 campos vacíos y ejecuta: python3 tools/deploy/build_netlify.py. Guía: docs/LAUNCH_GUIDE.md. No pongas aquí contraseñas ni claves.",
+  "controller": "",
+  "contact_email": "",
+  "site_url": "",
+  "privacy_version": "2026-12-17",
+  "form_name": "beta-padres"
+}

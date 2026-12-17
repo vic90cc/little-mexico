@@ -1,0 +1,39 @@
+✔ render es/desktop: sin red, sin errores, sin desbordamiento, evidencia (765.680735ms)
+✔ render es/mobile: sin red, sin errores, sin desbordamiento, evidencia (402.089751ms)
+✔ render en/desktop: sin red, sin errores, sin desbordamiento, evidencia (566.584088ms)
+✔ render en/mobile: sin red, sin errores, sin desbordamiento, evidencia (394.909034ms)
+✔ i18n: EN no deja textos en español en elementos traducibles clave (260.967874ms)
+✔ mensajes (EXP-C/D): v=a|b y msg=edu|nofee cambian solo titular y bajada; mismos precios (1443.042235ms)
+✔ precios mostrados = business/catalog/catalog.json (pago único, USD y MXN) (200.190427ms)
+✔ mundos: 1 gratuito + 12 propuestos desde el catálogo, sin botones de compra (200.042477ms)
+✔ ofertas (EXP-A/B/E): resaltado de precio y suscripción solo como idea etiquetada (568.049957ms)
+✔ i18n: todos los textos traducibles cambian entre ES y EN (310.357746ms)
+✔ formulario: estados de validación y modo demo sin red ni almacenamiento (4315.204502ms)
+✔ privacidad infantil: ningún campo sobre menores; sin trackers en el código (168.908478ms)
+✔ accesibilidad básica: un h1, jerarquía, alt, etiquetas, foco y objetivos táctiles (200.197613ms)
+✔ modo demo (repo): sin banner de prueba ni sección de reserva (203.625846ms)
+✔ honestidad: la página declara concepto, sin fecha, sin cobro; el PDF existe (382.08324ms)
+✔ build: formulario estático para Netlify con todos los campos que envía app.js; cabeceras de seguridad (96.280933ms)
+✔ live: registro real llega a Netlify (urlencoded, form-name, mundos), sin red externa ni errores (3041.212263ms)
+✔ live: el aviso de privacidad muestra responsable, contacto y proveedor (339.833375ms)
+✔ live: la trampa anti-spam llena no envía nada (2889.283449ms)
+✔ live: error del servidor muestra mensaje y no confirma (2808.325285ms)
+✔ live: configuración incompleta bloquea el formulario y muestra aviso (163.108301ms)
+✔ live: evidencia visual en móvil y escritorio, sin desbordamiento (936.014243ms)
+✔ puerta parental: respuesta incorrecta no entra; correcta sí (465.530136ms)
+✔ catálogo real: hoy todo es «Próximamente» y no hay botón de compra (256.225026ms)
+✔ paquete con un mundo ya adquirido: muestra lo nuevo, exige confirmación y recomienda individuales (587.242046ms)
+✔ paquetes sin contenido nuevo se ocultan; restaurar es idempotente (582.009347ms)
+✔ sin datos guardados ni contenido infantil comercial; móvil sin desbordamiento (348.849687ms)
+✔ banner de prueba visible y reserva visible con términos y monto del catálogo (410.282605ms)
+✔ registro real en modo prueba: correo no de prueba rechazado; correo de prueba guardado (2207.938406ms)
+✔ reserva: exige aceptar términos; pago simulado regresa con confirmación (2099.554918ms)
+✔ reserva cancelada: mensaje sin cargo (816.194606ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10660.818475

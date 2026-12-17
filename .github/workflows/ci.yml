@@ -1,0 +1,22 @@
+# CI de Fase 0 (inactivo hasta que el repo se suba a GitHub con aprobación del fundador).
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: dart-lang/setup-dart@v1
+        with: { sdk: "3.5" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: pip install pytest
+      - run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium
+      - run: python3 tools/landing/build_catalog_js.py && git diff --exit-code apps/landing/catalog.js
+      - run: python3 -m pytest -q tests/python
+      - run: NODE_PATH=$PWD/node_modules node --test tests/landing/*.test.js
+      - run: cd packages/little_commerce && dart pub get && dart analyze && dart test

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Mapa del pueblito — concepto">
+<title>Mapa del pueblito — CONCEPTO / PROTOTIPO, no es el producto final</title>
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FD3E8"/><stop offset=".55" stop-color="#BFE8F2"/><stop offset="1" stop-color="#FFF4DC"/></linearGradient></defs>
+<rect width="800" height="450" fill="url(#sky)"/>
+<circle cx="690" cy="70" r="60" fill="#FFB52E" opacity=".18"/><circle cx="690" cy="70" r="30" fill="#FFD37A"/>
+<path d="M0 270 Q120 220 240 262 T480 255 T800 250 V450 H0Z" fill="#A8D8A0"/>
+<path d="M0 300 Q160 268 320 296 T640 290 T800 296 V450 H0Z" fill="#7CC66B"/>
+<path d="M0 4 Q400 16 800 4" stroke="#4A2C2A" stroke-opacity=".5" stroke-width="2" fill="none"/><path d="M5 6 h56 v34 l-9 6 l-9 -6 l-9 6 l-9 -6 l-9 6 l-9 -6 Z" fill="#E83E8C"/><circle cx="33" cy="22" r="6" fill="#BFE8F2"/><path d="M72 6 h56 v34 l-9 6 l-9 -6 l-9 6 l-9 -6 l-9 6 l-9 -6 Z" fill="#FFB52E"/><circle cx="100" cy="22" r="6" fill="#BFE8F2"/><path d="M139 6 h56 v34 l-9 6 l-9 -6 l-9 6 l-9 -6 l-9 6 l-9 -6 Z" fill="#19B5B0"/><circle cx="167" cy="22" r="6" fill="#BFE8F2"/><path d="M205 6 h56 v34 l-9 6 l-9 -6 l-9 6 l-9 -6 l-9 6 l-9 -6 Z" fill="#7954B3"/><circle cx="233" cy="22" r="6" fill="#BFE8F2"/><path d="M272 6 h56 v34 l-9 6 l-9 -6 l-9 6 l-9 -6 l-9 6 l-9 -6 Z" fill="#38A169"/><circle cx="300" cy="22" r="6" fill="#BFE8F2"/><path d="M339 6 h56 v34 l-9 6 l-9 -6 l-9 6 l-9 -6 l-9 6 l-9 -6 Z" fill="#2589BD"/><circle cx="367" cy="22" r="6" fill="#BFE8F2"/><path d="M405 6 h56 v34 l-9 6 l-9 -6 l-9 6 l-9 -6 l-9 6 l-9 -6 Z" fill="#E83E8C"/><circle cx="433" cy="22" r="6" fill="#BFE8F2"/><path d="M472 6 h56 v34 l-9 6 l-9 -6 l-9 6 l-9 -6 l-9 6 l-9 -6 Z" fill="#FFB52E"/><circle cx="500" cy="22" r="6" fill="#BFE8F2"/><path d="M539 6 h56 v34 l-9 6 l-9 -6 l-9 6 l-9 -6 l-9 6 l-9 -6 Z" fill="#19B5B0"/><circle cx="567" cy="22" r="6" fill="#BFE8F2"/><path d="M605 6 h56 v34 l-9 6 l-9 -6 l-9 6 l-9 -6 l-9 6 l-9 -6 Z" fill="#7954B3"/><circle cx="633" cy="22" r="6" fill="#BFE8F2"/><path d="M672 6 h56 v34 l-9 6 l-9 -6 l-9 6 l-9 -6 l-9 6 l-9 -6 Z" fill="#38A169"/><circle cx="700" cy="22" r="6" fill="#BFE8F2"/><path d="M739 6 h56 v34 l-9 6 l-9 -6 l-9 6 l-9 -6 l-9 6 l-9 -6 Z" fill="#2589BD"/><circle cx="767" cy="22" r="6" fill="#BFE8F2"/>
+<ellipse cx="330" cy="380" rx="210" ry="62" fill="#EBD9B4"/><g transform="translate(330 330)"><rect x="-90" y="-8" width="180" height="20" rx="6" fill="#EBD9B4"/><rect x="-72" y="-90" width="8" height="82" fill="#fff"/><rect x="-43" y="-90" width="8" height="82" fill="#fff"/><rect x="-14" y="-90" width="8" height="82" fill="#fff"/><rect x="15" y="-90" width="8" height="82" fill="#fff"/><rect x="44" y="-90" width="8" height="82" fill="#fff"/><rect x="73" y="-90" width="8" height="82" fill="#fff"/><path d="M-100 -88 Q0 -170 100 -88Z" fill="#2E9E7E"/><rect x="-102" y="-92" width="204" height="8" fill="#FFB52E"/></g><g transform="translate(30 200) scale(1.1)"><ellipse cx="50" cy="96" rx="48" ry="5" fill="#4A2C2A" opacity=".15"/><rect x="10" y="36" width="80" height="60" rx="5" fill="#E83E8C"/><path d="M2 40 L20 16 H80 L98 40Z" fill="#D97745"/><rect x="2" y="38" width="96" height="5" fill="#B5582C"/><rect x="18" y="50" width="22" height="20" rx="10" fill="#155F87"/><rect x="20" y="52" width="18" height="16" rx="8" fill="#BFE8F2"/><path d="M54 96 V62 a12 12 0 0 1 24 0 V96Z" fill="#8A5A3B"/><circle cx="66" cy="46" r="8" fill="#fff"/><path d="M0 7 C-11 -1 -6 -9 0 -4 C6 -9 11 -1 0 7Z" transform="translate(66 46)" fill="#E83E8C"/></g><g transform="translate(120 215) scale(1.0)"><ellipse cx="50" cy="96" rx="48" ry="5" fill="#4A2C2A" opacity=".15"/><rect x="10" y="36" width="80" height="60" rx="5" fill="#FFB52E"/><path d="M2 40 L20 16 H80 L98 40Z" fill="#D97745"/><rect x="2" y="38" width="96" height="5" fill="#B5582C"/><rect x="18" y="50" width="22" height="20" rx="10" fill="#155F87"/><rect x="20" y="52" width="18" height="16" rx="8" fill="#BFE8F2"/><path d="M54 96 V62 a12 12 0 0 1 24 0 V96Z" fill="#8A5A3B"/><circle cx="66" cy="46" r="8" fill="#fff"/><path d="M0 -6 A6 6 0 1 0 0.01 -6Z" transform="translate(66 46)" fill="#FFB52E"/></g><g transform="translate(560 205) scale(1.15)"><ellipse cx="50" cy="96" rx="48" ry="5" fill="#4A2C2A" opacity=".15"/><rect x="10" y="36" width="80" height="60" rx="5" fill="#7954B3"/><path d="M2 40 L20 16 H80 L98 40Z" fill="#D97745"/><rect x="2" y="38" width="96" height="5" fill="#B5582C"/><rect x="18" y="50" width="22" height="20" rx="10" fill="#155F87"/><rect x="20" y="52" width="18" height="16" rx="8" fill="#BFE8F2"/><path d="M54 96 V62 a12 12 0 0 1 24 0 V96Z" fill="#8A5A3B"/><circle cx="66" cy="46" r="8" fill="#fff"/><path d="M2 -8 A8 8 0 1 0 8 4 A6 6 0 1 1 2 -8Z" transform="translate(66 46)" fill="#7954B3"/></g><g transform="translate(450 330)"><rect x="0" y="40" width="110" height="12" rx="4" fill="#B07A4F"/><path d="M8 14 h20 l-3 26 h-14z" fill="#D97745"/><circle cx="18" cy="8" r="8" fill="#FFB52E"/><path d="M34 14 h20 l-3 26 h-14z" fill="#D97745"/><circle cx="44" cy="8" r="8" fill="#FFB52E"/><path d="M60 14 h20 l-3 26 h-14z" fill="#D97745"/><circle cx="70" cy="8" r="8" fill="#FFB52E"/><path d="M86 14 h20 l-3 26 h-14z" fill="#D97745"/><circle cx="96" cy="8" r="8" fill="#FFB52E"/></g><g transform="translate(690 250)"><rect x="0" y="40" width="90" height="70" rx="8" fill="#C98B5A"/><rect x="0" y="0" width="15" height="26" fill="#E83E8C"/><rect x="15" y="0" width="15" height="26" fill="#fff"/><rect x="30" y="0" width="15" height="26" fill="#E83E8C"/><rect x="45" y="0" width="15" height="26" fill="#fff"/><rect x="60" y="0" width="15" height="26" fill="#E83E8C"/><rect x="75" y="0" width="15" height="26" fill="#fff"/></g><svg x="255" y="300" width="110" height="121.00000000000001" viewBox="0 0 200 220">
+  <title>Milo, el ajolote explorador (arte conceptual original, provisional)</title>
+  <defs>
+    <linearGradient id="abody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9EC4"/><stop offset="1" stop-color="#F06AA2"/></linearGradient>
+    <radialGradient id="ahead" cx="0.35" cy="0.25" r="0.9"><stop offset="0" stop-color="#FFD0E2"/><stop offset="0.55" stop-color="#FF9EC4"/><stop offset="1" stop-color="#F06AA2"/></radialGradient>
+    <linearGradient id="agill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E2407F"/><stop offset="1" stop-color="#FF7FB0"/></linearGradient>
+    <filter id="asoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+    <g id="agillL">
+      <path d="M0 0 L-38 -14" stroke="url(#agill)" stroke-width="9" stroke-linecap="round" fill="none"/>
+      <circle cx="-12" cy="-10" r="4.2" fill="#FF7FB0"/><circle cx="-8" cy="1" r="4.2" fill="#FF7FB0"/>
+      <circle cx="-24" cy="-15" r="4.2" fill="#FF7FB0"/><circle cx="-20" cy="-3" r="4.2" fill="#FF7FB0"/>
+      <circle cx="-38" cy="-14" r="6" fill="#FF7FB0"/>
+    </g>
+  </defs>
+  <ellipse cx="100" cy="207" rx="60" ry="9" fill="#4A2C2A" opacity="0.2" filter="url(#asoft)"/>
+  <path d="M130 175 C175 170 190 140 182 118 C178 150 160 188 128 196 Z" fill="#F06AA2" stroke="#B83A72" stroke-opacity=".55" stroke-width="3"/>
+  <path d="M150 170 Q190 150 184 116 Q178 146 150 170" fill="#FFD0E2" opacity=".7"/>
+  <ellipse cx="100" cy="160" rx="52" ry="44" fill="url(#abody)" stroke="#B83A72" stroke-opacity=".55" stroke-width="3"/>
+  <ellipse cx="100" cy="168" rx="29" ry="25" fill="#FFD0E2" opacity=".85"/>
+  <ellipse cx="76" cy="201" rx="15" ry="7" fill="#F06AA2"/><ellipse cx="124" cy="201" rx="15" ry="7" fill="#F06AA2"/>
+  <path d="M62 124 Q100 142 138 124 L134 136 Q100 154 66 136 Z" fill="#19B5B0"/>
+  <path d="M92 140 L100 162 L108 140 Z" fill="#14958F"/>
+  <circle cx="76" cy="132" r="3" fill="#FFB52E"/><circle cx="100" cy="141" r="3" fill="#FFB52E"/><circle cx="124" cy="132" r="3" fill="#FFB52E"/>
+  <g stroke="#F06AA2" stroke-width="16" stroke-linecap="round"><line x1="58" y1="155" x2="46" y2="182"/><line x1="142" y1="150" x2="168" y2="120"/></g>
+  <circle cx="46" cy="182" r="9" fill="#F06AA2"/><circle cx="168" cy="120" r="9" fill="#F06AA2"/>
+  <g fill="#FF9EC4"><circle cx="41" cy="176" r="3.2"/><circle cx="46" cy="176" r="3.2"/><circle cx="51" cy="176" r="3.2"/><circle cx="163" cy="114" r="3.2"/><circle cx="168" cy="114" r="3.2"/><circle cx="173" cy="114" r="3.2"/></g>
+  <use href="#agillL" transform="translate(42 72) rotate(25)"/>
+  <use href="#agillL" transform="translate(36 92)"/>
+  <use href="#agillL" transform="translate(42 112) rotate(-25)"/>
+  <use href="#agillL" transform="translate(158 72) scale(-1 1) rotate(25)"/>
+  <use href="#agillL" transform="translate(164 92) scale(-1 1)"/>
+  <use href="#agillL" transform="translate(158 112) scale(-1 1) rotate(-25)"/>
+  <ellipse cx="100" cy="92" rx="75" ry="56" fill="url(#ahead)" stroke="#B83A72" stroke-opacity=".55" stroke-width="3"/>
+  <path d="M62 66 Q86 46 112 56" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <g fill="#F06AA2" opacity=".35"><circle cx="112" cy="52" r="2.6"/><circle cx="122" cy="58" r="2.6"/><circle cx="116" cy="63" r="2.6"/></g>
+  <ellipse cx="70" cy="92" rx="13" ry="13" fill="#3A2230"/><ellipse cx="130" cy="92" rx="13" ry="13" fill="#3A2230"/>
+  <circle cx="66" cy="86" r="5" fill="#fff"/><circle cx="75" cy="97" r="2.2" fill="#fff"/>
+  <circle cx="126" cy="86" r="5" fill="#fff"/><circle cx="135" cy="97" r="2.2" fill="#fff"/>
+  <ellipse cx="52" cy="112" rx="12" ry="6.5" fill="#FF6FA5" opacity=".45"/><ellipse cx="148" cy="112" rx="12" ry="6.5" fill="#FF6FA5" opacity=".45"/>
+  <path d="M84 108 Q100 126 116 108" stroke="#8A2350" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+</svg><g transform="translate(20 52)"><circle cx="30" cy="30" r="30" fill="#7954B3"/><rect x="16" y="16" width="28" height="30" rx="4" fill="#fff"/><path d="M30 18 V46" stroke="#7954B3" stroke-width="3"/></g><g transform="translate(390 60)"><rect width="300" height="46" rx="20" fill="#fff" stroke="#E83E8C" stroke-opacity=".35" stroke-width="3"/><text x="18" y="30" font-family="Baloo2, Nunito, Arial, sans-serif" font-size="19" font-weight="800" fill="#4A2C2A">¡Toca una casita para jugar!</text></g>
+<rect x="590" y="408" width="200" height="30" rx="15" fill="#4A2C2A" opacity=".8"/>
+<text x="690" y="428" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="13" font-weight="800" fill="#fff">CONCEPTO · PROTOTIPO</text>
+<text x="20" y="432" font-family="Nunito, Arial, sans-serif" font-size="13" font-weight="700" fill="#4A2C2A" opacity=".8">Mapa: plaza, kiosco, casas de colores, puesto de macetas y cocinita (decorativa).</text>
+</svg>

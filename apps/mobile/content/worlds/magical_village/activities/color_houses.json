@@ -1,0 +1,46 @@
+{
+  "id": "color_houses",
+  "world_id": "magical_village",
+  "engine_id": "classification",
+  "version": "0.1.0",
+  "title": {"es": "Las casas de colores", "en": "Colorful Houses"},
+  "age_min": 2, "age_max": 5,
+  "estimated_minutes": 1.5,
+  "skills": ["colors", "classification", "coordination"],
+  "objective": {"es": "Reconocer y emparejar colores (apoyado con símbolos) llevando cada globo a la casa del mismo color."},
+  "icon": "vector:house:pink",
+  "narration": [
+    {"key": "intro", "id": "vo_color_houses_intro", "text": {"es": "¡Los globos se perdieron! Llévalos a la casa de su mismo color."}, "audio": null},
+    {"key": "hint", "id": "vo_color_houses_hint", "text": {"es": "Mira el dibujito del globo. ¿Qué casa tiene el mismo?"}, "audio": null},
+    {"key": "try_again", "id": "vo_color_houses_try", "text": {"es": "¡Casi! Probemos otra casa."}, "audio": null},
+    {"key": "success", "id": "vo_color_houses_success", "text": {"es": "¡Lo lograste! Cada globo llegó a su casita."}, "audio": null}
+  ],
+  "difficulty": {"default": 1, "adaptive": true},
+  "engine_config": {
+    "sort_by": "color",
+    "zones": [
+      {"id": "house_pink", "accepts": "pink", "visual": "vector:house:pink"},
+      {"id": "house_turquoise", "accepts": "turquoise", "visual": "vector:house:turquoise"},
+      {"id": "house_yellow", "accepts": "yellow", "visual": "vector:house:yellow"},
+      {"id": "house_purple", "accepts": "purple", "visual": "vector:house:purple"}
+    ],
+    "item_pool": [
+      {"id": "balloon_pink", "color": "pink", "visual": "vector:balloon:pink"},
+      {"id": "balloon_turquoise", "color": "turquoise", "visual": "vector:balloon:turquoise"},
+      {"id": "balloon_yellow", "color": "yellow", "visual": "vector:balloon:yellow"},
+      {"id": "balloon_purple", "color": "purple", "visual": "vector:balloon:purple"}
+    ],
+    "levels": {
+      "1": {"zones": 2, "items_per_zone": 2},
+      "2": {"zones": 3, "items_per_zone": 2},
+      "3": {"zones": 4, "items_per_zone": 2}
+    }
+  },
+  "visual_assets": ["vector:house:pink", "vector:house:turquoise", "vector:house:yellow", "vector:house:purple",
+                    "vector:balloon:pink", "vector:balloon:turquoise", "vector:balloon:yellow", "vector:balloon:purple"],
+  "audio_assets": ["assets/audio/sfx/place_ok.wav", "assets/audio/sfx/try_again.wav", "assets/audio/sfx/complete.wav"],
+  "reward": {"stamp_id": "stamp_color_houses"},
+  "completion": "all_items_placed",
+  "cultural_refs": ["CR-001-casas-de-colores", "CR-002-globos-de-plaza"],
+  "review": {"pedagogy": "draft", "culture": "draft", "approval": "prototype"}
+}

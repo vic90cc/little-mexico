@@ -1,0 +1,37 @@
+{
+  "world_id": "mexican_kitchen",
+  "version": "0.0.1",
+  "schema_version": 1,
+  "title": {
+    "es": "La cocina de la abuela",
+    "en": "Grandma's Kitchen"
+  },
+  "access_type": "premium",
+  "product_id": "world_mexican_kitchen",
+  "minimum_age": 3,
+  "maximum_age": 6,
+  "activities": [],
+  "planned_activities": [
+    "three_tacos",
+    "ingredient_sorting",
+    "tortilla_sequence",
+    "guacamole",
+    "avocado_counting",
+    "recipe_steps",
+    "tamales",
+    "fruit_sorting",
+    "agua_de_jamaica",
+    "agua_de_horchata",
+    "food_memory",
+    "kitchen_puzzle",
+    "plates_by_size",
+    "ingredient_patterns",
+    "meal_for_friends"
+  ],
+  "stamps": [],
+  "review": {
+    "pedagogy": "draft",
+    "culture": "draft",
+    "approval": "prototype"
+  }
+}

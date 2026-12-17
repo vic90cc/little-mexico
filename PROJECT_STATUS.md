@@ -1,0 +1,57 @@
+# Estado del proyecto
+
+**Actualizado:** 2026-12-17 (5.ª iteración: preparación del lanzamiento en LA) · **Fase:** 0 (validación comercial) · **Gate:** pendiente. Sin pagos ni datos reales, **no hay validación**.
+
+**Aprobado por el fundador:** ciudad piloto LA (D-003), formulario y reserva en modo prueba (D-010) y el **cambio a compras únicas por mundo y paquetes** (D-011, que reemplaza los precios de suscripción de D-009). Los precios v2 son hipótesis.
+
+## Qué existe (implementado ≠ diseñado)
+
+| Área | Estado | Evidencia |
+|---|---|---|
+| Catálogo comercial v2 (13 mundos, 12 individuales, 5 paquetes) | ✅ implementado (datos) | `business/catalog/catalog.json`; nada está a la venta |
+| Lógica de compras (entitlements, paquetes, asesor de solapamiento, restauración, reembolso, revocación, offline) | ✅ implementado y probado **con proveedor simulado** | `packages/little_commerce` |
+| Compras reales (StoreKit / Play Billing / RevenueCat) | 📐 solo diseñado | docs/MONETIZATION.md §5; requiere A5 |
+| Tienda parental «Nuevas aventuras» | ✅ prototipo HTML navegable (compras simuladas); 📐 sin UI Flutter | `apps/parent-store-prototype/`, docs/PARENT_STORE.md |
+| Persistencia SQLite de compras | 📐 diseñada | docs/ARCHITECTURE.md |
+| Landing v2 (mundos, precios de pago único, experimentos A–E, formulario con mundos y preferencia de pago) | ✅ local; ⛔ publicación (A1) | `apps/landing/` |
+| **Modo live para Netlify** (envío a Netlify Forms, trampa anti-spam, aviso de privacidad con responsable, cabeceras de seguridad, Open Graph, bloqueo si faltan datos) | ✅ implementado y probado con servidor local que imita Netlify; ⛔ publicación (A1/A2) y tus 3 datos | `tools/deploy/build_netlify.py`, `deploy/site.config.json`, `docs/LAUNCH_GUIDE.md` |
+| Kit de campaña para Muse (brief, hechos de producto, URLs con UTM, reglas de copy, assets, plantillas, prompt) | ✅ | `dist/MUSE_CAMPAIGN_KIT.zip`, `tools/muse/build_kit.py`, `business/muse/MUSE_NEXT_PROMPT.md` |
+| Imágenes fijas 1080×1080 (6 de mensaje ES/EN + 1 de colores) y og.png | 🟡 generadas; falta tu revisión | `content/ads/`, `tools/art/build_ad_stills.js` |
+| Lista de acciones del fundador | ✅ | `FOUNDER_ACTIONS.md` |
+| Respuesta de Muse (plan dual Play + Print) revisada; T1 final propuesto (D-018, D-019) | ✅ revisión; ⛔ A3 | `business/muse/reports/`, videos `A2-roots-en.mp4` y `B2-words-en.mp4` |
+| Formulario y reserva en modo prueba local | ✅ local; ⛔ «live» (A1, A2, A5) | `tools/test_server/`, docs/TEST_MODE.md |
+| FinOps de compra única y rentabilidad por mundo | ✅ (hipótesis) | `business/finops/`, FINOPS.md §3 |
+| Priorización de mundos | ✅ (hipótesis; sin demanda observada) | `business/WORLD_PRIORITIZATION.md` |
+| Intercambio con Muse | ✅ plantillas + validador + brief de campaña v2; sin integración | `business/muse/` |
+| Videos de concepto A1 (15 s, ES) y B1 (20 s, EN) | 🟡 hechos **sin voz**; falta tu revisión | `content/video/`, `tools/video/` |
+| Hosting y formularios (para A1/A2) | ✅ recomendación definitiva (D-016): Netlify Drop + Netlify Forms; dominio opcional en Cloudflare | docs/HOSTING_AND_FORMS.md |
+| Reseñas de la competencia | 🟡 parcial: quejas anecdóticas con fuente; muestra de 30 bloqueada por la red | MARKET_RESEARCH §2 |
+| Agentes y skills | ✅ 5 agentes, 16 skills, 3 reglas | `.claude/` |
+| Investigación de mercado, concepto visual, lotería, campaña | ✅ con PENDIENTES / borradores | `business/`, `docs/VISUAL_CONCEPT.md` |
+| Juego Flutter | ⏸ pausado hasta el GO; sin compilar; usa todavía el modelo v1 | `apps/mobile/PAUSED.md` |
+
+## Pruebas ejecutadas (2026-12-17, contenedor Linux, Python 3.13, Node 22, Dart 3.14.3, Chromium de Playwright)
+
+Salidas completas: `docs/evidence/test-runs/2026-12-17/` (índice en su README.md).
+
+| Comando | Resultado |
+|---|---|
+| `python3 -m pytest -v tests/python` | **102 passed** (antes 80; +build de Netlify, +kit de Muse, +videos y filas T1 final). Corrida tras Muse: `docs/evidence/test-runs/2026-12-17-muse/` |
+| `node --test tests/landing/*.test.js` | **31 pass, 0 fail**: 15 demo + 4 modo prueba + **7 modo live/Netlify** + 5 tienda parental |
+| `dart analyze` + `dart test` (`packages/little_commerce`) | **No issues; 35 passed** |
+| `python3 tools/deploy/build_netlify.py` | Se niega con `deploy/site.config.json` vacío (esperado); `--preview` arma la carpeta con franja «NO PUBLICAR» |
+| `python3 tools/muse/build_kit.py` | Kit de 50 archivos; validado por `test_muse_kit.py` |
+
+**Capturas:** `docs/evidence/landing/` (generadas por las pruebas) y `docs/entrega/capturas/` (12 capturas de entrega: secciones ES/EN, escritorio y móvil).
+
+**Defectos encontrados y corregidos en v2:** import sin uso en Dart; manifiesto del pueblito con `product_id: null`; títulos inconsistentes entre catálogo y manifiestos; la prueba de precios detectaba «/month» de la tarjeta de suscripción oculta; imágenes diferidas (lazy) se marcaban como rotas en la prueba móvil.
+
+**No probado:** Netlify real, DNS/HTTPS del dominio, entrega de correos de notificación; sandbox de Apple/Google y Family Sharing reales; la app Flutter; dispositivos reales; lectores de pantalla; el CI (no hay push); Stripe en modo test; el servidor en tu Mac.
+
+## Presupuesto
+
+Gastado: **$0 MXN** de $5,000. No se contrataron servicios, no se publicó nada, no se contactó a nadie y no hay compras reales.
+
+## Otros proyectos en este entorno (pausados, sin cambios)
+
+`/home/user/magico-mexico-kids` y `/home/user/radar-competitivo-ai`. Ver D-001.

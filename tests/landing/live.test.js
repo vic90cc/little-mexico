@@ -1,0 +1,154 @@
+// E2E del modo live (Netlify) sobre la carpeta generada por tools/deploy/build_netlify.py.
+// Un servidor local imita a Netlify: sirve archivos estáticos y acepta POST / urlencoded. Sin red externa.
+const { test, before, after } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const http = require('http');
+const path = require('path');
+const { execFileSync } = require('child_process');
+const { chromium } = require('playwright');
+
+const ROOT = path.resolve(__dirname, '../..');
+const OUT = path.join(ROOT, 'dist/netlify-test');  // nunca la carpeta que se publica
+const EVIDENCE = path.join(ROOT, 'docs/evidence/live');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.ttf': 'font/ttf', '.pdf': 'application/pdf', '.png': 'image/png', '.txt': 'text/plain' };
+let browser, server, base, posts = [], configOverride = null;
+
+before(async () => {
+  execFileSync('python3', ['tools/deploy/build_netlify.py', '--config', 'tests/fixtures/site.config.test.json', '--out', 'dist/netlify-test'], { cwd: ROOT });
+  fs.mkdirSync(EVIDENCE, { recursive: true });
+  server = http.createServer((req, res) => {
+    if (req.method === 'POST' && req.url === '/') {
+      let b = ''; req.on('data', (c) => (b += c));
+      req.on('end', () => { posts.push({ type: req.headers['content-type'], body: b }); res.writeHead(200, { 'Content-Type': 'text/html' }); res.end('ok'); });
+      return;
+    }
+    const url = decodeURIComponent(req.url.split('?')[0]);
+    if (url === '/config.js' && configOverride) { res.writeHead(200, { 'Content-Type': 'text/javascript' }); return res.end(configOverride); }
+    const f = path.join(OUT, url === '/' ? 'index.html' : url);
+    if (!f.startsWith(OUT) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
+    res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' });
+    fs.createReadStream(f).pipe(res);
+  });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  base = `http://127.0.0.1:${server.address().port}`;
+  browser = await chromium.launch();
+});
+after(async () => { await browser.close(); server.close(); });
+
+async function open(query = '', vp = { width: 1280, height: 800 }) {
+  const ctx = await browser.newContext({ viewport: vp });
+  const page = await ctx.newPage();
+  const external = [], errors = [];
+  page.on('request', (r) => { if (!r.url().startsWith(base) && !r.url().startsWith('data:')) external.push(r.url()); });
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  await page.goto(base + '/' + query);
+  await page.waitForLoadState('load');
+  return { ctx, page, external, errors };
+}
+
+test('build: formulario estático para Netlify con todos los campos que envía app.js; cabeceras de seguridad', () => {
+  const html = fs.readFileSync(path.join(OUT, 'index.html'), 'utf8');
+  const form = html.match(/<form name="beta-padres" data-netlify="true" netlify-honeypot="bot-field" hidden>([\s\S]*?)<\/form>/);
+  assert.ok(form, 'formulario estático');
+  const names = [...form[1].matchAll(/name="([^"]+)"/g)].map((m) => m[1]);
+  for (const f of ['bot-field', 'email', 'interest', 'worlds', 'pay_pref', 'adult', 'privacy', 'news', 'msg', 'offer', 'utm_campaign', 'lang', 'privacy_version']) assert.ok(names.includes(f), f);
+  assert.match(html, /connect-src 'self'/);
+  assert.match(html, /<meta property="og:image" content="https:\/\/little-mexico-test\.example\.com\/assets\/og\.png">/);
+  assert.ok(fs.existsSync(path.join(OUT, 'assets/og.png')));
+  const headers = fs.readFileSync(path.join(OUT, '_headers'), 'utf8');
+  assert.match(headers, /Content-Security-Policy: .*frame-ancestors 'none'/);
+  assert.match(headers, /X-Content-Type-Options: nosniff/);
+  assert.match(fs.readFileSync(path.join(OUT, 'config.js'), 'utf8'), /mode: "live", leadEndpoint: "\/"/);
+  assert.match(fs.readFileSync(path.join(ROOT, 'apps/landing/config.js'), 'utf8'), /mode: "demo"/, 'el repo sigue en demo');
+});
+
+test('live: registro real llega a Netlify (urlencoded, form-name, mundos), sin red externa ni errores', async () => {
+  posts = [];
+  const { ctx, page, external, errors } = await open('?lang=es&msg=roots&offer=bundle3&utm_campaign=lm_val_la_roots_bundle3');
+  assert.equal(await page.isVisible('#mode-banner'), false);
+  assert.equal(await page.isVisible('#news'), false, 'sin casilla de novedades en live');
+  assert.equal(await page.isVisible('#reserva'), false, 'reserva desactivada');
+  await page.fill('#email', 'familia@example.com');
+  await page.check('input[name=interest][value=both]');
+  await page.check('input[name=worlds][value=mexican_kitchen]');
+  await page.check('input[name=worlds][value=day_of_the_dead]');
+  await page.check('input[name=pay_pref][value=bundle]');
+  await page.check('#adult'); await page.check('#privacy');
+  await page.click('#submit');
+  await page.waitForSelector('#success:not([hidden])');
+  assert.match(await page.textContent('#ok-p'), /Recibimos tu registro/);
+  assert.equal(posts.length, 1);
+  assert.equal(posts[0].type, 'application/x-www-form-urlencoded');
+  const p = Object.fromEntries(new URLSearchParams(posts[0].body));
+  assert.equal(p['form-name'], 'beta-padres');
+  assert.equal(p['bot-field'], '');
+  assert.equal(p.email, 'familia@example.com');
+  assert.equal(p.worlds, 'mexican_kitchen,day_of_the_dead');
+  assert.equal(p.pay_pref, 'bundle');
+  assert.equal(p.msg, 'roots'); assert.equal(p.offer, 'bundle3');
+  assert.equal(p.utm_campaign, 'lm_val_la_roots_bundle3');
+  assert.equal(p.news, 'false');
+  assert.equal(p.privacy_version, '2026-12-17');
+  for (const k of Object.keys(p)) assert.doesNotMatch(k, /child|kid|niñ|hijo|age|edad|birth|phone/);
+  assert.deepEqual(external, []); assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('live: el aviso de privacidad muestra responsable, contacto y proveedor', async () => {
+  const { ctx, page } = await open('?lang=es');
+  const priv = await page.textContent('#privacidad');
+  assert.match(priv, /SYN-Responsable de prueba/);
+  assert.match(priv, /privacidad@example\.com/);
+  assert.match(priv, /Netlify/);
+  assert.doesNotMatch(priv, /borrador/i);
+  await page.click('button[data-lang=en]');
+  assert.match(await page.textContent('#privacidad'), /Controller: SYN-Responsable de prueba/);
+  await ctx.close();
+});
+
+test('live: la trampa anti-spam llena no envía nada', async () => {
+  posts = [];
+  const { ctx, page } = await open('?lang=en');
+  await page.fill('#email', 'bot@example.com');
+  await page.check('#adult'); await page.check('#privacy');
+  await page.evaluate(() => { document.querySelector('#beta-form input[name=bot-field]').value = 'spam'; });
+  await page.click('#submit');
+  await page.waitForSelector('#success:not([hidden])');
+  assert.equal(posts.length, 0);
+  await ctx.close();
+});
+
+test('live: error del servidor muestra mensaje y no confirma', async () => {
+  const { ctx, page } = await open('?lang=es');
+  await page.route('**/', (route) => route.request().method() === 'POST' ? route.fulfill({ status: 500, body: 'x' }) : route.continue());
+  await page.fill('#email', 'familia@example.com');
+  await page.check('#adult'); await page.check('#privacy');
+  await page.click('#submit');
+  await page.waitForSelector('#send-err:not([hidden])');
+  assert.equal(await page.isVisible('#success'), false);
+  await ctx.close();
+});
+
+test('live: configuración incompleta bloquea el formulario y muestra aviso', async () => {
+  configOverride = 'window.LM_CONFIG = { mode: "live", leadEndpoint: "/", formName: "beta-padres", controller: "", contactEmail: "", privacyVersion: "x", reservationUrl: null };';
+  try {
+    const { ctx, page } = await open('?lang=es');
+    assert.equal(await page.isVisible('#mode-banner'), true);
+    assert.match(await page.textContent('#mode-banner'), /Configuración incompleta/);
+    assert.equal(await page.isDisabled('#submit'), true);
+    await ctx.close();
+  } finally { configOverride = null; }
+});
+
+test('live: evidencia visual en móvil y escritorio, sin desbordamiento', async () => {
+  for (const [name, vp] of [['live-es-movil', { width: 390, height: 844 }], ['live-en-escritorio', { width: 1280, height: 800 }]]) {
+    const { ctx, page } = await open(name.includes('en') ? '?lang=en&msg=spanish' : '?lang=es&msg=roots', vp);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    assert.ok(overflow <= 0);
+    await page.evaluate(() => document.querySelectorAll('img[loading=lazy]').forEach((i) => (i.loading = 'eager')));
+    await page.screenshot({ path: path.join(EVIDENCE, name + '.png'), fullPage: true });
+    await ctx.close();
+  }
+});

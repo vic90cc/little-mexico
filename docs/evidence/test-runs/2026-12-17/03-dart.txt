@@ -1,0 +1,47 @@
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+Analyzing little_commerce...
+No issues found!
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+00:00 +0: loading test/commerce_test.dart
+00:00 +0: test/commerce_test.dart: Catálogo (manifiesto comercial) el catálogo REAL es válido: 13 mundos, 1 gratis, 12 individuales, 5 paquetes
+00:00 +1: test/commerce_test.dart: Catálogo (manifiesto comercial) hoy NADA es comprable: todo es «Próximamente» porque no hay contenido lanzado
+00:00 +2: test/commerce_test.dart: Catálogo (manifiesto comercial) product IDs independientes de world IDs y mapeo único por tienda
+00:00 +3: test/commerce_test.dart: Catálogo (manifiesto comercial) precios de referencia = hipótesis del Strategic Update v2
+00:00 +4: test/commerce_test.dart: Catálogo (manifiesto comercial) rechaza producto inválido: mundo inexistente
+00:00 +5: test/commerce_test.dart: Catálogo (manifiesto comercial) rechaza producto inválido: paquete con 1 mundo
+00:00 +6: test/commerce_test.dart: Catálogo (manifiesto comercial) rechaza producto inválido: vende mundo gratuito
+00:00 +7: test/commerce_test.dart: Catálogo (manifiesto comercial) rechaza producto inválido: product_id = world_id
+00:00 +8: test/commerce_test.dart: Catálogo (manifiesto comercial) rechaza producto inválido: id de tienda duplicado
+00:00 +9: test/commerce_test.dart: Catálogo (manifiesto comercial) rechaza producto inválido: mundo repetido
+00:00 +10: test/commerce_test.dart: Catálogo (manifiesto comercial) rechaza producto inválido: nivel de precio desconocido
+00:00 +11: test/commerce_test.dart: Catálogo (manifiesto comercial) incorporar un mundo nuevo es solo dato: sin cambios de código
+00:00 +12: test/commerce_test.dart: Catálogo (manifiesto comercial) disponibilidad exige contenido lanzado Y aprobaciones
+00:00 +13: test/commerce_test.dart: Compras (MockPurchaseProvider + PurchaseService) compra de mundo individual otorga solo ese mundo
+00:00 +14: test/commerce_test.dart: Compras (MockPurchaseProvider + PurchaseService) compra de paquete otorga todos sus mundos
+00:00 +15: test/commerce_test.dart: Compras (MockPurchaseProvider + PurchaseService) sin autorización parental (o caducada) no se compra
+00:00 +16: test/commerce_test.dart: Compras (MockPurchaseProvider + PurchaseService) ejemplo del brief: tiene La cocina → el paquete muestra lo nuevo y exige confirmación
+00:00 +17: test/commerce_test.dart: Compras (MockPurchaseProvider + PurchaseService) sin propiedad previa, un paquete conviene y se recomienda comprar
+00:00 +18: test/commerce_test.dart: Compras (MockPurchaseProvider + PurchaseService) no se sugieren productos que no aportan contenido nuevo
+00:00 +19: test/commerce_test.dart: Compras (MockPurchaseProvider + PurchaseService) hoy, con el catálogo real, no hay nada que sugerir ni comprar
+00:00 +20: test/commerce_test.dart: Compras (MockPurchaseProvider + PurchaseService) producto no devuelto por la tienda → no disponible, sin transacción
+00:00 +21: test/commerce_test.dart: Compras (MockPurchaseProvider + PurchaseService) precios localizados por moneda (simulados) desde el catálogo
+00:00 +22: test/commerce_test.dart: Compras (MockPurchaseProvider + PurchaseService) cancelación y error no otorgan nada
+00:00 +23: test/commerce_test.dart: Compras (MockPurchaseProvider + PurchaseService) compra pendiente: sin acceso hasta que la tienda la completa
+00:00 +24: test/commerce_test.dart: Compras (MockPurchaseProvider + PurchaseService) reembolso retira el acceso del mundo
+00:00 +25: test/commerce_test.dart: Compras (MockPurchaseProvider + PurchaseService) reembolso del individual NO quita un mundo que también cubre un paquete
+00:00 +26: test/commerce_test.dart: Compras (MockPurchaseProvider + PurchaseService) revocación (p. ej. Family Sharing retirado) quita el acceso del paquete completo
+00:00 +27: test/commerce_test.dart: Compras (MockPurchaseProvider + PurchaseService) transacciones duplicadas se cuentan una vez
+00:00 +28: test/commerce_test.dart: Compras (MockPurchaseProvider + PurchaseService) transacción no verificada no otorga acceso
+00:00 +29: test/commerce_test.dart: Restauración, persistencia y offline restaurar en un dispositivo nuevo recupera mundos individuales y paquetes
+00:00 +30: test/commerce_test.dart: Restauración, persistencia y offline restauración no revive compras reembolsadas
+00:00 +31: test/commerce_test.dart: Restauración, persistencia y offline acceso offline: al reiniciar sin red se usa el snapshot persistido
+00:00 +32: test/commerce_test.dart: Restauración, persistencia y offline snapshot de entitlements: ida y vuelta JSON
+00:00 +33: test/commerce_test.dart: Restauración, persistencia y offline compatibilidad: un producto RETIRADO sigue otorgando acceso, pero no se vende
+00:00 +34: test/commerce_test.dart: Restauración, persistencia y offline producto desconocido y suscripciones: sin acceso y reportados como anomalía
+00:00 +35: All tests passed!

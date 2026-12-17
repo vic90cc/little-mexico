@@ -1,0 +1,4 @@
+world_id,dev_hours,hourly_value_usd,art_usd,audio_usd,cultural_review_usd,test_hours,maintenance_usd_year,price_usd,store_fee_pct,refund_rate,actual_units,notes
+mexican_kitchen,30,0,0,0,0,6,0,4.99,0.15,0.03,,HIPÓTESIS: horas estimadas; costo en efectivo 0 (arte y audio locales); sin ventas
+mexican_kitchen_full_cost,30,15,150,60,100,6,25,4.99,0.15,0.03,,HIPÓTESIS: mismo mundo valorando el tiempo del fundador y pagando revisión cultural y voz
+first_spanish_words,36,0,0,0,0,8,0,4.99,0.15,0.03,,HIPÓTESIS: más audio; sin ventas

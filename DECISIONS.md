@@ -1,0 +1,118 @@
+# Decisiones
+
+Formato: ID · fecha · decisión · alternativas · razón · evidencia · aprobación.
+
+## D-001 · 2026-12-17 · Little México sustituye a «Mágico México Kids» y a «Radar Competitivo AI»
+- **Decisión:** el repositorio activo es `little-mexico/`. Los dos proyectos anteriores quedan **pausados** y sin cambios, en `/home/user/magico-mexico-kids` y `/home/user/radar-competitivo-ai`.
+- **Razón:** el fundador entregó un brief nuevo y pidió continuar con él.
+- **Aprobación:** fundador («Continúa con este»).
+
+## D-002 · 2026-12-17 · Pausar Flutter hasta el GO
+- **Decisión:** el prototipo Flutter se copió a `apps/mobile/` como referencia, **sin compilar ni probar** (ver PAUSED.md). No se trabajará en él durante la Fase 0.
+- **Alternativa:** terminarlo ahora. Se descartó porque el brief (§24) lo prohíbe antes de validar la voluntad de pago.
+- **Aprobación:** implícita en el brief.
+
+## D-003 · 2026-12-17 · Ciudad piloto: Los Ángeles
+- **Alternativas:** Houston; dos ciudades a la vez.
+- **Razón:** es la audiencia absoluta más grande, con un perfil generacional afín al segmento A. El T1 (US$33) no permite comparar dos ciudades. Ver CUSTOMER_SEGMENTS.md.
+- **Riesgo:** CPC alto. Regla de cambio a Houston en VALIDATION_PLAN.md.
+- **Aprobación:** ✅ fundador, 2026-12-17.
+
+## D-004 · 2026-12-17 · Fuente única de la oferta: `business/offer.json` — **reemplazada por D-013**
+- **Decisión:** la landing usa `offer.js`, generado desde ese archivo, y los documentos y anuncios lo citan. Un test falla si alguno diverge.
+- **Razón:** evita precios inconsistentes entre los anuncios, la landing y las finanzas.
+
+## D-005 · 2026-12-17 · Landing sin red: formulario en modo demo
+- **Decisión:** la landing no tiene backend, cookies, analítica ni píxeles, y su CSP pone `connect-src 'none'`. El formulario valida y confirma, pero **no** envía ni guarda nada.
+- **Razón:** el brief prohíbe captar datos sin aprobación.
+- **Siguiente paso:** activar el envío requiere la aprobación A2 y elegir proveedor.
+
+## D-006 · 2026-12-17 · T1 con solo 2 creativos
+- **Razón:** con $600 MXN (≈ US$33), cuatro creativos recibirían ~US$8 cada uno y no darían señal. A2 y B2 quedan en reserva.
+
+## D-007 · 2026-12-17 · Reserva de US$5 diseñada como «Familia Fundadora», no como compra de la app
+- **Razón:** no prometer una equivalencia con compras dentro de la app (reglas de tiendas), reembolso garantizado y honestidad sobre lo que todavía no existe.
+- **Estado:** simulación local lista (D-010). En modo real sigue **desactivada**: activarla requiere la aprobación A5.
+
+## D-008 · 2026-12-17 · Arte original generado por código (SVG)
+- **Alternativas:** generación con IA de imágenes o banco de imágenes.
+- **Razón:** costo $0, licencia propia clara, consistencia y regeneración reproducible.
+- **Limitación:** la calidad es de concepto, no de arte final.
+
+## D-009 · 2026-12-17 · Precios de offer.json aprobados para la prueba — **reemplazada por D-011**
+- **Decisión:** se aprueban los precios (gratis / US$3.99 / US$5.99 / US$39.99) y la reserva de US$5 para el experimento. Siguen siendo hipótesis de mercado.
+- **Aprobación:** ✅ fundador, 2026-12-17. Registrado en `business/offer.json` → `approval`.
+
+## D-010 · 2026-12-17 · Formulario y reserva en modo prueba con un servidor local (sin terceros)
+- **Decisión:** `tools/test_server/server.py` (solo librería estándar de Python, en 127.0.0.1) sirve la landing en modo `test`:
+  - registro real, pero solo con correos de dominios de prueba;
+  - doble opt-in simulado y borrado de datos;
+  - checkout de reserva simulado con reembolso.
+  - Opcionalmente acepta un Payment Link de Stripe **solo en modo test**.
+- **Alternativas descartadas:**
+  - integrar ya un proveedor de formularios o Stripe con claves, porque requiere cuentas a tu nombre y no hay credenciales;
+  - un backend propio en la nube, porque sería infraestructura y gasto innecesarios.
+- **Razón:**
+  - permite probar el flujo completo y sus estados hoy, a costo $0, sin captar datos reales;
+  - el repositorio sigue en modo `demo` y el modo `live` no existe en el código;
+  - un Payment Link evita guardar secretos en el repositorio.
+- **Aprobación:** ✅ fundador («prepara formulario y reserva en modo prueba»). Para «live» siguen haciendo falta A1, A2 y A5.
+
+## D-011 · 2026-12-17 · Cambio estratégico: compras únicas por mundo y paquetes; sin suscripción en el MVP
+- **Decisión:** modelo Free Explorer + mundo individual (US$4.99 / $89 MXN) + paquetes de 2, 3, 6 y 12 mundos (US$8.99, 12.99, 22.99, 39.99 / $159, 229, 399, 699 MXN). Todos no consumibles, de precio fijo, configurables en `catalog.json`. La suscripción solo se mide como interés (EXP-E).
+- **Alternativas:** mantener pasaporte mensual/anual (v1).
+- **Razón:** Strategic Update v2.0 del fundador; además, el modelo v1 dependía de una permanencia que no se puede medir en Fase 0 y la objeción «otra suscripción» era central (MARKET_RESEARCH).
+- **Riesgo:** con CAC US$10, una sola compra de US$4.99 no recupera el CAC (se necesitan 3; FINOPS §3). La rentabilidad depende de paquetes y recompra.
+- **Aprobación:** ✅ fundador (Strategic Update v2.0). Precios: hipótesis.
+
+## D-012 · 2026-12-17 · Lógica de compras en un paquete Dart puro (`packages/little_commerce`)
+- **Razón:** se puede probar hoy sin Flutter ni tiendas, se reutiliza en la app al retomarla y aísla al proveedor (in_app_purchase o RevenueCat) detrás de `PurchaseProvider`.
+- **Alternativa:** modificar `apps/mobile/lib/integrations/purchases` (pausado, sin compilar): se migrará en Fase 1.
+
+## D-013 · 2026-12-17 · `business/catalog/catalog.json` reemplaza a `offer.json`
+- **Decisión:** una sola fuente para mundos, productos, paquetes, store ids, reglas y reserva; `experiments.json` para mensajes y ofertas A–E. La landing usa `catalog.js` generado; las pruebas verifican coherencia con manifiestos.
+
+## D-014 · 2026-12-17 · Paquetes de precio fijo + asesor de solapamiento (sin precios dinámicos ni créditos)
+- **Razón:** Apple no ofrece precio por propiedad previa en compras dentro de la app; los créditos serían una moneda virtual. Ver docs/MONETIZATION.md §3–4.
+- **Mitigación:** mostrar qué es nuevo, ocultar paquetes sin contenido nuevo, exigir confirmación con solapamiento y recomendar individuales si salen más baratos.
+
+## D-015 · 2026-12-17 · Muse vía archivos, no integración
+- **Decisión:** `business/muse/` con plantillas y `validate.py`; sin API ni credenciales. Toda recomendación lleva `requires_founder_approval: true`.
+
+## D-016 · 2026-12-17 · Hosting y formulario: Netlify (Drop) + Netlify Forms; dominio en Cloudflare Registrar
+- **Decisión (recomendación definitiva, pendiente de tu aprobación A1/A2):** publicar la carpeta generada en Netlify Drop (sin subir el repo), formulario con Netlify Forms; dominio opcional en Cloudflare Registrar (al costo) con CNAME a Netlify.
+- **Alternativas:** Cloudflare Pages + Formspree (50 envíos/mes, dos proveedores); GitHub Pages (términos restrictivos para fines comerciales y exige push); Tally (iframe, rompe diseño y CSP).
+- **Razón:** una sola cuenta, $0, sin scripts de terceros, sin límite práctico de envíos, despliegue arrastrando una carpeta. Ver docs/HOSTING_AND_FORMS.md.
+- **Limitación:** Netlify no hace doble opt-in → en el sitio publicado se oculta la casilla de novedades; los datos quedan en Netlify (EUA), declarado en el aviso.
+
+## D-017 · 2026-12-17 · El modo «live» existe solo en la carpeta de publicación
+- **Decisión:** `apps/landing/config.js` sigue en `demo`. `tools/deploy/build_netlify.py` genera `dist/netlify/` con `mode: "live"` y exige responsable, correo de contacto y URL. Si faltan, el sitio muestra «Configuración incompleta» y bloquea el formulario. Incluye trampa anti-spam, cabeceras de seguridad (`_headers`) y etiquetas para compartir.
+- **Razón:** que nada se capte por accidente desde el repo y que publicar sea un acto explícito del fundador.
+
+## D-018 · 2026-12-17 · Dos líneas: Little México Play (principal) y Print (complementaria)
+- **Decisión (del fundador, comunicada mediante el plan de Muse):**
+  - Play, la app, es la prioridad de validación.
+  - Print, imprimibles en Etsy, es una línea aparte, con $0 de pauta, criterios propios y operada con Muse.
+  - Una venta de Print **no valida** Play.
+  - Las dos comparten personajes y arte; no comparten presupuesto, embudo ni criterio de éxito.
+- **Alcance de este repositorio:** solo Play. La tienda de Etsy y su pack no viven aquí.
+- **Alertas:**
+  - Publicar a Milo en Etsy expone la propiedad intelectual antes de la búsqueda de marca (A8) y de la revisión cultural (A6).
+  - La lotería gratuita de la landing debe diferenciarse del pack de pago.
+  - Las cifras de Etsy son de Muse y no se verificaron.
+
+## D-019 · 2026-12-17 · T1 final tras la revisión de Muse (pendiente de A3)
+- **Decisión propuesta:**
+  - Dos creativos en inglés de 15 s: A2-roots-en (raíces, lotería) y B2-words-en (primeras palabras).
+  - `offer=single` ($4.99) y `utm_campaign` de Muse.
+  - Copy sin «ever» y con «Coming soon».
+  - Marca «Little México» en T1.
+  - Visitas medidas con los clics en el enlace (no hay píxel).
+  - Reglas de paro combinadas.
+  - El criterio de Muse (CTR ≥ 1 % y ≤ $60 MXN por correo) habilita T2, pero no es el GO.
+- **Razón:**
+  - el mismo idioma en ambos creativos aísla la variable del mensaje;
+  - ninguna promesa absoluta contradice D-011;
+  - la honestidad sobre el estado de la app;
+  - la regla de no rastrear.
+- **Detalle:** `business/muse/reports/2026-12-17_revision_claude_code.md`.

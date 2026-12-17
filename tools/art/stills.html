@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Plantilla de imágenes fijas para anuncios (Little México). Solo archivos locales. -->
+<style>
+@font-face{font-family:Baloo;src:url(../../apps/landing/assets/fonts/Baloo2-Variable.ttf)}
+@font-face{font-family:Nunito;src:url(../../apps/landing/assets/fonts/Nunito-Variable.ttf)}
+html,body{margin:0;background:#FFF4DC;font-family:Nunito,sans-serif;color:#3A2540;overflow:hidden}
+#c{position:relative;overflow:hidden}
+.picado{position:absolute;top:0;left:0;right:0;height:70px;display:flex}.picado i{flex:1;clip-path:polygon(0 0,100% 0,100% 55%,50% 100%,0 55%)}
+.tag{position:absolute;top:96px;right:40px;background:#7954B3;color:#fff;font:700 26px Baloo;padding:6px 20px;border-radius:30px}
+.h{font:800 74px/1.04 Baloo;margin:0}.l{font-size:34px;line-height:1.3;color:#5b4560;margin:18px 0 0}
+.brand{display:flex;align-items:center;gap:14px;font:600 46px Baloo}.brand b{color:#E83E8C;font-weight:800}.brand img{width:70px}
+.foot{position:absolute;left:60px;right:60px;bottom:44px;display:flex;justify-content:space-between;align-items:center}
+.note{font-size:24px;color:#5b4560}
+.words{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.w{background:#fff;border-radius:28px;text-align:center;padding:18px 8px;box-shadow:0 8px 24px #d9774522}.w img{width:120px}.w b{display:block;font:800 40px Baloo;color:#E83E8C}.w span{font-size:24px;color:#2589BD;font-weight:700}
+.worlds{display:flex;gap:16px;flex-wrap:nowrap;justify-content:center}.world{width:140px;height:140px;border-radius:30px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px #d9774522;position:relative}.world img{width:96px}
+.world.free{outline:6px solid #38A169}.free-tag{position:absolute;bottom:-14px;background:#38A169;color:#fff;font:800 20px Baloo;padding:2px 12px;border-radius:20px}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(circle,#FFB52E 0,#FFB52E99 45%,#FFF4DC00 70%)}
+.mock{border-radius:24px;box-shadow:0 12px 30px #3a254022}
+</style></head><body><div id="c"></div>
+<script>
+const A='../../content/art/';
+const pic=()=>`<div class="picado">${Array.from({length:12},(_,i)=>`<i style="background:${['#E83E8C','#FFB52E','#19B5B0','#7954B3','#38A169'][i%5]}"></i>`).join('')}</div>`;
+const brand=()=>`<div class="brand"><img src="${A}characters/milo.svg" alt="">Little <b>México</b></div>`;
+const LAYOUTS={
+ roots:(s)=>`${pic()}<div class="tag">${s.tag}</div>
+   <div style="position:absolute;left:60px;right:60px;top:150px"><p class="h">${s.h}</p><p class="l">${s.l}</p></div>
+   <img class="mock" src="${A}mockups/map.svg" style="position:absolute;left:150px;width:${s.w-300}px;bottom:140px">
+   <div class="foot">${brand()}<span class="note">${s.note}</span></div>`,
+ spanish:(s)=>`${pic()}<div class="tag">${s.tag}</div>
+   <div style="position:absolute;left:60px;right:60px;top:150px"><p class="h">${s.h}</p></div>
+   <div class="words" style="position:absolute;left:60px;right:60px;bottom:150px">${s.words.map(([id,es,en])=>`<div class="w"><img src="${A}vocab/${id}.svg" alt=""><b>${es}</b><span>${en}</span></div>`).join('')}</div>
+   <div class="foot">${brand()}<span class="note">${s.note}</span></div>`,
+ nofee:(s)=>`${pic()}<div class="tag">${s.tag}</div>
+   <div style="position:absolute;left:60px;right:60px;top:150px"><p class="h">${s.h}</p><p class="l">${s.l}</p></div>
+   <div class="worlds" style="position:absolute;left:60px;right:60px;bottom:160px">${['casa','taco','sol','globo','flor','mariposa'].map((x,i)=>`<div class="world ${i?'':'free'}"><img src="${A}vocab/${x}.svg" alt="">${i?'':`<span class="free-tag">${s.free}</span>`}</div>`).join('')}</div>
+   <div class="foot">${brand()}<span class="note">${s.note}</span></div>`,
+ houses:(s)=>`${pic()}<div class="tag">${s.tag}</div>
+   <div style="position:absolute;left:60px;right:60px;top:150px"><p class="h">${s.h}</p><p class="l">${s.l}</p></div>
+   <img class="mock" src="${A}mockups/color_houses.svg" style="position:absolute;left:150px;width:${s.w-300}px;bottom:140px">
+   <div class="foot">${brand()}<span class="note">${s.note}</span></div>`,
+ og:(s)=>`${pic()}<div class="glow" style="left:760px;top:90px;width:420px;height:420px"></div>
+   <img src="${A}characters/milo.svg" style="position:absolute;left:820px;top:110px;width:320px">
+   <div style="position:absolute;left:60px;top:130px;width:700px"><p class="h" style="font-size:64px">${s.h}</p><p class="l" style="font-size:30px">${s.l}</p></div>
+   <div class="foot">${brand()}<span class="note">${s.note}</span></div>`,
+};
+window.draw=(s)=>{const c=document.getElementById('c');c.style.width=s.w+'px';c.style.height=s.hh+'px';c.innerHTML=LAYOUTS[s.layout](s);
+  return Promise.all([...c.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));};
+</script></body></html>

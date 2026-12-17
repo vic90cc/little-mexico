@@ -1,0 +1,98 @@
+[
+  {
+    "id": "sol",
+    "es": "el sol",
+    "en": "the sun",
+    "file": "content/art/vocab/sol.svg"
+  },
+  {
+    "id": "luna",
+    "es": "la luna",
+    "en": "the moon",
+    "file": "content/art/vocab/luna.svg"
+  },
+  {
+    "id": "estrella",
+    "es": "la estrella",
+    "en": "the star",
+    "file": "content/art/vocab/estrella.svg"
+  },
+  {
+    "id": "corazon",
+    "es": "el corazón",
+    "en": "the heart",
+    "file": "content/art/vocab/corazon.svg"
+  },
+  {
+    "id": "casa",
+    "es": "la casa",
+    "en": "the house",
+    "file": "content/art/vocab/casa.svg"
+  },
+  {
+    "id": "flor",
+    "es": "la flor",
+    "en": "the flower",
+    "file": "content/art/vocab/flor.svg"
+  },
+  {
+    "id": "arbol",
+    "es": "el árbol",
+    "en": "the tree",
+    "file": "content/art/vocab/arbol.svg"
+  },
+  {
+    "id": "globo",
+    "es": "el globo",
+    "en": "the balloon",
+    "file": "content/art/vocab/globo.svg"
+  },
+  {
+    "id": "maceta",
+    "es": "la maceta",
+    "en": "the flower pot",
+    "file": "content/art/vocab/maceta.svg"
+  },
+  {
+    "id": "ajolote",
+    "es": "el ajolote",
+    "en": "the axolotl",
+    "file": "content/art/vocab/ajolote.svg"
+  },
+  {
+    "id": "aguacate",
+    "es": "el aguacate",
+    "en": "the avocado",
+    "file": "content/art/vocab/aguacate.svg"
+  },
+  {
+    "id": "tortuga",
+    "es": "la tortuga",
+    "en": "the turtle",
+    "file": "content/art/vocab/tortuga.svg"
+  },
+  {
+    "id": "mariposa",
+    "es": "la mariposa",
+    "en": "the butterfly",
+    "file": "content/art/vocab/mariposa.svg"
+  },
+  {
+    "id": "pez",
+    "es": "el pez",
+    "en": "the fish",
+    "file": "content/art/vocab/pez.svg"
+  },
+  {
+    "id": "pinata",
+    "es": "la piñata",
+    "en": "the piñata",
+    "file": "content/art/vocab/pinata.svg"
+  },
+  {
+    "id": "taco",
+    "es": "el taco",
+    "en": "the taco",
+    "file": "content/art/vocab/taco.svg"
+  }
+]

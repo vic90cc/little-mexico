@@ -1,0 +1,11 @@
+{
+  "date": "YYYY-MM-DD",
+  "source": "muse",
+  "recommendation": "Texto breve",
+  "affected": {"world_ids": [], "product_ids": [], "offer_ids": []},
+  "evidence": [
+    {"evidence_type": "signup", "metric": "world_selections", "value": 0, "file": "campaign_results/archivo.csv"}
+  ],
+  "confidence": "low",
+  "requires_founder_approval": true
+}

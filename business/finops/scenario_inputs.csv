@@ -1,0 +1,5 @@
+scenario,mix_single,mix_explorer_bundle,mix_family_bundle,mix_adventures_collection,mix_grand_collection,store_fee_pct,refund_rate,variable_cost_usd_per_order,repeat_rate,repeat_orders,repeat_order_usd,cac_usd,fx_mxn_per_usd,new_buyers_per_month,fixed_costs_mxn_month,notes
+brief_ejemplo,1,0,0,0,0,0.15,0,0,0,0,0,10,18,100,0,HIPÓTESIS: ejemplo literal del brief (1 mundo a US$4.99 con comisión 15% y CAC US$10)
+conservador,0.9,0,0.1,0,0,0.30,0.05,0.10,0.10,1,4.99,18,18,20,500,HIPÓTESIS: comisión 30%; casi todo compra un solo mundo; poca recompra
+base,0.6,0.1,0.3,0,0,0.15,0.03,0.10,0.25,1,4.99,10,18,60,500,HIPÓTESIS: comisión 15% (programa pequeño desarrollador; verificar); paquete familiar existe
+optimista,0.4,0.15,0.35,0.1,0,0.15,0.02,0.10,0.40,1.5,6.99,7,18,150,500,HIPÓTESIS: catálogo con 6+ mundos publicados; no es pronóstico
