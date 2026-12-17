@@ -2,7 +2,7 @@
 
 > Léelo **primero** al iniciar cada sesión y actualízalo después de cada incremento relevante (D-021).
 
-**Última actualización:** 2026-12-17 · Sprint **Prelaunch Readiness** terminado (D-028 a D-032). Todo está listo localmente; lo que sigue son acciones del fundador.
+**Última actualización:** 2026-12-17 · Sprint **Final Commercial Readiness** terminado (D-033 a D-036). Diseño congelado. La compuerta G1–G8 está cerrada y lo que sigue son acciones del fundador (`docs/OPERATIONS_GUIDE.md`).
 
 ## Fase actual
 **Fase 0 — Validación comercial.** El gate GO **no** se ha superado: no hay pagos ni datos reales. El juego Flutter sigue pausado (`apps/mobile/PAUSED.md`). No se desarrollan mundos nuevos.
@@ -18,20 +18,35 @@
   - Log: `docs/evidence/prelaunch-readiness/check_2026-12-17.log`.
 
 ## Tarea en ejecución
-Ninguna interrumpida. Se espera al fundador (`FOUNDER_ACTIONS.md`):
-1. búsqueda de marca;
-2. **3 datos** (responsable, correo de contacto, subdominio);
-3. Netlify;
-4. revisión del arte y los anuncios;
-5. A3 (≤ $600 MXN);
-6. Stripe real en modo test;
-7. revisión legal y fiscal y A5.
+Ninguna interrumpida. Se espera al fundador: `docs/OPERATIONS_GUIDE.md`, empezando por el paso 1 (correo del proyecto).
+- **Verificación:** `check.sh` con exit 0: pytest 180, E2E 57/57 y dart 35. Log: `docs/evidence/final-readiness/`.
 
 **Siguiente acción exacta de Claude** cuando lleguen los 3 datos:
 1. llenar `deploy/site.config.json`;
 2. `python3 tools/deploy/build_netlify.py`;
-3. sustituir `{DOMINIO}` en las URL de LA14 (`build_campaign.py`);
-4. rearmar el kit de Muse.
+3. sustituir `{DOMINIO}` en `campaign.json` → `landing.base_url`;
+4. `python3 tools/campaign/build_campaign.py`;
+5. `python3 tools/muse/build_la14_kit.py`;
+6. marcar G2 cuando el fundador publique.
+
+**Al llegar el resumen de Stripe test:** compararlo con `docs/STRIPE_TEST_MODE.md` §3 y marcar G4 en `launch_gate` (con fecha y evidencia).
+
+## Sprint Final Commercial Readiness (2026-12-17)
+- **D-033, edad 3–5:** landing, `campaign.json`, `experiments.json`, videos A2 y B2, kit de Muse, docs y prueba.
+- **D-034, imprimibles y reservas:**
+  - imprimibles fuera del incentivo: textos de la reserva, lotería movida después del formulario, validador de anuncios;
+  - `stripe_ledger.py` con origen, categorías, conocidos, fechas límite, idioma y CLI con varios archivos.
+- **D-035, fuente única:**
+  - `campaign.json` con `schedule`, `stop_rules`, `winner_rule`, `metrics_schema`, `reservation_attribution` y `launch_gate`;
+  - `CONFIG.md` generado y `--gate`;
+  - PLAN y VALIDATION_PLAN sin cifras repetidas;
+  - `tools/muse/build_la14_kit.py`.
+- **D-036, reservas reales:**
+  - `build_netlify.py --enable-reservation` y `deploy/reservation.config.example.json`;
+  - `RES_ON` y textos honestos en `app.js`;
+  - `docs/RESERVATIONS_LIVE.md`;
+  - `STRIPE_TEST_MODE.md` §3 reescrito.
+- **Guías:** `docs/OPERATIONS_GUIDE.md` y `FOUNDER_ACTIONS.md` simplificado.
 
 ## Sprint Prelaunch Readiness (2026-12-17)
 - **D-028, reserva:**

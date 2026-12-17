@@ -246,3 +246,36 @@ Formato: ID · fecha · decisión · alternativas · razón · evidencia · apro
 
 ## D-027 (ratificada) · 2026-12-17
 El brief del sprint pedía 3 a 5 años, pero el fundador confirmó **3 a 6** («Ajusta todo a de 3 a 6»). La landing, los anuncios, los videos y las campañas dicen 3 a 6. El `age_range` de diseño del catálogo no cambia.
+
+## D-033 · 2026-12-17 · Edad objetivo: 3 a 5 años (reemplaza a D-027)
+- **Decisión (del fundador, sprint Final Commercial Readiness):** landing, anuncios, videos, campañas, kit de Muse y documentación dicen «3 a 5 años», el mismo rango que usa Muse.
+- **Segmentación:** solo la categoría de padres de preescolar; se quitó la de 6 a 8 años.
+- **Regenerado:** videos A2 y B2, `catalog.js` y los archivos de la campaña.
+- **Prueba:** `test_ad_age_range_matches_landing_d033` busca restos de «3 a 6» en las fuentes.
+
+## D-034 · 2026-12-17 · Los imprimibles no son el incentivo; reservas clasificadas
+- La reserva incluye solo el acceso prioritario a la beta de la app y un voto sobre el primer mundo de pago único. Ya **no** incluye imprimibles.
+- La lotería pasa a ser un extra gratuito, descargable sin registro, **después** del formulario y con el aviso «no es parte de la app ni de la reserva».
+- `build_campaign.py` rechaza anuncios que mencionen imprimibles o la lotería.
+- **Libro de reservas:**
+  - origen: simulación local, Stripe test o Stripe live;
+  - categorías: independiente, conocido (lista privada `private/known.txt`), prueba, duplicado, reembolsado, fallido o cancelado;
+  - solo los hogares independientes de Stripe live cuentan para el gate;
+  - avisa de las fechas límite de reembolso y desglosa por anuncio y por idioma.
+
+## D-035 · 2026-12-17 · `campaign.json` es la única fuente de LA14
+- **Qué guarda:** presupuesto, segmentación, ids, idiomas, UTM, calendario (`schedule`), reglas de paro (`stop_rules`), regla de ganador (`winner_rule`), esquema de métricas (`metrics_schema`), atribución de reservas y **compuerta de lanzamiento** (`launch_gate`, G1–G8).
+- **Vistas generadas:** `CONFIG.md` es la vista legible.
+- **Sin cifras repetidas:** `PLAN.md` y `VALIDATION_PLAN.md` ya no repiten cifras; el validador falla si reaparecen.
+- **Contradicciones eliminadas en `VALIDATION_PLAN.md`:**
+  - T1 con 2 creativos A1/B1;
+  - H3 con 2 propuestas;
+  - términos de la reserva duplicados.
+- **Compuerta:** `build_campaign.py --gate` sale con 1 mientras falte algún punto. **La campaña no empieza** sin el embudo completo verificado en producción, incluida la reserva aprobada.
+- **Kit de Muse ligero:** `tools/muse/build_la14_kit.py` genera `dist/MUSE_LA14_KIT.zip`.
+
+## D-036 · 2026-12-17 · Despliegue mínimo de reservas reales (diseñado; apagado)
+- **Flujo:** Payment Link de Stripe con `client_reference_id=<anuncio>__<idioma>` → recibo de Stripe (la confirmación para la familia) → exportación semanal de eventos con una clave restringida de solo lectura → `stripe_ledger.py --allow-live --known`. Sin webhook ni backend, por ahora.
+- **Build:** `build_netlify.py --enable-reservation` solo acepta un Payment Link `test_` en `--preview`. Un Payment Link live exige las fechas de A5, de la revisión legal y de la revisión fiscal, y términos sin BORRADOR. Por defecto la reserva sigue apagada.
+- **Honestidad:** con la reserva activa, la landing ya no dice «no cobramos nada»; explica que solo existe la reserva opcional y reembolsable.
+- **Documentos:** `docs/RESERVATIONS_LIVE.md` y `docs/STRIPE_TEST_MODE.md` §3 (prueba real en modo test, distinta de la simulación).

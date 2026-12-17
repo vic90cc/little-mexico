@@ -1,17 +1,20 @@
-# Acciones que solo tú puedes hacer (lista mínima, por prioridad)
+# Acciones del fundador (versión simple)
 
-Actualizado: 2026-12-17 (sprint Prelaunch Readiness). Todo lo demás ya está listo y probado. Detalle en `docs/LAUNCH_CHECKLIST.md`.
+Guía completa, paso a paso, con tiempos: **`docs/OPERATIONS_GUIDE.md`**. Gasto acumulado: $0 MXN.
 
-| # | Acción | Tiempo | Costo | Desbloquea |
+| # | Acción | Tiempo | Costo | Compuerta |
 |---|---|---:|---|---|
-| 1 | **Búsqueda de marca** «Little México» (A8): USPTO (tmsearch.uspto.gov), IMPI (marcia.impi.gob.mx), App Store y Google Play, Instagram y Facebook. Dime «encontré X» o «nada parecido» | 20 min | $0 | Usar el nombre |
-| 2 | **Mándame 3 datos** (A2): (a) el nombre del responsable de los datos; (b) un correo de contacto del proyecto, que será público; (c) el subdominio que quieres (`<nombre>.netlify.app`) | 5 min | $0 | Sitio publicable |
-| 3 | **Publica en Netlify** (A1): crea la cuenta gratis, arrastra la carpeta que te envíe a app.netlify.com/drop, activa Forms y los avisos por correo, y haz la prueba final con tu correo | 30 min | $0 | Landing pública |
-| 4 | **Revisa y aprueba el arte y los anuncios** (A6): pantallas, íconos, logotipo y las 8 ilustraciones pendientes. Revisa también los 6 anuncios en ES, EN y bilingüe | 20 min | $0 | Anuncios |
-| 5 | **Meta Ads** (A3): crea la cuenta y el método de pago, configura LA14 con `ads_manager_setup.csv` y **aprueba ≤ $600 MXN con IVA** | 60 min | ≤ $600 MXN | Validación |
-| 6 | **Stripe en modo test** (parte de A5): crea la cuenta y haz la prueba de `docs/STRIPE_TEST_MODE.md` §3 | 30 min | $0 | Reserva |
-| 7 | **Revisión legal y fiscal** de la reserva reembolsable y **aprobación A5**. Antes de esto no hay cobros reales | — | posible costo | Primeros 5 hogares |
+| 1 | **Crear un correo solo para el proyecto** ← empieza aquí | 10 min | $0 | — |
+| 2 | Búsqueda de marca «Little México» | 20 min | $0 | G1 |
+| 3 | Mandarme 3 datos: el nombre público del responsable (aprobado por ti), el correo del paso 1 y el subdominio de Netlify | 5 min | $0 | — |
+| 4 | Publicar en Netlify y hacer un registro de prueba | 30 min | $0 | G2, G3 |
+| 5 | Stripe real en modo test (5 pruebas) y mandarme el resumen | 40 min | $0 | G4 |
+| 6 | Revisar los anuncios y el arte | 25 min | $0 | G8 |
+| 7 | Revisión legal y fiscal de la reserva (pídeme registrar la aprobación si cuesta) | — | posible costo | G5 |
+| 8 | Aprobar A5 por escrito | 5 min | $0 | G6 |
+| 9 | Payment Link live → me mandas la URL → vuelves a publicar | 30 min | $0 | G6 |
+| 10 | Prueba de humo en producción con tu tarjeta y reembolso | 20 min | comisión de Stripe | G7 |
+| 11 | Meta Ads en pausa y aprobar A3 (≤ $600 MXN con IVA) | 45 min | ≤ $600 MXN | G8 |
 
-**Operación durante la campaña:** unos 10 min al día en los días 3–9 (reglas de paro) y 15 min a la semana después. Cabe en tus 4 h semanales.
-
-**Fuera de alcance:** Etsy y los imprimibles son otro proyecto (D-020).
+**La campaña empieza solo con G1–G8 completos.** Después: 10 min al día en los días 3–9 y 15 min cada domingo.
+**Fuera de alcance:** Etsy y los imprimibles como producto (D-020). La lotería es un extra y no es incentivo (D-034).

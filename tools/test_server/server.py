@@ -361,7 +361,7 @@ button{{font:700 1rem system-ui;padding:12px 18px;border-radius:99px;border:0;ma
                 sid, pi = "cs_test_" + secrets.token_hex(8), "pi_test_" + secrets.token_hex(8)
                 base = {"object": "checkout.session", "id": sid, "payment_intent": pi, "amount_total": stripe_ledger.AMOUNT_CENTS,
                         "currency": "usd", "client_reference_id": utm or None, "metadata": {"utm_content": utm, "msg": msg}}
-                ev = lambda typ, obj: {"id": "evt_test_" + secrets.token_hex(8), "type": typ, "livemode": False,
+                ev = lambda typ, obj: {"id": "evt_test_" + secrets.token_hex(8), "type": typ, "livemode": False, "x_source": "local_simulation",
                                        "created": int(time.time()), "data": {"object": obj}}
                 if result == "cancel":
                     store.emit(ev("checkout.session.expired", {**base, "payment_status": "unpaid", "status": "expired"}))
@@ -400,7 +400,7 @@ button{{font:700 1rem system-ui;padding:12px 18px;border-radius:99px;border:0;ma
                 if not SESSION_RE.match(sid) or not rec or rec["status"] != "paid":
                     self._json(404, {"refunded": False})
                     return
-                store.emit({"id": "evt_test_" + secrets.token_hex(8), "type": "charge.refunded", "livemode": False,
+                store.emit({"id": "evt_test_" + secrets.token_hex(8), "type": "charge.refunded", "livemode": False, "x_source": "local_simulation",
                             "created": int(time.time()), "data": {"object": {"object": "charge", "id": "ch_test_" + secrets.token_hex(8),
                                                                              "payment_intent": rec["payment_intent"],
                                                                              "amount_refunded": rec["amount"], "refunded": True}}})

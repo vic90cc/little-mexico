@@ -229,3 +229,37 @@ for (const ad of CAMPAIGN.ads) {
     });
   }
 }
+
+test('reserva en el sitio publicado (D-036): solo con build habilitada; texto honesto y atribución <anuncio>__<idioma>', async () => {
+  // Sin --enable-reservation (lo que se publica hoy): no hay reserva y la página dice que no cobra nada.
+  let { ctx, page } = await open('?lang=es');
+  assert.equal(await page.isHidden('#reserva'), true);
+  assert.match(await page.textContent('[data-i18n=notyet_3]'), /No cobramos nada/);
+  await ctx.close();
+  // Config equivalente a una build con Payment Link (aquí de modo test; el navegador no sale a Stripe).
+  const cfg = fs.readFileSync(path.join(OUT, 'config.js'), 'utf8')
+    .replace('reservationUrl: null', 'reservationUrl: "https://buy.stripe.com/test_SYN12345678", reservationLive: true');
+  configOverride = cfg;
+  try {
+    ({ ctx, page } = await open('?lang=en&msg=roots&offer=single&utm_campaign=lm_la14_A_raices&utm_content=LA14-A-reel'));
+    assert.equal(await page.isVisible('#reserva'), true);
+    const notyet = await page.textContent('[data-i18n=notyet_3]');
+    assert.match(notyet, /optional, 100% refundable US\$5 reservation/);
+    assert.doesNotMatch(notyet, /not charging/);
+    assert.doesNotMatch(await page.textContent('#reserva'), /printable|lotería/i, 'los imprimibles no son incentivo (D-034)');
+    let target = null;
+    await page.route('https://buy.stripe.com/**', (r) => { target = r.request().url(); r.abort(); });
+    await page.check('#res-accept');
+    await page.click('#res-btn').catch(() => {});
+    await page.waitForTimeout(300);
+    assert.equal(target, 'https://buy.stripe.com/test_SYN12345678?client_reference_id=LA14-A-reel__en');
+    await ctx.close();
+    // Regreso con ?reserva=return: la página estática NO confirma el pago.
+    ({ ctx, page } = await open('?lang=es&reserva=return&session_id=cs_live_SYN123456'));
+    assert.equal(await page.isVisible('#res-pending'), true);
+    assert.equal(await page.isHidden('#res-ok'), true);
+    await ctx.close();
+  } finally {
+    configOverride = null;
+  }
+});

@@ -3,7 +3,7 @@
 // Modo "demo" (repo): el formulario valida y confirma, pero no envía nada.
 // Modo "test" (solo con tools/test_server, local): envía al servidor de prueba y muestra la reserva simulada.
 // Modo "live" (solo en la carpeta que genera tools/deploy/build_netlify.py): envía a Netlify Forms.
-//   En "live" no hay casilla de novedades (no hay doble opt-in todavía) ni reserva (requiere A5).
+//   En "live" no hay casilla de novedades (no hay doble opt-in todavía) ni reserva, salvo build con A5 (D-036).
 // Datos: window.CATALOG y window.EXPERIMENTS (generados desde business/ por tools/landing/build_catalog_js.py).
 (function () {
   "use strict";
@@ -15,6 +15,8 @@
   var LIVE_READY = LIVE && !!CFG.contactEmail && !!CFG.controller && CFG.leadEndpoint === "/" && !!CFG.formName;
   var CAT = window.CATALOG;
   var EXP = window.EXPERIMENTS;
+  // Reserva: en modo test con URL local; en live SOLO si la build se hizo con --enable-reservation (A5, D-036).
+  var RES_ON = !!CFG.reservationUrl && (TEST || CAT.reservation.enabled || (LIVE && CFG.reservationLive === true));
   var MAX_WORLDS = 3;
 
   var I18N = {
@@ -22,7 +24,7 @@
       skip: "Saltar al contenido",
       mode_test: "MODO PRUEBA LOCAL · no es un sitio público · no se cobra · usa solo correos de prueba (@example.com)",
       badge: "Concepto · en desarrollo",
-      eyebrow: "Para familias con peques de 3 a 6 años",
+      eyebrow: "Para familias con peques de 3 a 5 años",
       cta_worlds: "Ver los mundos",
       sticky_note: "App en desarrollo · nada a la venta",
       swipe_hint: "Desliza para ver los demás mundos →",
@@ -37,6 +39,8 @@
       notyet_1: "La app no se puede descargar aún.",
       notyet_2: "Ningún mundo está terminado ni a la venta; no hay fecha de lanzamiento.",
       notyet_3: "No cobramos nada en esta etapa.",
+      notyet_3_res: "No vendemos nada. Solo existe una reserva opcional de {p}, 100% reembolsable.",
+      price_sub_res: "Precios tentativos de pago único: pueden cambiar. Ningún mundo está a la venta todavía; lo único que se puede pagar es la reserva opcional y reembolsable.",
       demo_h: "Así imaginamos el parque",
       demo_sub: "Conceptos ilustrados del videojuego: no son capturas de un juego funcional. La app está en desarrollo.",
       concept_tag: "Concepto ilustrado",
@@ -81,8 +85,8 @@
       featured: "Prueba de oferta",
       subexp_h: "Idea en evaluación: suscripción opcional",
       subexp_p: "¿Te interesaría una suscripción opcional de {p} al mes con todos los mundos publicados? No existe ni se vende: el modelo principal es pago único. Dinos tu preferencia en el formulario.",
-      mag_h: "Regalo: Lotería de Milo para imprimir",
-      mag_p: "16 palabras en español e inglés para jugar en familia. Descarga directa, sin registro.",
+      mag_h: "Mientras tanto: Lotería de Milo para imprimir",
+      mag_p: "Un extra gratuito para jugar en familia: 16 palabras en español e inglés. Descarga directa, sin registro. No es parte de la app ni de la reserva.",
       mag_btn: "Descargar PDF",
       beta_h: "Únete a la beta para padres",
       beta_sub: "Solo para personas adultas. No pedimos ningún dato de niñas o niños.",
@@ -117,7 +121,7 @@
       res_h: "Reserva de Familia Fundadora",
       res_sub: "Opcional y 100% reembolsable. La beta para padres sigue siendo gratuita.",
       res_terms_h: "Términos de la reserva",
-      res_t1: "Reservas un lugar prioritario en la beta para adultos, el paquete de imprimibles y voz en encuestas de contenido.",
+      res_t1: "Reservas un lugar prioritario en la beta de la app y tu voto para elegir el primer mundo de pago único que construiremos.",
       res_t2: "La app todavía no existe. La reserva no es la compra de ningún mundo ni un crédito para compras dentro de la app.",
       res_t3: "Reembolso total cuando lo pidas, sin preguntas, hasta el lanzamiento.",
       res_t4: "Si no entregamos la beta en {d} días desde tu reserva, te devolvemos el dinero automáticamente.",
@@ -157,7 +161,7 @@
       skip: "Skip to content",
       mode_test: "LOCAL TEST MODE · not a public site · no charges · use test emails only (@example.com)",
       badge: "Concept · in development",
-      eyebrow: "For families with kids ages 3 to 6",
+      eyebrow: "For families with kids ages 3 to 5",
       cta_worlds: "See the worlds",
       sticky_note: "App in development · nothing for sale",
       swipe_hint: "Swipe to see the other worlds →",
@@ -172,6 +176,8 @@
       notyet_1: "The app cannot be downloaded yet.",
       notyet_2: "No world is finished or on sale; there is no launch date.",
       notyet_3: "We are not charging anything at this stage.",
+      notyet_3_res: "Nothing is for sale. There is only an optional, 100% refundable {p} reservation.",
+      price_sub_res: "Tentative one-time prices: they may change. No world is for sale yet; the only thing you can pay for is the optional, refundable reservation.",
       demo_h: "How we imagine the park",
       demo_sub: "Illustrated concepts of the game: not screenshots of a working game. The app is in development.",
       concept_tag: "Illustrated concept",
@@ -216,8 +222,8 @@
       featured: "Offer test",
       subexp_h: "Idea under evaluation: optional subscription",
       subexp_p: "Would you be interested in an optional {p}/month subscription with all published worlds? It doesn't exist and isn't sold: the main model is one-time purchases. Tell us your preference in the form.",
-      mag_h: "Free gift: Milo's printable lotería",
-      mag_p: "16 words in Spanish and English to play as a family. Direct download, no sign-up.",
+      mag_h: "In the meantime: Milo's printable lotería",
+      mag_p: "A free extra to play as a family: 16 words in Spanish and English. Direct download, no sign-up. It is not part of the app or the reservation.",
       mag_btn: "Download PDF",
       beta_h: "Join the parent beta",
       beta_sub: "Adults only. We never ask for any information about children.",
@@ -252,7 +258,7 @@
       res_h: "Founding Family reservation",
       res_sub: "Optional and 100% refundable. The parent beta is still free.",
       res_terms_h: "Reservation terms",
-      res_t1: "You reserve priority access to the parent beta, the printables pack and a voice in content surveys.",
+      res_t1: "You reserve priority access to the app beta and a vote on the first one-time-purchase world we build.",
       res_t2: "The app does not exist yet. The reservation is not a purchase of any world or a credit for in-app purchases.",
       res_t3: "Full refund whenever you ask, no questions asked, until launch.",
       res_t4: "If we don't deliver the beta within {d} days of your reservation, we refund you automatically.",
@@ -449,6 +455,10 @@
     document.querySelector(".res-amount").textContent = amount;
     document.getElementById("res-t4").textContent = fmt(t.res_t4, "d", CAT.reservation.refund_deadline_days);
     document.getElementById("res-btn").textContent = fmt(TEST ? t.res_btn_test : t.res_btn, "p", amount);
+    if (RES_ON) {  // con reserva activa, la página no puede decir «no cobramos nada» (honestidad)
+      document.querySelector("[data-i18n=notyet_3]").textContent = fmt(t.notyet_3_res, "p", amount);
+      document.querySelector("[data-i18n=price_sub]").textContent = t.price_sub_res;
+    }
   }
 
   document.querySelectorAll(".lang button").forEach(function (b) {
@@ -549,7 +559,7 @@
 
   // Reserva: visible solo si hay URL configurada y (modo test, o reserva habilitada en el catálogo).
   var reserve = document.getElementById("reserva");
-  if (CFG.reservationUrl && (TEST || CAT.reservation.enabled)) {
+  if (RES_ON) {
     reserve.hidden = false;
     var resErr = document.getElementById("res-err");
     document.getElementById("res-btn").addEventListener("click", function (ev) {
@@ -562,7 +572,7 @@
       var utmc = (params.get("utm_content") || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 80);
       window.location.href = CFG.reservationUrl + (local
         ? sep + "lang=" + lang + "&msg=" + msg + "&offer=" + offer + "&utm_content=" + utmc
-        : (utmc ? sep + "client_reference_id=" + utmc : ""));
+        : sep + "client_reference_id=" + (utmc || "sin_utm") + "__" + lang);  // atribución D-036: <anuncio>__<idioma>
     });
     // Regreso del checkout (D-028): la URL NUNCA confirma un pago. En modo prueba se pregunta el estado
     // al servidor, que lo deriva de eventos firmados del procesador. Sin ese servicio (sitio estático),

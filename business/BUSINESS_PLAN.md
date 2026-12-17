@@ -4,7 +4,7 @@
 
 ## Tesis
 
-Hay familias de origen mexicano en EUA, sobre todo de 2.ª y 3.ª generación, que quieren transmitir tradiciones y español a peques de 3 a 6 años (D-027). Pagarían por una experiencia original, sin anuncios y útil para jugar en familia, distinta de las apps preescolares genéricas. Fuentes y límites: MARKET_RESEARCH.md.
+Hay familias de origen mexicano en EUA, sobre todo de 2.ª y 3.ª generación, que quieren transmitir tradiciones y español a peques de 3 a 5 años (D-027). Pagarían por una experiencia original, sin anuncios y útil para jugar en familia, distinta de las apps preescolares genéricas. Fuentes y límites: MARKET_RESEARCH.md.
 
 ## Producto (visión; no construido)
 

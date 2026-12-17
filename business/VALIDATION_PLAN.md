@@ -27,9 +27,9 @@ Las tareas día a día, con responsable, minutos y gate, están en [BACKLOG.md](
 
 | ID | Hipótesis | Métrica | Umbral exploratorio |
 |---|---|---|---|
-| H1 | Adultos de LA con peques de 3 a 6 años hacen clic en un anuncio cultural | CTR | ≥ 0.8% (referencia propia; no es benchmark) |
+| H1 | Adultos de LA con peques de 3 a 5 años hacen clic en un anuncio cultural | CTR | ≥ 0.8% (referencia propia; no es benchmark) |
 | H2 | La landing convierte visitas en registros de adultos | visita→lead | ≥ 8% |
-| H3 | Una de las dos propuestas (A raíces o B español) atrae más | CPL por variante | diferencia ≥ 30% *y* ≥ 15 leads por variante; si no se cumple, el resultado es inconcluso |
+| H3 | Uno de los 3 ángulos de LA14 (A raíces, B español, C pago único) atrae más | Regla de ganador de `campaign.json` → `winner_rule` | Si no se cumple, «sin ganador claro» |
 | H4 | Hay voluntad de pago | hogares independientes que pagan o reservan | ≥ 5 (gate GO) |
 | H6 | Las familias prefieren pago único (individual o paquete) frente a suscripción | `pay_pref` del formulario | Direccional; sin umbral |
 | H7 | Hay mundos que atraen más que otros | `worlds` seleccionados por lead | Direccional; alimenta WORLD_PRIORITIZATION |
@@ -39,11 +39,12 @@ Con muestras pequeñas **no se reporta significancia estadística**.
 
 ## 2. Diseño del experimento
 
-- **Tamaño realista:** T1 ≈ US$33. Con un CPC hipotético de US$0.30–1.00 se esperan unos 30–110 clics y pocas decenas de visitas. Los resultados serán **direccionales**. Por eso T1 prueba solo **2 creativos** (A1 y B1) en paralelo, y A2 y B2 quedan en reserva para T2.
-- Si un creativo no recibe impresiones en 24 h (aprendizaje de la plataforma), se pasa a una prueba secuencial: A en los días 8–9 y B en los días 10–11.
+**Fuente única de LA14 (D-035):** `business/campaigns/la-14d/campaign.json`. Contiene presupuesto, segmentación, identificadores, idiomas, UTM, calendario, reglas de paro, regla de ganador, esquema de métricas y la **compuerta de lanzamiento** (`launch_gate`). La vista legible se genera en `business/campaigns/la-14d/CONFIG.md` con `python3 tools/campaign/build_campaign.py`. Este documento **no repite** esas cifras; si algo aquí parece contradecirlas, manda `campaign.json`.
+
 - Misma landing y mismo catálogo; cada experimento cambia **una** variable con `?msg=` y `?offer=` (ver §2b).
-- **México (control):** solo si sobran tramos y puede dar una comparación interpretable (techo de $500 MXN).
-- **Exclusiones del conteo primario:** familia, amistades y personas que el fundador conoce. Se marcan en `attribution_notes`.
+- **México (control):** solo si sobran tramos y puede dar una comparación interpretable (techo en §3).
+- **Exclusiones del conteo primario:** familia, amistades, personas que el fundador conoce, pagos de prueba, duplicados y reembolsados. Se marcan en el libro de reservas (`tools/reservations/stripe_ledger.py`, D-034) y en `attribution_notes`.
+- **No se inicia el día 1** hasta cumplir `launch_gate` (embudo completo verificado en producción, incluida la reserva aprobada).
 
 ## 2b. Experimentos v2 (`business/experiments/experiments.json`)
 
@@ -55,17 +56,17 @@ Con muestras pequeñas **no se reporta significancia estadística**.
 | EXP-D | Mensaje: valor educativo vs sin mensualidades | `?msg=edu` vs `?msg=nofee` | CPL por mensaje |
 | EXP-E | Compra única vs suscripción opcional (US$5.99/mes, **solo pregunta**) | `?offer=subopt` | pay_pref; nunca se cobra |
 
-T1 no alcanza para los cinco: se sugiere C en T1 (dos creativos) y A/B en T2. Los resultados por mensaje y oferta salen de `analyze.py` y del resumen del servidor de prueba.
+LA14 (T1) prueba los mensajes `roots`, `spanish` y `nofee` con la oferta `single` (ver `campaign.json`); las ofertas `bundle3` y `subopt` quedan para tramos siguientes. Los resultados por mensaje y oferta salen de `analyze.py` y del resumen del servidor de prueba.
 
 ## 3. Reglas de gasto (techos, no obligación de gastar)
 
 | Tramo | Monto | Condición para liberarlo |
 |---|---|---|
-| T1 EUA = **LA14** (D-025) | $516 MXN + IVA ≈ $599 MXN, 3 ángulos × $172 | Aprobación explícita + checklist de `campaigns/la-14d/PLAN.md` §9 |
+| T1 EUA = **LA14** (D-025) | Según `campaign.json` → `budget` (tope total `cap_total_mxn`) | Aprobación explícita + `launch_gate` de `campaign.json` cumplido |
 | T2 EUA | hasta $900 MXN | Después de T1, en la variante con mejor CPL **y** con al menos 1 señal de pago o reserva, 10 leads, o CTR ≥ 1 % con costo por correo ≤ $60 MXN (criterio de Muse, D-019) |
 | MX | hasta $500 MXN | Solo con aprobación y si T1 dejó dudas interpretables |
 
-**Para LA14 aplican las reglas adaptadas de `campaigns/la-14d/PLAN.md` §6.** Reglas generales para los tramos siguientes. **Pausa automática (manual por ahora):** detener un creativo si (a) el gasto llega al 90% del tramo, (b) se gastan $100 MXN sin clics en el enlace, (c) el CTR es < 0.5% después de 2,000 impresiones, (d) el CPC > US$1.50 después de $150 MXN gastados, o (e) recibe un reporte de contenido engañoso. Las «visitas» se miden con los clics en el enlace de Meta: el sitio no tiene píxel ni analítica (D-019).
+**Para LA14 rigen solo `stop_rules` de `campaign.json`** (vista en `CONFIG.md`). Las reglas de pausa de los tramos siguientes (T2, MX) se definirán en el `campaign.json` de cada tramo antes de pedir su aprobación (A4).
 
 ## 4. Gates (brief §6, refinados en D-031)
 
@@ -87,7 +88,7 @@ Implementados en `business/analytics/analyze.py` → `decide()`, con pruebas en 
 
 | Elemento | Propuesta |
 |---|---|
-| Qué se compra | «Lugar de Familia Fundadora» de US$5: acceso prioritario a la beta para adultos (TestFlight o prueba cerrada de Google Play, cuando exista), el paquete completo de imprimibles y voz en encuestas de contenido |
+| Qué se compra | «Lugar de Familia Fundadora» de US$5: acceso prioritario a la beta para adultos (TestFlight o prueba cerrada de Google Play, cuando exista), y un voto para elegir el primer mundo de pago único (los imprimibles **no** son incentivo de la reserva, D-034); encuestas de contenido |
 | Qué NO es | No es una compra dentro de la app, no es crédito para mundos ni paquetes y no garantiza fecha. No se cobra por una app inexistente presentándola como disponible |
 | Reembolso | 100% a solicitud, sin preguntas, hasta el lanzamiento; **automático** si no hay beta entregada antes de la fecha límite declarada (propuesta: 120 días) |
 | Recibo | El que emite el procesador, con descripción clara: «Reserva reembolsable — Little México (beta)» |
@@ -95,9 +96,8 @@ Implementados en `business/analytics/analyze.py` → `decide()`, con pruebas en 
 | Procesador | PENDIENTE de elección y aprobación. Opción: Stripe Payment Link. Antes hay que confirmar sus términos para preventas reembolsables, comisiones y el alta como persona física en México. Primero en **modo de prueba** |
 | Riesgos | Que se perciba como cobrar por un producto inexistente (mitigación: lenguaje de «reserva», reembolso garantizado, página de estado honesta). Reglas de tiendas (mitigación: no prometer equivalencia con una compra en la app). Fiscalidad en México (PENDIENTE con contador) |
 
-### Borrador de términos de la reserva (requiere revisión legal)
-
-> **Reserva de Familia Fundadora — Little México (nombre de trabajo).** Pagas US$5 para reservar un lugar en la beta para adultos de una app infantil que **todavía no existe**. Incluye: invitación prioritaria a la beta cuando esté lista, imprimibles y participación en encuestas. No incluye ni sustituye compras de mundos dentro de la app. Puedes pedir el reembolso total en cualquier momento antes del lanzamiento escribiendo a [correo de soporte PENDIENTE]. Si no entregamos la beta antes de [fecha PENDIENTE], te reembolsaremos automáticamente. Solo personas adultas. No recopilamos datos de menores.
+### Términos de la reserva
+Fuente única: `docs/RESERVATION_TERMS.md` (BORRADOR bilingüe; requiere revisión legal). Aquí no se duplican.
 
 ## 6. Autorizaciones necesarias del fundador (agrupadas)
 

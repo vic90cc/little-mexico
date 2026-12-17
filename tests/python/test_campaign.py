@@ -106,13 +106,16 @@ def test_organic_captions_get_the_disclaimer_and_hashtags():
         assert "App en desarrollo" in cap and "In development" in cap and "#LittleMexico" in cap
 
 
-def test_ad_age_range_matches_landing_d027():
-    """D-027: los anuncios y la landing anuncian la misma edad (3 a 6 años)."""
+def test_ad_age_range_matches_landing_d033():
+    """D-033: anuncios, landing, videos y kit de Muse anuncian la misma edad (3 a 5 años)."""
     app = (ROOT / "apps/landing/app.js").read_text(encoding="utf-8")
-    assert "peques de 3 a 6 años" in app and "ages 3 to 6" in app
-    texts = json.dumps(C["ads"], ensure_ascii=False)
-    assert "3–5" not in texts and "3 a 5" not in texts
-    assert "3–6" in texts or "3 a 6" in texts
+    assert "peques de 3 a 5 años" in app and "ages 3 to 5" in app
+    texts = json.dumps(C, ensure_ascii=False)
+    assert "3–5" in texts or "3 a 5" in texts
+    for f in ["apps/landing/app.js", "apps/landing/index.html", "business/experiments/experiments.json",
+              "tools/video/ad.html", "tools/muse/build_kit.py", "business/campaigns/la-14d/campaign.json"]:
+        t = (ROOT / f).read_text(encoding="utf-8")
+        assert not re.search(r"3 a 6 años|3 to 6|3[–-]6\b", t), f"edad 3–6 residual en {f}"
 
 
 def test_language_versions_without_more_ad_sets_or_budget():
@@ -127,3 +130,33 @@ def test_language_versions_without_more_ad_sets_or_budget():
     assert "multiple languages" in C["language_strategy"]["recommended"]
     assert any("creativo es" in e or "creative_by_lang" in e for e in errors_with(
         lambda c: c["ads"][0]["creative_by_lang"].update(es="content/ads/no-existe.png")))
+
+
+def test_single_source_d035_no_duplicated_figures_and_config_generated():
+    """D-035: campaign.json es la única fuente; PLAN y VALIDATION_PLAN no repiten cifras; CONFIG.md está al día."""
+    assert bc.validate_single_source(C) == []
+    cfg = (ROOT / "business/campaigns/la-14d/CONFIG.md").read_text(encoding="utf-8")
+    assert cfg.strip() == bc.render_config(C).strip(), "CONFIG.md desactualizado: corre build_campaign.py"
+    for r in C["stop_rules"]:
+        assert r["id"] in cfg
+    bad = json.loads(json.dumps(C))
+    bad["budget"]["ad_sets"][0]["budget_mxn"] = 300
+    assert any("IVA" in e or "mismo presupuesto" in e for e in bc.validate_single_source(bad))
+
+
+def test_launch_gate_closed_until_every_item_has_evidence():
+    ok, lines = bc.gate_status(C)
+    assert not ok and len(lines) == len(C["launch_gate"]["items"])
+    bad = json.loads(json.dumps(C))
+    bad["launch_gate"]["items"][0]["done"] = True
+    assert any("requiere date y evidence" in e for e in bc.validate_single_source(bad))
+    for g in bad["launch_gate"]["items"]:
+        g.update(done=True, date="2027-01-10", evidence="captura")
+    assert bc.gate_status(bad)[0]
+    assert bc.main(["--gate"]) == 1
+
+
+def test_ads_do_not_use_printables_as_incentive_d034():
+    bad = json.loads(json.dumps(C))
+    bad["ads"][0]["primary_text"]["en"] += " Get our free printable lotería!"
+    assert any("D-034" in e for e in bc.validate_single_source(bad))

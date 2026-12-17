@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Actualizado:** 2026-12-17 (sprint **Prelaunch Readiness**: D-028 a D-032; ver SESSION_CHECKPOINT.md) · **Fase:** 0 (validación comercial) · **Gate:** pendiente. Sin pagos ni datos reales, **no hay validación**.
+**Actualizado:** 2026-12-17 (sprint **Final Commercial Readiness**: D-033 a D-036; diseño y funcionalidades congelados; ver SESSION_CHECKPOINT.md) · **Fase:** 0 (validación comercial) · **Gate:** pendiente. Sin pagos ni datos reales, **no hay validación**.
 
 **Aprobado por el fundador:** ciudad piloto LA (D-003), formulario y reserva en modo prueba (D-010) y el **cambio a compras únicas por mundo y paquetes** (D-011, que reemplaza los precios de suscripción de D-009). Los precios v2 son hipótesis.
 
@@ -8,6 +8,14 @@
 
 | Área | Estado | Evidencia |
 |---|---|---|
+| **Sprint Final Commercial Readiness (D-033–D-036)** | ✅ hecho y probado; ⛔ todo lo que sigue es del fundador (`docs/OPERATIONS_GUIDE.md`) | ver filas siguientes |
+| Edad 3 a 5 en landing, anuncios, videos, campañas, Muse y docs (D-033) | ✅ prueba que busca restos de «3–6» | `tests/python/test_campaign.py` |
+| `campaign.json` fuente única + `CONFIG.md` + compuerta G1–G8 (`--gate`) (D-035) | ✅ PLAN y VALIDATION_PLAN sin cifras duplicadas (validado); compuerta **cerrada** | `business/campaigns/la-14d/` |
+| Kit ligero y definitivo para Muse | ✅ 38 archivos, 23.9 MB | `dist/MUSE_LA14_KIT.zip`, `tools/muse/build_la14_kit.py`, `business/muse/MUSE_LA14_PROMPT.md` |
+| Imprimibles fuera del incentivo; reservas clasificadas (prueba / conocido / duplicado / reembolso / fecha límite / idioma) (D-034) | ✅ | `tools/reservations/stripe_ledger.py`, landing |
+| Despliegue mínimo de reservas reales (D-036) | 📐 diseñado + ✅ build bloqueada sin A5 (probada); ⛔ A5, legal y fiscal | `docs/RESERVATIONS_LIVE.md`, `build_netlify.py --enable-reservation` |
+| Paquete de despliegue Netlify | 🟡 vista previa lista; la final requiere tus 3 datos | `dist/little-mexico-landing-netlify-PREVIEW.zip` |
+| Guía operativa paso a paso (≤ 4 h/semana) | ✅ | `docs/OPERATIONS_GUIDE.md`, `FOUNDER_ACTIONS.md` |
 | **Sprint Prelaunch Readiness (D-028–D-032)** | ✅ hecho y probado localmente; ⛔ publicación, gasto y cobros | ver filas siguientes |
 | Art Pack 4.1: `brand.app_icon` (único slot cambiado) | ✅ validado (0 errores) e integrado | `docs/evidence/art-pack-v4_1/` |
 | **CRO de la landing móvil (D-029):** encabezado compacto, beneficios en 2×2, carruseles, CTA fijo con aviso «en desarrollo» | ✅ alto total 11 740 → 7 185 px; el formulario sube de 8 994 a 4 499 px; el aviso queda en la primera pantalla | `docs/evidence/cro-movil/`, `tests/landing/cro.test.js` |
@@ -52,7 +60,8 @@ Salidas completas: `docs/evidence/test-runs/2026-12-17/` (índice en su README.m
 
 | Comando | Resultado |
 |---|---|
-| **`bash scripts/check.sh` (Prelaunch Readiness)** | exit 0: **pytest 169 passed**, **E2E 56/56**, reservas modo test **10/10 flujos**, `dart analyze` sin hallazgos, **dart 35 passed**. Salida: `docs/evidence/prelaunch-readiness/check_2026-12-17.log` |
+| **`bash scripts/check.sh` (Final Commercial Readiness)** | exit 0: **pytest 180 passed**, **E2E 57/57**, reservas 10/10, `dart analyze` sin hallazgos, **dart 35 passed**, kit LA14 armado. Salida: `docs/evidence/final-readiness/check_2026-12-17.log` |
+| `bash scripts/check.sh` (Prelaunch Readiness) | exit 0: **pytest 169 passed**, **E2E 56/56**, reservas modo test **10/10 flujos**, `dart analyze` sin hallazgos, **dart 35 passed**. Salida: `docs/evidence/prelaunch-readiness/check_2026-12-17.log` |
 | `bash scripts/check.sh` (tras LA14) | exit 0: **pytest 149 passed**, **E2E 49/49**, `dart analyze` sin hallazgos, **dart 35 passed**. Salida: `docs/evidence/la14/check_2026-12-17.log` |
 | `python3 -m pytest -v tests/python` | **149 passed** (+20 de campaña, +1 de `utm_content`) |
 | `node --test tests/landing/*.test.js` | **49 pass, 0 fail** (+12: las 6 URL de LA14 en es-MX y en-US). Antes, 37: 15 demo + 4 modo prueba + 9 modo live/Netlify + 5 tienda parental + **4 Art Pack** (arte final, vocabulario final y «Concepto ilustrado» visibles en ES/EN, móvil y escritorio) |

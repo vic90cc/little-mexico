@@ -3,12 +3,12 @@
 **Brief maestro:** [Little_Mexico_Prompt_Maestro_Claude_Code.md](Little_Mexico_Prompt_Maestro_Claude_Code.md). Es la fuente de verdad; este archivo lo resume sin copiarlo.
 
 ## Qué es
-Little México (nombre de trabajo; marca pendiente) es un parque cultural mexicano digital para niños de 3 a 6 años (D-027). El comprador es una persona adulta: primero familias mexicoamericanas en EUA (piloto en LA) y México como control.
+Little México (nombre de trabajo; marca pendiente) es un parque cultural mexicano digital para niños de 3 a 5 años (D-033). El comprador es una persona adulta: primero familias mexicoamericanas en EUA (piloto en LA) y México como control.
 
 **Modelo comercial (v2, D-011):** un mundo gratis + mundos y paquetes de **pago único**; sin suscripción obligatoria, anuncios ni monedas virtuales. Regla: `.claude/rules/monetization.md`.
 
 **Contexto estratégico vigente (Recovery V3.1, 2026-12-17):**
-- **Público:** niños de 2 a 6 años; las actividades se diseñan para 3 a 5 y la landing y los anuncios dicen «3 a 6 años» (D-027). El personaje principal es Milo, un ajolote rosa.
+- **Público:** niños de 2 a 6 años; las actividades se diseñan para 3 a 5 y la landing, los anuncios y Muse dicen «3 a 5 años» (D-033, reemplaza a D-027). El personaje principal es Milo, un ajolote rosa.
 - **Mercados:** EUA es el principal, con piloto aprobado en Los Ángeles; México es el secundario.
 - **Mundos:** *Mi pueblito mágico* es el mundo gratuito. *La cocina de la abuela* es el primer candidato premium, sujeto a validación.
 - **Precios EUA (hipótesis, en `catalog.json`):** 1 mundo US$4.99 · 2 por US$8.99 · 3 por US$12.99 · 6 por US$22.99 · 12 por US$39.99.
@@ -23,6 +23,7 @@ Little México (nombre de trabajo; marca pendiente) es un parque cultural mexica
 - **Permitido:** trabajo local y reversible (docs, landing, arte, análisis, pruebas).
 - **Prohibido hasta el GO:** construir el juego Flutter (`apps/mobile/` está en pausa), un backend, compras reales o cuentas de tienda. La lógica de compras se desarrolla solo como paquete Dart simulado.
 - **Gate GO (D-031):** ≥5 hogares independientes confirmados **por el procesador** y la aprobación del fundador permiten **solo un vertical slice**. Las reservas no son ingreso. Menos de 100 clics por prueba = INCONCLUSO, no STOP (business/VALIDATION_PLAN.md §0 y §4).
+- **Diseño y funcionalidades congelados** (Final Commercial Readiness): solo lo necesario para publicar, cobrar reservas con A5 y medir. No mundos, personajes, juegos ni Flutter.
 - **Cobros reales deshabilitados (D-028):** solo modo test; para activarlos hacen falta A5, revisión legal y fiscal, términos bilingües y pruebas satisfactorias.
 
 ## Siempre requiere aprobación del fundador
@@ -74,16 +75,17 @@ python3 business/analytics/analyze.py [--synthetic]
 python3 business/finops/scenarios.py && python3 business/finops/world_profitability.py
 python3 business/prioritization/prioritize.py [--write]
 python3 business/muse/validate.py <archivos>
-python3 tools/campaign/build_campaign.py [--check]  # experimento LA14: valida campaign.json y genera ADS.md, calendario y CSVs
+python3 tools/campaign/build_campaign.py [--check|--gate]  # LA14: campaign.json = fuente única (D-035) → CONFIG.md, ADS.md, calendario, CSVs; --gate = compuerta G1–G8
 node tools/video/render.js                     # los 13 videos (A1, B1, A2, B2 + Reels LA14-A/B/C en bilingüe, ES y EN; D-030) → content/video/ (Playwright + ffmpeg)
 node tools/art/build_ad_stills.js              # imágenes fijas de anuncios → content/ads/ y og.png
-python3 tools/deploy/build_netlify.py [--preview]  # carpeta publicable dist/netlify/ (requiere deploy/site.config.json; guía docs/LAUNCH_GUIDE.md)
+python3 tools/deploy/build_netlify.py [--preview] [--enable-reservation]  # dist/netlify/ (deploy/site.config.json; reserva solo con A5, D-036)
 python3 tools/review/build_review_zip.py        # dist/Little_Mexico_Prelaunch_Review_v2.zip (auditoría externa; escanea secretos y correos)
 node tools/review/capture_landing.js           # 8 capturas ES/EN · escritorio/móvil → docs/evidence/prelaunch/
 node tools/landing/measure_mobile.js           # mediciones del layout móvil (CRO, D-029)
 python3 tools/reservations/evidence_test_mode.py  # 10 flujos de la reserva en modo test → docs/evidence/stripe-test/ (D-028)
-python3 tools/reservations/stripe_ledger.py eventos.json [gasto_usd]  # conciliar eventos de Stripe exportados (modo test) → hogares, CAC, reembolsos
-python3 tools/muse/build_kit.py                # dist/MUSE_CAMPAIGN_KIT.zip (+ business/muse/MUSE_NEXT_PROMPT.md)
+python3 tools/reservations/stripe_ledger.py private/stripe/*.json [--spend-usd N] [--known private/known.txt] [--allow-live]  # conciliación (D-034/D-036)
+python3 tools/muse/build_la14_kit.py           # dist/MUSE_LA14_KIT.zip: kit ligero y definitivo para Muse (D-035)
+python3 tools/muse/build_kit.py                # dist/MUSE_CAMPAIGN_KIT.zip (kit grande, historial)
 python3 -m http.server -d apps/landing 8080    # vista previa en modo demo: http://localhost:8080/?lang=en&msg=spanish&offer=bundle3
 python3 tools/test_server/server.py            # MODO PRUEBA local (formulario y reserva simulada): http://127.0.0.1:8787/ (docs/TEST_MODE.md)
 ```
@@ -108,4 +110,4 @@ Un entregable está terminado cuando:
 Lo que requiere aprobación queda «listo para aprobar», no «hecho».
 
 ## Al continuar una sesión
-**Primero lee `SESSION_CHECKPOINT.md`** (D-021) y actualízalo después de cada incremento relevante: fase, último checkpoint, tarea en curso, archivos, bloqueos, autorizaciones y siguiente acción exacta. Después lee PROJECT_STATUS.md, NEXT_ACTIONS.md, BACKLOG.md y DECISIONS.md, y verifica con `bash scripts/check.sh`. Continúa solo con la fase autorizada. Termina con el formato del brief §22 y exactamente 3 siguientes acciones.
+**Primero lee `SESSION_CHECKPOINT.md`** y la guía del fundador `docs/OPERATIONS_GUIDE.md` (D-021) y actualízalo después de cada incremento relevante: fase, último checkpoint, tarea en curso, archivos, bloqueos, autorizaciones y siguiente acción exacta. Después lee PROJECT_STATUS.md, NEXT_ACTIONS.md, BACKLOG.md y DECISIONS.md, y verifica con `bash scripts/check.sh`. Continúa solo con la fase autorizada. Termina con el formato del brief §22 y exactamente 3 siguientes acciones.

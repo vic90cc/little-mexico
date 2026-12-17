@@ -1,6 +1,6 @@
 {
   "_nota": "Evidencia generada por tools/reservations/evidence_test_mode.py. Simulación local del procesador; no es Stripe real. La prueba con Stripe en modo test la hace el fundador (docs/STRIPE_TEST_MODE.md).",
-  "fecha_utc": "2026-12-17T19:52:16+00:00",
+  "fecha_utc": "2026-12-17T21:32:22+00:00",
   "todos_ok": true,
   "flujos": [
     {
@@ -67,6 +67,16 @@
   ],
   "resumen_del_registro": {
     "fuente": "eventos del procesador (Stripe), verificados; no parámetros de URL",
+    "origen": {
+      "simulacion_local": 4
+    },
+    "clasificacion": {
+      "prueba": 1,
+      "fallido": 1,
+      "cancelado": 1,
+      "reembolsado": 1
+    },
+    "hogares_independientes_verificados": 0,
     "hogares_con_reserva_vigente": 1,
     "pagos_vigentes": 1,
     "pagos_duplicados_mismo_hogar": 0,
@@ -76,12 +86,23 @@
     "pendientes": 0,
     "cobrado_test_usd": 10.0,
     "reembolsado_test_usd": 5.0,
+    "depositos_live_vigentes_usd": 0.0,
     "ingreso_reconocido_usd": 0.0,
     "nota_ingreso": "Las reservas son reembolsables: se registran como depósitos, no como ingresos.",
     "por_anuncio": {
       "LA14-A-reel": 1
     },
+    "por_idioma": {
+      "sin_idioma": 1
+    },
+    "reembolsos": {
+      "plazo_reembolso_dias": 120,
+      "por_vencer_14_dias": 0,
+      "vencidas_sin_reembolso": 0
+    },
     "eventos_rechazados": 1,
-    "gate_vertical_slice_5_hogares": false
+    "gate_vertical_slice_5_hogares": false,
+    "nota_gate": "Solo cuentan hogares independientes: Stripe live, vigentes, sin duplicados, fuera de la lista de conocidos.",
+    "por_anuncio_independientes": {}
   }
 }

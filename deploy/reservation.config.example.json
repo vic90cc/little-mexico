@@ -1,0 +1,7 @@
+{
+  "_instrucciones": "Copia este archivo como deploy/reservation.config.json SOLO después de A5. Contiene la URL pública del Payment Link y fechas; nunca claves. Guía: docs/RESERVATIONS_LIVE.md §4.",
+  "payment_link": "",
+  "a5_approved_on": "",
+  "legal_review_on": "",
+  "tax_review_on": ""
+}

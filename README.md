@@ -1,6 +1,6 @@
 # Little México — paquete precomercial (Fase 0)
 
-Un parque cultural mexicano digital para peques de 3 a 6 años: un mundo gratis y aventuras que se compran **una sola vez** (modelo v2, sin suscripción obligatoria). **Estado: concepto en validación.** No hay app descargable, ventas ni usuarios.
+Un parque cultural mexicano digital para peques de 3 a 5 años: un mundo gratis y aventuras que se compran **una sola vez** (modelo v2, sin suscripción obligatoria). **Estado: concepto en validación.** No hay app descargable, ventas ni usuarios.
 
 Este repositorio contiene lo necesario para decidir si vale la pena construir el juego:
 

@@ -56,3 +56,46 @@ def test_live_build_has_no_reservation(tmp_path):
     out = bn.build(bn.load_config(write(tmp_path), preview=False), preview=False, out=tmp_path / "site")
     assert "reservationUrl: null" in (out / "config.js").read_text(encoding="utf-8")
     assert json.loads((ROOT / "business/catalog/catalog.json").read_text(encoding="utf-8"))["reservation"]["enabled"] is False
+
+
+# ---- Reserva en el sitio publicado (D-036): apagada por defecto, solo con A5 ----
+def res(tmp_path, **kw):
+    p = tmp_path / "r.json"
+    p.write_text(json.dumps(kw), encoding="utf-8")
+    return p
+
+
+def test_reservation_is_off_by_default_and_the_example_has_no_link(tmp_path):
+    out = bn.build(bn.load_config(write(tmp_path), preview=False), False, tmp_path / "site")
+    assert "reservationUrl: null" in (out / "config.js").read_text(encoding="utf-8")
+    ex = json.loads((ROOT / "deploy/reservation.config.example.json").read_text(encoding="utf-8"))
+    assert ex["payment_link"] == "" and not (ROOT / "deploy/reservation.config.json").exists()
+
+
+def test_test_payment_link_only_in_preview(tmp_path):
+    p = res(tmp_path, payment_link="https://buy.stripe.com/test_SYN12345678")
+    assert bn.load_reservation(p, preview=True)["payment_link"].endswith("test_SYN12345678")
+    with pytest.raises(SystemExit):
+        bn.load_reservation(p, preview=False)
+
+
+def test_live_payment_link_requires_a5_legal_tax_and_final_terms(tmp_path):
+    with pytest.raises(SystemExit):
+        bn.load_reservation(res(tmp_path, payment_link="https://buy.stripe.com/SYN12345678"), preview=False)
+    full = dict(payment_link="https://buy.stripe.com/SYN12345678", a5_approved_on="2027-01-05",
+                legal_review_on="2027-01-04", tax_review_on="2027-01-04")
+    # Hoy los términos están en BORRADOR: aunque haya fechas, no se habilita.
+    assert "BORRADOR" in (ROOT / "docs/RESERVATION_TERMS.md").read_text(encoding="utf-8")
+    with pytest.raises(SystemExit):
+        bn.load_reservation(res(tmp_path, **full), preview=False)
+    with pytest.raises(SystemExit):
+        bn.load_reservation(res(tmp_path, **full, stripe_secret_key="sk_x"), preview=True)
+    with pytest.raises(SystemExit):
+        bn.load_reservation(res(tmp_path, payment_link="https://evil.example.com/pay"), preview=True)
+
+
+def test_preview_build_with_test_link_sets_reservation_live_flag(tmp_path):
+    r = bn.load_reservation(res(tmp_path, payment_link="https://buy.stripe.com/test_SYN12345678"), preview=True)
+    out = bn.build(bn.load_config(write(tmp_path), preview=True), True, tmp_path / "site", r)
+    cfg = (out / "config.js").read_text(encoding="utf-8")
+    assert 'reservationUrl: "https://buy.stripe.com/test_SYN12345678", reservationLive: true' in cfg

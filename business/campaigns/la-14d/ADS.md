@@ -23,7 +23,7 @@
 
 | | Español | English |
 |---|---|---|
-| Texto principal | ¿Tus peques crecen lejos de México? Estamos creando Little México: juegos cortos con nuestras tradiciones, colores y primeras palabras para niñas y niños de 3 a 6 años. Sin anuncios dentro de la app. La app está en desarrollo y todavía no está disponible. Buscamos familias en Los Ángeles para la beta para padres. | Raising little ones far from Mexico? We're building Little México: short games with Mexican traditions, colors and first words for kids ages 3–6. No ads inside the app. The app is in development and not available yet. We're looking for LA families to join the parent beta. |
+| Texto principal | ¿Tus peques crecen lejos de México? Estamos creando Little México: juegos cortos con nuestras tradiciones, colores y primeras palabras para niñas y niños de 3 a 5 años. Sin anuncios dentro de la app. La app está en desarrollo y todavía no está disponible. Buscamos familias en Los Ángeles para la beta para padres. | Raising little ones far from Mexico? We're building Little México: short games with Mexican traditions, colors and first words for kids ages 3–5. No ads inside the app. The app is in development and not available yet. We're looking for LA families to join the parent beta. |
 | Título | Un pedacito de México para jugar | A little piece of Mexico to play with |
 | Descripción | Concepto en desarrollo · beta para padres | Concept in development · parent beta |
 
@@ -35,7 +35,7 @@
 
 | | Español | English |
 |---|---|---|
-| Texto principal | Día de Muertos, las posadas, los juegos de los abuelitos… Queremos que los peques de 3 a 6 años los conozcan jugando, estén donde estén. Little México es un parque cultural mexicano en una app, con Milo el ajolote. La app está en desarrollo y todavía no está disponible. Únete a la beta para padres. | Day of the Dead, posadas, the games our grandparents played… We want kids ages 3–6 to discover them through play, wherever they grow up. Little México is a Mexican cultural park in an app, with Milo the axolotl. The app is in development and not available yet. Join the parent beta. |
+| Texto principal | Día de Muertos, las posadas, los juegos de los abuelitos… Queremos que los peques de 3 a 5 años los conozcan jugando, estén donde estén. Little México es un parque cultural mexicano en una app, con Milo el ajolote. La app está en desarrollo y todavía no está disponible. Únete a la beta para padres. | Day of the Dead, posadas, the games our grandparents played… We want kids ages 3–5 to discover them through play, wherever they grow up. Little México is a Mexican cultural park in an app, with Milo the axolotl. The app is in development and not available yet. Join the parent beta. |
 | Título | Nuestras tradiciones, para jugar | Mexican traditions to play with |
 | Descripción | Concepto en desarrollo | Concept in development |
 
@@ -51,7 +51,7 @@
 
 | | Español | English |
 |---|---|---|
-| Texto principal | El nopal, la pirámide, la piñata… Primeras palabras en español con Milo, nuestro ajolote, en juegos cortos y visuales para peques de 3 a 6 años, con traducción al inglés. La app está en desarrollo y todavía no está disponible. Únete a la beta para padres en Los Ángeles. | El nopal, la pirámide, la piñata… First Spanish words with Milo the axolotl, in short visual games for kids ages 3–6, with English support. The app is in development and not available yet. Join the parent beta in LA. |
+| Texto principal | El nopal, la pirámide, la piñata… Primeras palabras en español con Milo, nuestro ajolote, en juegos cortos y visuales para peques de 3 a 5 años, con traducción al inglés. La app está en desarrollo y todavía no está disponible. Únete a la beta para padres en Los Ángeles. | El nopal, la pirámide, la piñata… First Spanish words with Milo the axolotl, in short visual games for kids ages 3–5, with English support. The app is in development and not available yet. Join the parent beta in LA. |
 | Título | Español jugando con Milo | Spanish through play with Milo |
 | Descripción | Concepto en desarrollo · beta para padres | Concept in development · parent beta |
 
@@ -63,7 +63,7 @@
 
 | | Español | English |
 |---|---|---|
-| Texto principal | ¿Quieres que tus peques escuchen y practiquen español en casa? Estamos creando juegos de 1 a 3 minutos con palabras de México, cada una con su traducción al inglés. Para niñas y niños de 3 a 6 años, sin anuncios. La app está en desarrollo y todavía no está disponible. | Want your little ones to hear and practice Spanish at home? We're building 1–3 minute games with words from Mexico, each with its English translation. For kids ages 3–6, no ads. The app is in development and not available yet. |
+| Texto principal | ¿Quieres que tus peques escuchen y practiquen español en casa? Estamos creando juegos de 1 a 3 minutos con palabras de México, cada una con su traducción al inglés. Para niñas y niños de 3 a 5 años, sin anuncios. La app está en desarrollo y todavía no está disponible. | Want your little ones to hear and practice Spanish at home? We're building 1–3 minute games with words from Mexico, each with its English translation. For kids ages 3–5, no ads. The app is in development and not available yet. |
 | Título | Primeras palabras en español | First Spanish words |
 | Descripción | Concepto en desarrollo | Concept in development |
 
@@ -79,7 +79,7 @@
 
 | | Español | English |
 |---|---|---|
-| Texto principal | Sin mensualidades: planeamos 13 mundos de cultura mexicana para peques de 3 a 6 años. Uno será gratis y los demás se comprarán una sola vez, a US$4.99 cada uno (precio experimental). Sin anuncios y sin suscripción obligatoria. La app está en desarrollo y todavía no está disponible. Nada está a la venta todavía. | No monthly fees: we're planning 13 worlds of Mexican culture for kids ages 3–6. One will be free, and the others a one-time purchase of US$4.99 each (experimental price). No ads, no required subscription. The app is in development and not available yet. Nothing is for sale yet. |
+| Texto principal | Sin mensualidades: planeamos 13 mundos de cultura mexicana para peques de 3 a 5 años. Uno será gratis y los demás se comprarán una sola vez, a US$4.99 cada uno (precio experimental). Sin anuncios y sin suscripción obligatoria. La app está en desarrollo y todavía no está disponible. Nada está a la venta todavía. | No monthly fees: we're planning 13 worlds of Mexican culture for kids ages 3–5. One will be free, and the others a one-time purchase of US$4.99 each (experimental price). No ads, no required subscription. The app is in development and not available yet. Nothing is for sale yet. |
 | Título | Elige tus aventuras, pago único | Pick your adventures, pay once |
 | Descripción | Concepto en desarrollo · precios experimentales | In development · experimental prices |
 

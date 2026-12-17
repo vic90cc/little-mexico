@@ -54,17 +54,58 @@ def load_config(path: pathlib.Path, preview: bool) -> dict:
     return cfg
 
 
-def build(cfg: dict, preview: bool, out: pathlib.Path = OUT) -> pathlib.Path:
+RES_CFG = ROOT / "deploy/reservation.config.json"
+TERMS = ROOT / "docs/RESERVATION_TERMS.md"
+LINK_LIVE = re.compile(r"^https://buy\.stripe\.com/[A-Za-z0-9]{8,64}$")
+LINK_TEST = re.compile(r"^https://buy\.stripe\.com/test_[A-Za-z0-9]{8,64}$")
+DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def load_reservation(path: pathlib.Path, preview: bool) -> dict:
+    """Reserva en el sitio publicado (D-036). Apagada por defecto; solo con --enable-reservation.
+
+    - Payment Link de Stripe en modo TEST: solo en vistas previas (--preview), nunca en el sitio público.
+    - Payment Link LIVE: exige la aprobación A5 por escrito, la revisión legal y fiscal (fechas) y términos sin BORRADOR.
+    El archivo vive en deploy/ y solo contiene la URL pública del Payment Link y fechas: nunca claves.
+    """
+    if not path.exists():
+        raise SystemExit(f"falta {path.relative_to(ROOT)} (ver docs/RESERVATIONS_LIVE.md §4)")
+    r = json.loads(path.read_text(encoding="utf-8"))
+    errs = []
+    bad = [k for k in r if any(w in k.lower() for w in ("secret", "key", "token", "password"))]
+    if bad:
+        errs.append(f"campos no permitidos: {', '.join(bad)}: nunca pongas claves aquí")
+    link = r.get("payment_link", "").strip()
+    if LINK_TEST.match(link):
+        if not preview:
+            errs.append("un Payment Link de modo TEST solo se permite en --preview (nunca en el sitio público)")
+    elif LINK_LIVE.match(link):
+        for k in ("a5_approved_on", "legal_review_on", "tax_review_on"):
+            if not DATE.match(str(r.get(k, ""))):
+                errs.append(f"{k} vacío: los cobros reales requieren A5 y revisión legal y fiscal (D-028)")
+        if "BORRADOR" in TERMS.read_text(encoding="utf-8") or "DRAFT" in TERMS.read_text(encoding="utf-8"):
+            errs.append("docs/RESERVATION_TERMS.md sigue en BORRADOR: falta la versión final revisada")
+    else:
+        errs.append("payment_link inválido (debe ser https://buy.stripe.com/…)")
+    if errs:
+        raise SystemExit("Reserva NO habilitada:\n  - " + "\n  - ".join(errs))
+    return {"payment_link": link}
+
+
+def build(cfg: dict, preview: bool, out: pathlib.Path = OUT, reservation: dict | None = None) -> pathlib.Path:
     OUT = out
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(SRC, OUT)
     js = lambda v: json.dumps(v, ensure_ascii=False)
+    res = (f"reservationUrl: {js(reservation['payment_link'])}, reservationLive: true" if reservation
+           else "reservationUrl: null")
     (OUT / "config.js").write_text(
-        "// GENERADO por tools/deploy/build_netlify.py — modo live (Netlify Forms). Reserva desactivada (requiere A5).\n"
-        f"window.LM_CONFIG = {{ mode: \"live\", leadEndpoint: \"/\", formName: {js(cfg['form_name'])}, "
+        "// GENERADO por tools/deploy/build_netlify.py — modo live (Netlify Forms). "
+        + ("Reserva HABILITADA con --enable-reservation (D-036).\n" if reservation else "Reserva desactivada (requiere A5).\n")
+        + f"window.LM_CONFIG = {{ mode: \"live\", leadEndpoint: \"/\", formName: {js(cfg['form_name'])}, "
         f"controller: {js(cfg['controller'].strip())}, contactEmail: {js(cfg['contact_email'].strip())}, "
-        f"privacyVersion: {js(cfg['privacy_version'])}, reservationUrl: null }};\n", encoding="utf-8")
+        f"privacyVersion: {js(cfg['privacy_version'])}, {res} }};\n", encoding="utf-8")
     html = (OUT / "index.html").read_text(encoding="utf-8")
     html, n = re.subn(r'<meta http-equiv="Content-Security-Policy" content="[^"]*">',
                       f'<meta http-equiv="Content-Security-Policy" content="{CSP.replace(" frame-ancestors \'none\';", "")}">', html)
@@ -105,10 +146,14 @@ def main() -> None:
     ap.add_argument("--config", default=str(ROOT / "deploy/site.config.json"))
     ap.add_argument("--preview", action="store_true")
     ap.add_argument("--out", help="carpeta de salida (pruebas); por defecto dist/netlify")
+    ap.add_argument("--enable-reservation", action="store_true",
+                    help="incluye el Payment Link de deploy/reservation.config.json (A5; ver docs/RESERVATIONS_LIVE.md)")
+    ap.add_argument("--reservation-config", default=str(RES_CFG))
     a = ap.parse_args()
     cfg = load_config(pathlib.Path(a.config), a.preview)
+    reservation = load_reservation(pathlib.Path(a.reservation_config), a.preview) if a.enable_reservation else None
     out = pathlib.Path(a.out).resolve() if a.out else OUT
-    z = build(cfg, a.preview, out)
+    z = build(cfg, a.preview, out, reservation)
     print(f"Listo: {out}\nZIP:   {z}")
     if a.preview:
         print("AVISO: vista previa con datos de ejemplo. No la publiques.")

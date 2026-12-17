@@ -3,6 +3,7 @@
 
 Fuente única: business/campaigns/la-14d/campaign.json
 Genera (en la misma carpeta):
+  CONFIG.md              configuración exacta: presupuesto, segmentación, ids, idiomas, UTM, calendario, paro, ganador, métricas, compuerta
   ADS.md                 6 anuncios bilingües + 3 guiones de Reels
   ORGANIC_CALENDAR.md    14 días de publicaciones orgánicas
   organic_calendar.csv   lo mismo, para programar
@@ -12,6 +13,7 @@ Genera (en la misma carpeta):
 Uso:
   python3 tools/campaign/build_campaign.py           # valida y genera
   python3 tools/campaign/build_campaign.py --check   # solo valida (sale con 1 si hay errores)
+  python3 tools/campaign/build_campaign.py --gate    # ¿se puede iniciar? sale con 1 si falta algún punto de launch_gate
 
 No publica nada, no llama a ninguna API y no gasta dinero.
 """
@@ -211,7 +213,67 @@ def validate(c: dict, root: pathlib.Path = ROOT) -> list[str]:
             errs.append(f"{where}: «13 mundos» debe decir que están planeados (solo 1 es prototipo)")
         if PII_RE.search(text):
             errs.append(f"{where}: parece contener datos personales")
+    errs += validate_single_source(c, root)
     return errs
+
+
+REQUIRED_KEYS = ["budget", "targeting", "angles", "ads", "language_strategy", "landing", "schedule", "stop_rules",
+                 "winner_rule", "metrics_schema", "reservation_attribution", "launch_gate"]
+# Cifras que SOLO pueden vivir en campaign.json (D-035). PLAN.md y VALIDATION_PLAN.md remiten a CONFIG.md.
+DUPLICATED_FIGURES = [r"\$172", r"\$516", r"\$599", r"0\.4 ?%", r"800 impresiones", r"US\$1\.50", r"\$50 MXN gastados",
+                      r"1\.5 ?×", r"≥ ?15 clics", r"d[ií]as 3[–-]9"]
+NO_PRINTABLE_INCENTIVE = re.compile(r"imprimible|printable|loter[ií]a|pdf", re.I)
+
+
+def validate_single_source(c: dict, root: pathlib.Path = ROOT) -> list[str]:
+    errs = [f"falta la clave '{k}' en campaign.json" for k in REQUIRED_KEYS if k not in c]
+    if errs:
+        return errs
+    ids = {a["id"] for a in c["ads"]}
+    sets = {s["id"] for s in c["budget"]["ad_sets"]}
+    if {a["ad_set"] for a in c["ads"]} != sets:
+        errs.append("cada conjunto del presupuesto debe tener anuncios y viceversa")
+    total = sum(s["budget_mxn"] for s in c["budget"]["ad_sets"])
+    if total * (1 + c["budget"]["vat_assumption"]) > c["budget"]["cap_total_mxn"]:
+        errs.append("el presupuesto con IVA supera cap_total_mxn")
+    if len({s["budget_mxn"] for s in c["budget"]["ad_sets"]}) != 1:
+        errs.append("los conjuntos deben tener el mismo presupuesto (comparación a gasto igual)")
+    if len({r["id"] for r in c["stop_rules"]}) != len(c["stop_rules"]):
+        errs.append("stop_rules con ids repetidos")
+    w = c["winner_rule"]
+    if not (w["min_ratio_vs_second"] > 1 and w["min_link_clicks"] > 0):
+        errs.append("winner_rule incompleta")
+    for col in c["metrics_schema"]["columns"]:
+        if col not in (root / c["metrics_schema"]["file"]).read_text(encoding="utf-8").splitlines()[0].split(","):
+            errs.append(f"metrics_schema: la columna {col} no existe en {c['metrics_schema']['file']}")
+    if [g["id"] for g in c["launch_gate"]["items"]] != [f"G{i}" for i in range(1, len(c["launch_gate"]["items"]) + 1)]:
+        errs.append("launch_gate: ids deben ser G1..Gn en orden")
+    for g in c["launch_gate"]["items"]:
+        if g["done"] and not (g.get("date") and g.get("evidence")):
+            errs.append(f"launch_gate {g['id']}: done=true requiere date y evidence")
+    # D-034: los imprimibles no son el incentivo de los anuncios pagados
+    for a in c["ads"]:
+        for part in ("primary_text", "headline", "description"):
+            for lang in ("es", "en"):
+                if NO_PRINTABLE_INCENTIVE.search(a[part][lang]):
+                    errs.append(f"{a['id']}.{part}.{lang}: los imprimibles no pueden ser el incentivo del anuncio (D-034)")
+    # D-035: sin cifras duplicadas en los documentos que remiten aquí
+    for doc in ("business/VALIDATION_PLAN.md", "business/campaigns/la-14d/PLAN.md"):
+        t = (root / doc).read_text(encoding="utf-8")
+        for pat in DUPLICATED_FIGURES:
+            if re.search(pat, t):
+                errs.append(f"{doc}: repite una cifra de campaign.json ({pat}); remite a CONFIG.md (D-035)")
+    if not ids:
+        errs.append("sin anuncios")
+    return errs
+
+
+def gate_status(c: dict) -> tuple[bool, list[str]]:
+    lines, ok = [], True
+    for g in c["launch_gate"]["items"]:
+        ok &= bool(g["done"])
+        lines.append(f"[{'x' if g['done'] else ' '}] {g['id']} ({g['owner']}) {g['what']}" + (f" · {g['date']} · {g['evidence']}" if g["done"] else ""))
+    return ok, lines
 
 
 def _csv(rows: list[dict]) -> str:
@@ -256,6 +318,7 @@ def render(c: dict) -> dict[str, str]:
         md += [f"| {x['t']} | {x['visual']} | {x['text_es']} | {x['text_en']} |" for x in r["beats"]]
         md.append("")
     out["ADS.md"] = "\n".join(md)
+    out["CONFIG.md"] = render_config(c)
 
     rows = []
     for a in c["ads"]:
@@ -301,15 +364,70 @@ def render(c: dict) -> dict[str, str]:
     return out
 
 
+def render_config(c: dict) -> str:
+    b, t = c["budget"], c["targeting"]
+    total = sum(s["budget_mxn"] for s in b["ad_sets"])
+    L = [f"# Configuración exacta — {c['name']}", "",
+         "> GENERADO desde `campaign.json` (fuente única, D-035) por `tools/campaign/build_campaign.py`. No editar a mano.",
+         f"> **Estado:** {c['_status']}", "",
+         "## Compuerta de lanzamiento (no iniciar hasta completarla)", "", c["launch_gate"]["rule"], "", "```"]
+    L += gate_status(c)[1] + ["```", "",
+          "## Presupuesto", "",
+          f"- **Tope total:** ${b['cap_total_mxn']} MXN con IVA · suma de conjuntos ${total} MXN + IVA {int(b['vat_assumption']*100)} % ≈ ${round(total*(1+b['vat_assumption']))} MXN. {b['vat_note']}",
+          f"- **Tipo:** {b['type']}", f"- **Tipo de cambio:** {b['fx_assumption_mxn_per_usd']} MXN/USD ({b['fx_note']})", "",
+          "| Conjunto | Ángulo | Presupuesto *lifetime* | Días pagados | Anuncios |", "|---|---|---:|---|---|"]
+    for s in b["ad_sets"]:
+        ads = ", ".join(a["id"] for a in c["ads"] if a["ad_set"] == s["id"])
+        L.append(f"| {s['id']} | {s['angle']} · {c['angles'][s['angle']]['name']} | ${s['budget_mxn']} MXN | {s['paid_days'][0]}–{s['paid_days'][1]} | {ads} |")
+    L += ["", "## Segmentación (solo adultos)", "",
+          f"- **Ubicación:** {t['location']['value']} · {t['location']['mode']}", f"- **Edad:** {t['age_min']}–{t['age_max']}",
+          f"- **Idiomas:** {t['languages']}"]
+    L += [f"- **Detallada:** {d['value']} ({d['status']})" for d in t["detailed_targeting"]]
+    L += [f"- **Alternativa:** {t['fallback']}", f"- **Advantage+:** {t['advantage_plus_audience']}",
+          f"- **Ubicaciones:** {', '.join(t['placements'])} · excluidas: {', '.join(t['excluded_placements'])}",
+          "- **Nunca:** " + "; ".join(t["not_used"]), "",
+          f"## Objetivo", "", f"{c['objective']['meta_objective']} · {c['objective']['optimization']}. {c['objective']['why']}", "",
+          "## Identificadores, idiomas y UTM", "",
+          f"- **Campaña:** `{c['campaign_id']}` · parámetros fijos: " + ", ".join(f"`{k}={v}`" for k, v in c["landing"]["fixed_params"].items()),
+          f"- **Idiomas:** {c['language_strategy']['recommended']} Alternativa: {c['language_strategy']['fallback']}", "",
+          "| Anuncio | Conjunto | utm_campaign | Creativo EN | Creativo ES | Bilingüe | URL |", "|---|---|---|---|---|---|---|"]
+    for a in c["ads"]:
+        L.append(f"| `{a['id']}` | {a['ad_set']} | `{c['angles'][a['angle']]['utm_campaign']}` | `{a['creative_by_lang']['en']}` | "
+                 f"`{a['creative_by_lang']['es']}` | `{a['creative']}` | `{ad_url(c, a)}` |")
+    L += ["", "## Calendario", "", f"- **Día 1:** {c['schedule']['day_1']}"]
+    L += [f"- **Días {p['days'][0]}–{p['days'][1]}:** {p['what']}" for p in c["schedule"]["phases"]]
+    L += ["", "## Reglas de paro (revisión diaria en los días pagados)", "", "| Id | Alcance | Cuándo | Acción |", "|---|---|---|---|"]
+    L += [f"| {r['id']} | {r['scope']} | {r['when']} | {r['action']} |" for r in c["stop_rules"]]
+    w = c["winner_rule"]
+    L += ["", c["stop_rules_note"], "", "## Regla de ganador (día 14)", "",
+          f"- Ganador: {w['metric']} ≥ {w['min_ratio_vs_second']}× el del segundo y ≥ {w['min_link_clicks']} clics en el enlace.",
+          f"- Desempate: {w['tiebreak']}.", f"- Si no: {w['else']}.", f"- {w['not_decided_here']}", "",
+          "## Reserva: atribución y clasificación", "",
+          f"- **Mecanismo:** {c['reservation_attribution']['mechanism']}",
+          f"- **Confirmación:** {c['reservation_attribution']['confirmation']}",
+          "- **Clasificación:** " + "; ".join(c["reservation_attribution"]["classification"]),
+          f"- **Fecha límite de reembolso:** {c['reservation_attribution']['refund_deadline_days_from']}", "",
+          f"## Esquema de métricas (`{c['metrics_schema']['file']}`)", "", f"Grano: {c['metrics_schema']['grain']}. Nunca: {', '.join(c['metrics_schema']['never'])}.", "",
+          "| Columna | Contenido |", "|---|---|"]
+    L += [f"| `{k}` | {v} |" for k, v in c["metrics_schema"]["columns"].items()]
+    return "\n".join(L)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true", help="solo validar")
+    ap.add_argument("--gate", action="store_true", help="¿se puede iniciar la campaña? (launch_gate)")
     a = ap.parse_args(argv)
     c = load()
     errs = validate(c)
     if errs:
         print("Campaña con errores:\n  - " + "\n  - ".join(errs))
         return 1
+    if a.gate:
+        ok, lines = gate_status(c)
+        print("\n".join(lines))
+        print("COMPUERTA ABIERTA: se puede fijar el día 1." if ok else "COMPUERTA CERRADA: no iniciar la campaña.")
+        return 0 if ok else 1
     if a.check:
         print("campaña OK")
         return 0

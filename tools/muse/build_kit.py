@@ -42,7 +42,7 @@ def product_facts() -> str:
     lines = ["# Hechos del producto (verdad hoy, 2026-12-17)", "",
              "- **Estado:** concepto en desarrollo. La app **no existe**. **Nada está a la venta.** No hay fecha de lanzamiento.",
              "- **Qué pedimos:** registro gratuito en la beta para padres (solo adultos). No hay cobros en esta campaña.",
-             "- **Para quién:** familias con peques de 3 a 6 años; piloto en Los Ángeles (EUA), en inglés y español.",
+             "- **Para quién:** familias con peques de 3 a 5 años; piloto en Los Ángeles (EUA), en inglés y español.",
              "- **Modelo previsto:** un mundo gratis y sin anuncios; los demás mundos y paquetes se compran **una sola vez** (sin suscripción obligatoria).",
              "", "## Precios hipotéticos (pueden cambiar; la tienda mostrará el precio final)", "",
              "| Producto | Mundos | USD | MXN |", "|---|---:|---:|---:|",

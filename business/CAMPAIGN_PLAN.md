@@ -42,7 +42,7 @@ T1 usa **A2-roots-en** y **B2-words-en**: los dos en inglés, de 15 s, con `offe
   - 3–9 s: paneo del pueblito; casas de colores y kiosco. Voz adulta: «Estamos creando un pedacito de México para jugar».
   - 9–13 s: tres estampas aparecen en el pasaporte.
   - 13–15 s: logo y «Concepto en desarrollo · Únete a la beta para padres».
-- **Texto principal:** «Estamos creando Little México: un parque cultural mexicano para peques de 3 a 6 años. Sin anuncios. Todavía es un concepto y buscamos familias que quieran probarlo primero.»
+- **Texto principal:** «Estamos creando Little México: un parque cultural mexicano para peques de 3 a 5 años. Sin anuncios. Todavía es un concepto y buscamos familias que quieran probarlo primero.»
 - **Título:** «Un pedacito de México, dondequiera que crezcan».
 - **CTA del botón:** «Más información» → landing con `msg=roots&lang=es`.
 
@@ -52,7 +52,7 @@ T1 usa **A2-roots-en** y **B2-words-en**: los dos en inglés, de 15 s, con `offe
   1. Milo y el texto «Share Mexico with your little one».
   2. Una tabla de la lotería y «Free printable lotería, ES/EN».
   3. El mapa y «A cultural park app — in development».
-- **Texto principal:** "We're building Little México, a playful Mexican cultural park for kids 3–6. No ads. Grab our free printable lotería and join the parent beta."
+- **Texto principal:** "We're building Little México, a playful Mexican cultural park for kids 3–5. No ads. Grab our free printable lotería and join the parent beta."
 - **Título:** "A little piece of Mexico, wherever they grow up".
 - **CTA:** "Download" → landing con `msg=roots&lang=en`.
 - La lotería solo se usa **después** de su revisión cultural (A6).
@@ -65,14 +65,14 @@ T1 usa **A2-roots-en** y **B2-words-en**: los dos en inglés, de 15 s, con `offe
   - 8–14 s: Milo celebra y la estampa se ilumina.
   - 14–18 s: "Spanish through play — Mexican culture inside".
   - 18–20 s: "Concept in development · Join the parent beta".
-- **Texto principal:** "First Spanish words, played in a magical Mexico. Short, visual games for ages 3–6, no ads. We're in early development and looking for parents to shape it."
+- **Texto principal:** "First Spanish words, played in a magical Mexico. Short, visual games for ages 3–5, no ads. We're in early development and looking for parents to shape it."
 - **Título:** "Discover Spanish through play".
 - **CTA:** "Sign up" → landing con `msg=spanish&lang=en`.
 
 ### B2-colores-es — Español, ES, imagen fija
 
 - **Imagen:** el mockup *Las casas de colores*, con la etiqueta CONCEPTO visible.
-- **Texto principal:** «Colores, números y primeras palabras en español, jugando con Milo el ajolote. App en desarrollo para peques de 3 a 6 años. Sin anuncios.»
+- **Texto principal:** «Colores, números y primeras palabras en español, jugando con Milo el ajolote. App en desarrollo para peques de 3 a 5 años. Sin anuncios.»
 - **Título:** «Sus primeras palabras, jugando».
 - **CTA:** «Registrarte» → landing con `msg=spanish&lang=es`.
 

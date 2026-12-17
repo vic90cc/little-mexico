@@ -29,19 +29,27 @@ Comando: `python3 tools/reservations/evidence_test_mode.py`. Resultado: **10/10 
 
 E2E en el navegador: `tests/landing/testmode.test.js`. Capturas en `docs/evidence/stripe-test/`.
 
-## 3. Prueba con Stripe real en modo test (la hace el fundador; unos 30 min, $0)
-1. Crea una cuenta en stripe.com y **deja activado «Test mode»**. No actives la cuenta para cobros reales.
-2. Crea un producto «Reserva Familia Fundadora · Founding Family deposit» de **US$5** y un **Payment Link** en modo test.
-3. Prueba en el Payment Link:
-   - pago exitoso con la tarjeta de prueba `4242 4242 4242 4242` (cualquier fecha futura y CVC);
-   - rechazo con `4000 0000 0000 0002`;
-   - cancelación: cierra o regresa desde el checkout;
-   - duplicado: paga dos veces con el mismo correo de prueba;
-   - reembolso: en el panel, Payments → el pago → Refund.
-   Las tarjetas de prueba de Stripe están en su documentación (VERIFICAR).
-4. Exporta los eventos de esas pruebas como lista JSON (panel de Developers → Events, o Stripe CLI) a `private/stripe_events.json`. Esa carpeta está ignorada por git y nunca se sube.
-5. Concilia: `python3 tools/reservations/stripe_ledger.py private/stripe_events.json`. Debe mostrar 1 hogar, 1 duplicado, 1 fallido, 1 cancelado o vencido y los reembolsos, sin imprimir correos.
-6. Me dices el resultado. **No** me mandes claves (`sk_test_…`) ni el contenido de los eventos por chat.
+## 3. Prueba REAL con Stripe en modo test (la hace el fundador; unos 40 min, $0)
+**Distinción:** la §2 es una **simulación local** (eventos con `x_source: local_simulation`, sin Stripe). Esta prueba usa **Stripe de verdad en modo test**: el libro la etiqueta `stripe_test`. Ninguna de las dos cuenta para el gate.
+
+1. Crea la cuenta en stripe.com. Deja activado **Test mode** y **no** actives cobros reales.
+2. **Products → Add product:** «Reserva Familia Fundadora · Founding Family deposit», precio único **US$5**.
+3. **Payment Links → New**, con ese producto:
+   - sin campos personalizados (no pidas teléfono, dirección ni nada sobre niños);
+   - en «After payment», redirige a tu sitio publicado: `https://<tu-sitio>/?reserva=return&session_id={CHECKOUT_SESSION_ID}` (VERIFICAR el nombre de la opción). Si aún no publicas, usa la página de confirmación de Stripe;
+   - copia el enlace (empieza con `https://buy.stripe.com/test_`).
+4. Abre el enlace agregando `?client_reference_id=LA14-A-reel__en` y haz estas 5 pruebas con un correo de prueba tuyo (por ejemplo, tu correo con `+prueba`):
+   | # | Prueba | Cómo | Resultado esperado en el libro |
+   |---|---|---|---|
+   | 1 | Pago exitoso | tarjeta `4242 4242 4242 4242`, cualquier fecha futura y CVC | 1 hogar, `por_anuncio` LA14-A-reel, `por_idioma` en |
+   | 2 | Rechazo | tarjeta `4000 0000 0000 0002` | sin hogar nuevo |
+   | 3 | Cancelación | abre el enlace y cierra sin pagar | nada, o `cancelado` cuando la sesión vence |
+   | 4 | Duplicado | paga otra vez con **el mismo** correo | `duplicado`: 1 |
+   | 5 | Reembolso | Stripe → Payments → el pago de la prueba 4 → Refund | `reembolsado`: 1 |
+   Las tarjetas de prueba están en la documentación de Stripe (VERIFICAR que sigan vigentes).
+5. Exporta los eventos y concilia (`docs/RESERVATIONS_LIVE.md` §3, con la clave restringida `rk_test_…`):
+   `python3 tools/reservations/stripe_ledger.py private/stripe/*.json`
+6. Mándame **solo el resumen** que imprime (no tiene correos). Comparo con la tabla y marco G4 en `campaign.json`.
 
 **Claves:**
 - nunca van al repositorio ni a `deploy/site.config.json`; `build_netlify.py` rechaza claves de pago;

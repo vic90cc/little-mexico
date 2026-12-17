@@ -6,7 +6,7 @@
 
 ## Español
 **Reserva de Familia Fundadora — Little México (nombre de trabajo)**
-1. **Qué pagas:** US$5 para reservar un lugar prioritario en la beta para adultos de una app infantil que **todavía no existe**. Incluye imprimibles y participar en encuestas de contenido.
+1. **Qué pagas:** US$5 para reservar un lugar prioritario en la beta para adultos de una app infantil que **todavía no existe**. Incluye acceso prioritario a la beta de la app y un voto para elegir el primer mundo de pago único que se construya. No incluye imprimibles ni otros regalos.
 2. **Qué no es:**
    - no es la compra de ningún mundo;
    - no es un crédito para compras dentro de la app;
@@ -21,7 +21,7 @@
 
 ## English
 **Founding Family reservation — Little México (working name)**
-1. **What you pay:** US$5 to reserve a priority spot in the adult beta of a children's app that **does not exist yet**. It includes printables and a voice in content surveys.
+1. **What you pay:** US$5 to reserve a priority spot in the adult beta of a children's app that **does not exist yet**. It includes priority access to the app beta and a vote on the first one-time-purchase world to be built. It does not include printables or other gifts.
 2. **What it is not:**
    - it is not the purchase of any world;
    - it is not a credit for in-app purchases;

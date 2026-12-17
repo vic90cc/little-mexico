@@ -1,7 +1,7 @@
 # Experimento LA14 — Facebook e Instagram, Los Ángeles, 14 días (D-025)
 
 > **Estado: LISTO PARA APROBAR.** No se ha publicado nada. Gasto: **$0 MXN**.
-> **Fuente única:** `campaign.json`. `ADS.md`, `ORGANIC_CALENDAR.md` y los CSV se generan con `python3 tools/campaign/build_campaign.py`, que también valida las reglas de este documento (`--check` en `scripts/check.sh`).
+> **Fuente única (D-035):** `campaign.json`. Todas las cifras (presupuesto, segmentación, ids, idiomas, UTM, calendario, paro, ganador, métricas y compuerta de lanzamiento) están solo ahí; su vista legible es **`CONFIG.md`**. Este plan explica el porqué y no repite cifras. `CONFIG.md`, `ADS.md`, `ORGANIC_CALENDAR.md` y los CSV se generan con `python3 tools/campaign/build_campaign.py`, que también valida las reglas de este documento (`--check` en `scripts/check.sh`).
 > **Etiquetas:** HECHO (comprobado en el repositorio) · HIPÓTESIS (por medir) · VERIFICAR (revisar en Ads Manager el día de la configuración) · PENDIENTE (requiere al fundador).
 
 ## 1. Objetivo y pregunta
@@ -15,46 +15,24 @@
 ## 2. Hipótesis (todas HIPÓTESIS)
 | Id | Ángulo | Hipótesis | Señal que la apoya |
 |---|---|---|---|
-| H-A | A · Raíces (`msg=roots`) | Las familias de LA con vínculo mexicano responden más a «que crezcan orgullosos de sus raíces» que a un beneficio académico | CTR de A ≥ 1.5× el de B y C |
+| H-A | A · Raíces (`msg=roots`) | Las familias de LA con vínculo mexicano responden más a «que crezcan orgullosos de sus raíces» que a un beneficio académico | A gana según `winner_rule` (CONFIG.md) |
 | H-B | B · Español (`msg=spanish`) | Familias bilingües y no hispanohablantes responden a «primeras palabras en español jugando», sin depender de identidad | CTR de B alto **y** formularios con idioma EN |
 | H-C | C · Pago único (`msg=nofee`) | El cansancio de suscripciones hace atractivo «compra una vez, sin mensualidades» | CTR de C alto **y** `pay_pref` = singles/bundle ≥ 50 % de los registros de C |
 | H-P | Precio | US$4.99 por mundo no frena el registro | Pocos comentarios negativos sobre el precio; en C, la proporción visita → registro no es peor que en A y B |
 
 ## 3. Segmentación permitida (solo adultos)
-- **Ubicación:** Los Ángeles, California, ciudad + 25 mi. Solo «personas que viven en esta ubicación».
-- **Edad:** 25–49 años. Nunca menores de 18.
-- **Detallada:** dos categorías, ambas VERIFICAR:
-  - «Padres con hijos en edad preescolar (3 a 5 años)»;
-  - «Padres con hijos en edad escolar temprana (6 a 8 años)», que cubre a los de 6.
-- **Fallback:** si las categorías no existen o el público baja de 50,000 personas, se usa solo ubicación + edad.
-- **El mismo público en los 3 conjuntos**, con Advantage+ audience desactivado, para que la única variable sea el mensaje.
-- **Idioma:** sin restricción. Cada anuncio lleva ES y EN.
-- **Ubicaciones de anuncio:** FB/IG Feed, IG/FB Reels e IG Stories. Se excluyen Audience Network, Messenger y Threads.
-- **No se usa nunca:**
-  - etnia, origen, «afinidad hispana/multicultural», ni intereses que la sustituyan (medios o comida mexicana);
-  - listas de clientes, públicos similares ni retargeting (no hay píxel);
-  - ningún dato de menores.
-  - El ángulo A habla de raíces en el **mensaje**, no en la segmentación.
+Valores exactos en `CONFIG.md` → «Segmentación». Criterios:
+- solo adultos que viven en LA; el mismo público en los 3 conjuntos, para que la única variable sea el mensaje;
+- categoría de padres de preescolar (edad 3 a 5, D-033), VERIFICAR en Ads Manager; si no existe, solo ubicación + edad;
+- **nunca:** etnia, origen, «afinidad hispana/multicultural» ni intereses que la sustituyan; listas de clientes, similares ni retargeting (no hay píxel); datos de menores. El ángulo A habla de raíces en el **mensaje**, no en la segmentación.
 - **Políticas a revisar el día 3 (VERIFICAR):** Meta no permite afirmar o insinuar atributos personales («¿Eres mexicano?»). Los textos están escritos en segunda persona neutral («Si tus peques crecen lejos de México…»). Si Meta rechaza un anuncio, se corrige el texto; no se intenta eludir la revisión.
 
-## 4. Estrategia de pruebas y presupuesto (tope $600 MXN)
-| Conjunto | Ángulo | Anuncios | Presupuesto *lifetime* | Días pagados |
-|---|---|---|---:|---|
-| LA14-A | Raíces | LA14-A-reel, LA14-A-static | $172 MXN | 3–9 |
-| LA14-B | Español | LA14-B-reel, LA14-B-static | $172 MXN | 3–9 |
-| LA14-C | Pago único | LA14-C-reel, LA14-C-static | $172 MXN | 3–9 |
-| **Total** | | 6 | **$516 MXN** (≈ **$599** con IVA del 16 %, VERIFICAR) | |
-
-- **Configuración:**
-  - 1 campaña de **Tráfico** optimizada para clics en el enlace, sin píxel;
-  - presupuesto **por conjunto (ABO)**, no CBO, para que los 3 ángulos gasten lo mismo.
-- **Por qué $172 y no $200:** si Meta suma IVA a la cuenta de México, $600 sin IVA serían $696. Con $516 + IVA se queda en ≈ $599. Si la cuenta no cobra IVA (VERIFICAR), el sobrante **no se gasta**: queda como reserva del presupuesto de anuncios.
-- **Calendario de 14 días:**
-  - **Días 1–2:** orgánico. Publicaciones de presentación y revisión de que la landing, el formulario y las URL funcionan (checklist §8).
-  - **Días 3–9:** pauta (7 días, unos $25 MXN diarios por conjunto). Las reglas de paro se revisan cada día (§6).
-  - **Días 10–13:** solo orgánico. Se responde a comentarios y se miden registros tardíos.
-  - **Día 14:** cierre. Exportar métricas, llenar `experiment_metrics.csv`, aplicar la regla de ganador y entregar a Muse.
-- **Lectura honesta del tamaño (HIPÓTESIS):** $172 MXN ≈ US$9.6 por ángulo. Con un CPM de US$6–15 son ~640–1,600 impresiones y ~5–24 clics por ángulo. Es una lectura **direccional**, no estadísticamente concluyente. La decisión del día 14 lo dice así.
+## 4. Estrategia de pruebas y presupuesto
+Cifras exactas: `CONFIG.md` → «Presupuesto» y «Calendario». Criterios:
+- 3 conjuntos (uno por ángulo), 2 anuncios cada uno, el **mismo presupuesto por conjunto (ABO)** para comparar a gasto igual. Campaña de **Tráfico** optimizada a clics en el enlace (no hay píxel).
+- El presupuesto se fija **por debajo del tope con IVA incluido** (VERIFICAR si Meta suma IVA a la cuenta de México). Si no hay IVA, el sobrante no se gasta.
+- **La pauta no empieza** hasta cumplir `launch_gate` (embudo completo verificado en producción, incluida la reserva aprobada; D-035).
+- **Lectura honesta del tamaño:** con este gasto se esperan pocas decenas de clics por ángulo (HIPÓTESIS). Es una lectura **direccional**; con menos de 100 clics por prueba el resultado es INCONCLUSO, no STOP (D-031).
 
 ## 5. Métricas
 | Métrica | Fuente | Uso |
@@ -70,26 +48,11 @@
 
 **Rangos de referencia (HIPÓTESIS, no benchmarks verificados):** CTR de enlace 0.5–1.5 % y CPC US$0.40–1.50. Solo sirven para decidir si algo va muy mal; no son una meta.
 
-## 6. Reglas para detener anuncios (revisión diaria, días 3–9)
-Las reglas se aplican **por anuncio**, salvo que se diga otra cosa. Son una adaptación de VALIDATION_PLAN §3 al tamaño de este experimento.
-1. **$50 MXN gastados sin ningún clic en el enlace** → pausar ese anuncio.
-2. **CTR de enlace < 0.4 % después de 800 impresiones** → pausar ese anuncio. El otro anuncio del ángulo sigue.
-3. **CPC de enlace > US$1.50 después de $100 MXN** en el conjunto → pausar el conjunto.
-4. **Gasto ≥ 90 % del presupuesto** de un conjunto → dejar que termine, sin recargar.
-5. **Un reporte de contenido engañoso o comentarios culturales negativos fundados** → pausar el anuncio, revisar el texto con el fundador y no reanudarlo sin aprobación.
-6. **Anuncio rechazado por políticas** → corregir el texto o el creativo y volver a enviarlo. Nunca eludir la revisión.
-7. **Formulario caído o con errores** (prueba manual diaria con un correo propio) → **pausar todo** hasta corregirlo.
-8. **Un comentario con datos de un menor** (nombre, foto, escuela) → ocultarlo de inmediato. No se guarda en ningún lado.
-- Si un ángulo pierde sus 2 anuncios por las reglas 1–3, el ángulo queda «sin tracción». El dinero no se redistribuye a otros ángulos: el experimento compara a gasto igual.
+## 6. Reglas para detener anuncios
+Fuente única: `campaign.json` → `stop_rules` (tabla en `CONFIG.md`). Se revisan cada día pagado (≈10 min). Las reglas por métricas no castigan un ángulo por poco tráfico: un ángulo sin tracción no recibe dinero de otro.
 
 ## 7. Regla de ganador (día 14)
-- **Ganador:** el ángulo con CTR de enlace ≥ **1.5×** el del segundo **y** ≥ **15 clics** en el enlace.
-- **Desempate o sin ganador:** gana el ángulo con más registros que eligieron `pay_pref` singles o bundle.
-- **Si nada se cumple:** «sin ganador claro». No se declara ganador y se propone repetir con el siguiente tramo, sujeto a A4.
-- **Qué se decide con el resultado:**
-  - el mensaje principal de la landing y del siguiente tramo;
-  - la prioridad del primer mundo premium (con los mundos elegidos).
-- **El GO de desarrollo no se decide aquí.** Necesita ≥ 5 hogares que paguen o reserven, más la aprobación del fundador.
+Fuente única: `campaign.json` → `winner_rule` (en `CONFIG.md`). Decide el mensaje principal de la landing y del siguiente tramo, y orienta la prioridad del primer mundo premium. **El GO de desarrollo no se decide aquí:** depende de `decide()` (≥ 5 hogares verificados → solo vertical slice).
 
 ## 8. Embudo (de anuncio a reserva)
 ```
@@ -100,9 +63,9 @@ Anuncio FB/IG (bilingüe, «en desarrollo»)
   → formulario de la beta para padres (solo adultos: casilla 18+, consentimiento, correo, mundos de interés, preferencia de pago; marketing opcional y desmarcado)
      · guarda msg, offer, lang, utm_campaign y utm_content, sin datos de menores
   → página de gracias
-  → [PENDIENTE A5, NO ACTIVA] reserva reembolsable «Familia Fundadora» de US$5: primero Payment Link de Stripe en modo test, después real con aprobación; reembolso completo si la app no sale o si la piden
+  → reserva reembolsable «Familia Fundadora» de US$5 (Payment Link de Stripe con client_reference_id = utm_content__lang). Solo activa con A5 + revisión legal y fiscal (docs/RESERVATIONS_LIVE.md); confirmada por eventos del procesador y conciliada con stripe_ledger.py
   → [PENDIENTE] correo de seguimiento solo a quien marcó marketing y con el texto aprobado por el fundador
-  → gate GO: ≥ 5 hogares pagan o reservan + aprobación del fundador
+  → decide(): ≥ 5 hogares independientes verificados → solo vertical slice + aprobación del fundador
 ```
 - **HECHO:**
   - en modo prueba, las 6 URL abren la variante correcta en ES y EN;
@@ -110,17 +73,11 @@ Anuncio FB/IG (bilingüe, «en desarrollo»)
   - el envío lleva `utm_campaign` y `utm_content`;
   - no hay solicitudes externas (`tests/landing/live.test.js`).
 
-## 9. Checklist antes del día 1 (todo PENDIENTE del fundador)
-- [ ] **A1** Publicar la landing (Netlify) y sustituir `{DOMINIO}` en `urls.csv`.
-- [ ] **A2** Activar el formulario real y aprobar el aviso de privacidad (responsable y correo).
-- [ ] **A3** Cuenta de Meta Ads y método de pago. Aprobar los 6 anuncios, los 3 Reels y este plan con su gasto ≤ $600 MXN.
-- [ ] **A6** Solo si se usa la lotería el día 7: revisión cultural y publicación.
-- [ ] **A8** Búsqueda de marca «Little México» antes de pagar anuncios con ese nombre.
-- [x] Edad anunciada: **3 a 6 años** en los anuncios y en la landing (D-027).
-- [ ] Revisar en Ads Manager si existe la opción de etiquetar contenido creado con IA. El arte se hizo con ChatGPT.
+## 9. Checklist antes del día 1
+Fuente única: `campaign.json` → `launch_gate` (G1–G8, en `CONFIG.md`). Comprobación: `python3 tools/campaign/build_campaign.py --gate` (sale con 1 mientras falte algo). Guía paso a paso: `docs/OPERATIONS_GUIDE.md`.
 
 ## 10. Riesgos
-1. **Edades:** resuelto. Anuncios y landing dicen 3 a 6 años (D-027).
+1. **Edades:** resuelto. Anuncios, landing y Muse dicen 3 a 5 años (D-033).
 2. **Políticas de Meta:**
    - productos para niños;
    - prohibición de aludir a atributos personales;

@@ -1,6 +1,6 @@
 # Backlog priorizado (modelo v2 — compras únicas)
 
-**Actualizado:** 2026-12-17 (sprint Prelaunch Readiness) · **Fase:** 0 (validación comercial).
+**Actualizado:** 2026-12-17 (sprint Final Commercial Readiness) · **Fase:** 0 (validación comercial).
 
 **Prioridad:**
 
@@ -63,6 +63,21 @@ Presupuesto de tiempo del fundador: 4 h/semana. Gasto acumulado: $0 de $5,000 MX
 | 10 | Decidir **A5**: reserva reembolsable de US$5 (Stripe) | F | 30 | Payment Link probado en test; términos revisados | ⛔ A5 · parte C ✅ (D-028): confirmación por evento firmado, 10/10 flujos, cobros reales bloqueados en el build |
 | 10b | Correr Stripe **real en modo test** con tu cuenta (`docs/STRIPE_TEST_MODE.md` §3) y exportar los eventos para `stripe_ledger.py` | F | 30 | Pagado, fallido, cancelado y reembolsado vistos en el panel de Stripe y conciliados | ⏳ |
 | 10c | Revisión legal y fiscal de la reserva y de los términos bilingües (`docs/RESERVATION_TERMS.md`, BORRADOR) | F | — | Términos aprobados por escrito | ⏳ (posible costo: pedir aprobación) |
+
+## Sprint Final Commercial Readiness (2026-12-17): congelado salvo publicar, cobrar con A5 y medir
+
+| # | Entregable | Estado |
+|---|---|---|
+| FR-1 | Edad 3 a 5 en todo (D-033) | ✅ |
+| FR-2 | `campaign.json` como fuente única, `CONFIG.md`, compuerta G1–G8 (D-035) | ✅ |
+| FR-3 | Kit ligero de Muse `MUSE_LA14_KIT.zip` | ✅ |
+| FR-4 | Build de Netlify: vista previa ✅; final ⏳ (faltan tus 3 datos) | 🟡 |
+| FR-5 | Prueba real de Stripe en modo test (guía lista) | ⏳ F |
+| FR-6 | Despliegue mínimo de reservas reales (D-036): diseñado y bloqueado sin A5 | ✅ C · ⛔ A5 |
+| FR-7 | Imprimibles fuera del incentivo (D-034) | ✅ |
+| FR-8 | Clasificación de reservas: prueba, conocidos, duplicados, reembolsos (D-034) | ✅ |
+| FR-9 | No iniciar LA14 sin la compuerta (`--gate`) | ✅ (cerrada) |
+| FR-10 | Guía operativa simplificada | ✅ `docs/OPERATIONS_GUIDE.md` |
 
 ## Sprint Prelaunch Readiness (2026-12-17) — hecho por C
 
