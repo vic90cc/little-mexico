@@ -46,7 +46,7 @@ business/            investigación, segmentos, plan, validación, campaña, Fin
   analytics/         experiment_metrics.csv (SOLO REAL) + analyze.py
   finops/            escenarios de compra única + rentabilidad por mundo
   lead_magnet/       lotería de Milo (HTML → PDF; borrador)
-content/art/         asset_manifest.json (slots por asset_id, D-022); final/ = Art Pack integrado (v1.0: 8 slots); el resto es PLACEHOLDER
+content/art/         asset_manifest.json (slots por asset_id, D-022); final/ = Art Pack integrado (v1.0 + v2.0: 24 de 35 requeridos); vocab/index.json = vocabulario de la lotería (D-023); el resto es PLACEHOLDER
 content/video/       videos de concepto para anuncios (generados; sin voz)
 content/ads/         imágenes fijas 1080×1080 para anuncios (generadas)
 deploy/              site.config.json (datos del responsable para publicar; vacío en el repo)

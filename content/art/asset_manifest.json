@@ -449,8 +449,8 @@
     "es": "Ilustración de vocabulario: el sol",
     "en": "Vocabulary illustration: the sun"
    },
-   "file": "content/art/vocab/sol.svg",
-   "status": "placeholder",
+   "file": "content/art/final/vocab/vocab.sol.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -469,7 +469,9 @@
     "ads",
     "video",
     "lead_magnet"
-   ]
+   ],
+   "placeholder_file": "content/art/vocab/sol.svg",
+   "pack_version": "2.0"
   },
   {
    "id": "vocab.luna",
@@ -478,8 +480,8 @@
     "es": "Ilustración de vocabulario: la luna",
     "en": "Vocabulary illustration: the moon"
    },
-   "file": "content/art/vocab/luna.svg",
-   "status": "placeholder",
+   "file": "content/art/final/vocab/vocab.luna.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -498,7 +500,9 @@
     "ads",
     "video",
     "lead_magnet"
-   ]
+   ],
+   "placeholder_file": "content/art/vocab/luna.svg",
+   "pack_version": "2.0"
   },
   {
    "id": "vocab.estrella",
@@ -507,8 +511,8 @@
     "es": "Ilustración de vocabulario: la estrella",
     "en": "Vocabulary illustration: the star"
    },
-   "file": "content/art/vocab/estrella.svg",
-   "status": "placeholder",
+   "file": "content/art/final/vocab/vocab.estrella.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -527,7 +531,9 @@
     "ads",
     "video",
     "lead_magnet"
-   ]
+   ],
+   "placeholder_file": "content/art/vocab/estrella.svg",
+   "pack_version": "2.0"
   },
   {
    "id": "vocab.corazon",
@@ -536,8 +542,8 @@
     "es": "Ilustración de vocabulario: el corazón",
     "en": "Vocabulary illustration: the heart"
    },
-   "file": "content/art/vocab/corazon.svg",
-   "status": "placeholder",
+   "file": "content/art/final/vocab/vocab.corazon.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -556,7 +562,9 @@
     "ads",
     "video",
     "lead_magnet"
-   ]
+   ],
+   "placeholder_file": "content/art/vocab/corazon.svg",
+   "pack_version": "2.0"
   },
   {
    "id": "vocab.casa",
@@ -565,8 +573,8 @@
     "es": "Ilustración de vocabulario: la casa (fachada colonial mexicana)",
     "en": "Vocabulary illustration: the house (Mexican colonial façade)"
    },
-   "file": "content/art/vocab/casa.svg",
-   "status": "placeholder",
+   "file": "content/art/final/vocab/vocab.casa.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -585,7 +593,9 @@
     "ads",
     "video",
     "lead_magnet"
-   ]
+   ],
+   "placeholder_file": "content/art/vocab/casa.svg",
+   "pack_version": "2.0"
   },
   {
    "id": "vocab.flor",
@@ -594,8 +604,8 @@
     "es": "Ilustración de vocabulario: la flor (dalia; el cempasúchil se reserva para Día de Muertos)",
     "en": "Vocabulary illustration: the flower (dahlia; marigold reserved for Day of the Dead)"
    },
-   "file": "content/art/vocab/flor.svg",
-   "status": "placeholder",
+   "file": "content/art/final/vocab/vocab.flor.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -614,7 +624,9 @@
     "ads",
     "video",
     "lead_magnet"
-   ]
+   ],
+   "placeholder_file": "content/art/vocab/flor.svg",
+   "pack_version": "2.0"
   },
   {
    "id": "vocab.nopal",
@@ -623,8 +635,8 @@
     "es": "Ilustración de vocabulario: el nopal",
     "en": "Vocabulary illustration: the prickly pear cactus"
    },
-   "file": "content/art/vocab/nopal.svg",
-   "status": "placeholder",
+   "file": "content/art/final/vocab/vocab.nopal.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -643,7 +655,9 @@
     "ads",
     "video",
     "lead_magnet"
-   ]
+   ],
+   "placeholder_file": "content/art/vocab/nopal.svg",
+   "pack_version": "2.0"
   },
   {
    "id": "vocab.piramide",
@@ -652,8 +666,8 @@
     "es": "Ilustración de vocabulario: la pirámide (interpretación ilustrada mesoamericana)",
     "en": "Vocabulary illustration: the pyramid (illustrated Mesoamerican interpretation)"
    },
-   "file": "content/art/vocab/piramide.svg",
-   "status": "placeholder",
+   "file": "content/art/final/vocab/vocab.piramide.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -672,7 +686,9 @@
     "ads",
     "video",
     "lead_magnet"
-   ]
+   ],
+   "placeholder_file": "content/art/vocab/piramide.svg",
+   "pack_version": "2.0"
   },
   {
    "id": "vocab.maceta",
@@ -681,8 +697,8 @@
     "es": "Ilustración de vocabulario: la maceta",
     "en": "Vocabulary illustration: the flower pot"
    },
-   "file": "content/art/vocab/maceta.svg",
-   "status": "placeholder",
+   "file": "content/art/final/vocab/vocab.maceta.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -701,7 +717,9 @@
     "ads",
     "video",
     "lead_magnet"
-   ]
+   ],
+   "placeholder_file": "content/art/vocab/maceta.svg",
+   "pack_version": "2.0"
   },
   {
    "id": "vocab.ajolote",
@@ -710,8 +728,8 @@
     "es": "Ilustración de vocabulario: el ajolote",
     "en": "Vocabulary illustration: the axolotl"
    },
-   "file": "content/art/vocab/ajolote.svg",
-   "status": "placeholder",
+   "file": "content/art/final/vocab/vocab.ajolote.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -730,7 +748,9 @@
     "ads",
     "video",
     "lead_magnet"
-   ]
+   ],
+   "placeholder_file": "content/art/vocab/ajolote.svg",
+   "pack_version": "2.0"
   },
   {
    "id": "vocab.aguacate",
@@ -739,8 +759,8 @@
     "es": "Ilustración de vocabulario: el aguacate",
     "en": "Vocabulary illustration: the avocado"
    },
-   "file": "content/art/vocab/aguacate.svg",
-   "status": "placeholder",
+   "file": "content/art/final/vocab/vocab.aguacate.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -759,7 +779,9 @@
     "ads",
     "video",
     "lead_magnet"
-   ]
+   ],
+   "placeholder_file": "content/art/vocab/aguacate.svg",
+   "pack_version": "2.0"
   },
   {
    "id": "vocab.tortuga",
@@ -768,8 +790,8 @@
     "es": "Ilustración de vocabulario: la tortuga",
     "en": "Vocabulary illustration: the turtle"
    },
-   "file": "content/art/vocab/tortuga.svg",
-   "status": "placeholder",
+   "file": "content/art/final/vocab/vocab.tortuga.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -788,7 +810,9 @@
     "ads",
     "video",
     "lead_magnet"
-   ]
+   ],
+   "placeholder_file": "content/art/vocab/tortuga.svg",
+   "pack_version": "2.0"
   },
   {
    "id": "vocab.mariposa",
@@ -797,8 +821,8 @@
     "es": "Ilustración de vocabulario: la mariposa",
     "en": "Vocabulary illustration: the butterfly"
    },
-   "file": "content/art/vocab/mariposa.svg",
-   "status": "placeholder",
+   "file": "content/art/final/vocab/vocab.mariposa.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -817,7 +841,9 @@
     "ads",
     "video",
     "lead_magnet"
-   ]
+   ],
+   "placeholder_file": "content/art/vocab/mariposa.svg",
+   "pack_version": "2.0"
   },
   {
    "id": "vocab.pez",
@@ -826,8 +852,8 @@
     "es": "Ilustración de vocabulario: el pez",
     "en": "Vocabulary illustration: the fish"
    },
-   "file": "content/art/vocab/pez.svg",
-   "status": "placeholder",
+   "file": "content/art/final/vocab/vocab.pez.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -846,7 +872,9 @@
     "ads",
     "video",
     "lead_magnet"
-   ]
+   ],
+   "placeholder_file": "content/art/vocab/pez.svg",
+   "pack_version": "2.0"
   },
   {
    "id": "vocab.pinata",
@@ -855,8 +883,8 @@
     "es": "Ilustración de vocabulario: la piñata",
     "en": "Vocabulary illustration: the piñata"
    },
-   "file": "content/art/vocab/pinata.svg",
-   "status": "placeholder",
+   "file": "content/art/final/vocab/vocab.pinata.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -875,7 +903,9 @@
     "ads",
     "video",
     "lead_magnet"
-   ]
+   ],
+   "placeholder_file": "content/art/vocab/pinata.svg",
+   "pack_version": "2.0"
   },
   {
    "id": "vocab.taco",
@@ -884,8 +914,8 @@
     "es": "Ilustración de vocabulario: el taco",
     "en": "Vocabulary illustration: the taco"
    },
-   "file": "content/art/vocab/taco.svg",
-   "status": "placeholder",
+   "file": "content/art/final/vocab/vocab.taco.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -904,7 +934,9 @@
     "ads",
     "video",
     "lead_magnet"
-   ]
+   ],
+   "placeholder_file": "content/art/vocab/taco.svg",
+   "pack_version": "2.0"
   },
   {
    "id": "world.magical_village.icon",
@@ -1290,6 +1322,30 @@
     "screen.map",
     "world.magical_village.icon",
     "world.mexican_kitchen.icon"
+   ]
+  },
+  {
+   "pack_version": "2.0",
+   "created": "2026-12-17",
+   "tool": "ChatGPT (generación de imágenes; preparación técnica de PNG)",
+   "rights_note": "Arte original generado para Little México sin intención de imitar marcas ni personajes de terceros. El fundador aprobó visualmente mariposa, pez, piñata, taco, casa, dalia, nopal y pirámide. Confirmación de derechos de uso comercial, revisión cultural y aprobación del resto de recursos pendientes del fundador antes de publicar.",
+   "slots": [
+    "vocab.aguacate",
+    "vocab.ajolote",
+    "vocab.casa",
+    "vocab.corazon",
+    "vocab.estrella",
+    "vocab.flor",
+    "vocab.luna",
+    "vocab.maceta",
+    "vocab.mariposa",
+    "vocab.nopal",
+    "vocab.pez",
+    "vocab.pinata",
+    "vocab.piramide",
+    "vocab.sol",
+    "vocab.taco",
+    "vocab.tortuga"
    ]
   }
  ]

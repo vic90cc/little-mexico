@@ -40,11 +40,11 @@ Presupuesto de tiempo del fundador: 4 h/semana. Gasto acumulado: $0 de $5,000 MX
 | # | Tarea | Resp. | Estado |
 |---|---|---|---|
 | ART-1 | Manifiesto de recursos por asset_id, importador con validación y especificación para ChatGPT | C | ✅ `docs/ART_PACK_SPEC.md` |
-| ART-2 | Producir el Little México Art Pack (35 slots requeridos; entregas parciales aceptadas) | F (ChatGPT) | 🟡 v1.0: 8 de 35 entregados; faltan 27 (16 de vocabulario + 11 íconos de mundos) |
-| ART-3 | Integrar el paquete: validar, `--apply`, regenerar anuncios, videos y lotería, pruebas, capturas | C | ✅ v1.0 (`docs/evidence/art-pack-v1/`); repetir con cada entrega |
-| ART-4 | Revisión visual y cultural del arte integrado (A6) | F | ⏳ Milo aprobado; faltan pantallas e íconos |
-| ART-5 | Prioridad de la siguiente entrega: `world.xochimilco.icon` y `vocab.ajolote` (hoy muestran el Milo antiguo), luego los 16 de vocabulario (lotería, anuncios B) | F (ChatGPT) | ⏳ |
-| ART-6 | Rendimiento: versiones web ligeras del arte (p. ej. Milo de 44 px y 360 px, pantallas a 800 px) generadas al sincronizar; hoy la landing carga ~6.6 MB de arte | C | ⏳ propuesta: recomendable antes de lanzar anuncios |
+| ART-2 | Producir el Little México Art Pack (35 slots requeridos; entregas parciales aceptadas) | F (ChatGPT) | 🟡 v1.0 + v2.0: 24 de 35; faltan 11 íconos de mundo |
+| ART-3 | Integrar el paquete: validar, `--apply`, regenerar anuncios, videos y lotería, pruebas, capturas | C | ✅ v1.0 y v2.0 (`docs/evidence/art-pack-v1/`, `…-v2/`); repetir con cada entrega |
+| ART-4 | Revisión visual, cultural y de derechos del arte integrado (A6) | F | ⏳ aprobados: Milo, mariposa, pez, piñata, taco, casa, dalia, nopal y pirámide. Faltan: pantallas, 2 íconos, sol, luna, estrella, corazón, maceta, ajolote, aguacate y tortuga |
+| ART-5 | Siguiente entrega: los 11 íconos de mundo; primero `world.xochimilco.icon` (hoy muestra el Milo antiguo) y `world.day_of_the_dead.icon` (aquí sí va el cempasúchil) | F (ChatGPT) | ⏳ `vocab.ajolote` ✅ resuelto en la v2.0 |
+| ART-6 | Rendimiento: versiones web ligeras del arte (p. ej. Milo de 44 px y 360 px, pantallas a 800 px) generadas al sincronizar; la carpeta de arte final de la landing ya suma ~11 MB; recomendado antes de publicar (A1) | C | ⏳ propuesta: recomendable antes de lanzar anuncios |
 
 ## P0 — Llegar a la primera señal de pago
 

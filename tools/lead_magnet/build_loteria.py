@@ -30,7 +30,7 @@ while len(boards) < 4:
     if all(key != frozenset(i["id"] for i in o) for o in boards):
         boards.append(b)
 
-DRAFT = "BORRADOR · arte provisional · pendiente de revisión cultural · no publicar sin aprobación"
+DRAFT = "BORRADOR · arte en revisión · pendiente de revisión cultural · no publicar sin aprobación"
 def cell(it, cls="cell"):
     note = it.get("note")  # detalle bilingüe opcional (D-023: la flor es una dalia)
     sub = f'<small>{note["es"]} · {note["en"]}</small>' if note else ""

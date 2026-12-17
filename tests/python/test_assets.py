@@ -151,7 +151,7 @@ def test_valid_pack_passes_and_reports_missing_required(tmp_path):
     r = assets.validate_pack(pack, M)
     assert r["ok"], r["errors"]
     assert set(r["files"]) == {"vocab.sol", "screen.map"}
-    assert "vocab.luna" in r["missing_required"]
+    assert "world.xochimilco.icon" in r["missing_required"]
 
 
 @pytest.mark.parametrize("name,data,msg", [
@@ -208,7 +208,7 @@ def test_apply_integrates_pack_and_updates_derived_files(tmp_path):
     reg = assets.slots(m)
     assert reg["vocab.sol"]["file"] == "content/art/final/vocab/vocab.sol.png"
     assert reg["vocab.sol"]["status"] == "final" and reg["vocab.sol"]["placeholder_file"] == "content/art/vocab/sol.svg"
-    assert reg["vocab.luna"]["status"] == "placeholder"
+    assert reg["world.xochimilco.icon"]["status"] == "placeholder"
     assert (repo / "content/art/vocab/sol.svg").is_file(), "el placeholder se conserva"
     data = (repo / "content/art/final/vocab/vocab.sol.png").read_bytes()
     assert assets.png_info(data)["metadata"] == [] and b"someone" not in data

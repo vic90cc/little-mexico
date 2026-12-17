@@ -2,7 +2,7 @@
 
 > Léelo **primero** al iniciar cada sesión y actualízalo después de cada incremento relevante (D-021).
 
-**Última actualización:** 2026-12-17 · Art Pack 1.0 integrado (parcial, 8 de 35 slots requeridos)
+**Última actualización:** 2026-12-17 · Art Pack 2.0 integrado (24 de 35 slots requeridos; vocabulario D-023)
 
 ## Fase actual
 **Fase 0 — Validación comercial.** El gate GO **no** se ha superado: no hay pagos ni datos reales. El juego Flutter sigue pausado (`apps/mobile/PAUSED.md`). No se desarrollan mundos nuevos.
@@ -11,26 +11,25 @@
 - **Repositorio:** `vic90cc/radar-competitivo-ai-saas-de-inteligencia-competitiva`, rama `main`, en `/home/user/radar-competitivo-ai-saas-de-inteligencia-competitiva`.
   - Contiene el historial completo de Little México; el README inicial se reemplazó.
   - La carpeta antigua `/home/user/little-mexico` ya no se usa.
-- **Commit:** el último de `main` («Integrar Little México Art Pack 1.0…»), ya subido.
-- **Verificación:** `bash scripts/check.sh` con exit 0: pytest 123, E2E 37/37, dart 35. Evidencia: `docs/evidence/art-pack-v1/`.
+- **Commit:** el último de `main` («Integrar Little México Art Pack 2.0…»), ya subido.
+- **Verificación:** `bash scripts/check.sh` con exit 0: pytest 124, E2E 37/37; `dart analyze` sin hallazgos y `dart test` 35 (con `PATH=/opt/flutter/bin:$PATH`). Evidencia: `docs/evidence/art-pack-v2/`.
 
 ## Tarea en ejecución
-Ninguna interrumpida. El Art Pack 1.0 quedó integrado: Milo oficial, favicon, 4 pantallas de concepto e íconos de *Mi pueblito mágico* y *La cocina de la abuela*. **Se espera la siguiente entrega del Art Pack:** 27 slots requeridos pendientes (16 de vocabulario y 11 íconos de mundos). Prioridad: `world.xochimilco.icon` y `vocab.ajolote`, que hoy muestran el Milo antiguo.
+Ninguna interrumpida. El Art Pack 2.0 quedó integrado: las 16 ilustraciones de la lotería, con el vocabulario D-023 (nopal, pirámide, flor = dalia, casa colonial; el cempasúchil se reserva para Día de Muertos). La 1.0 no cambió. **Se espera la siguiente entrega:** los 11 íconos de mundo; primero `world.xochimilco.icon`, que hoy muestra el Milo antiguo.
 
-## Archivos del último incremento (Art Pack 1.0)
-- **Arte y manifiesto:** `content/art/final/**` (8 PNG) y `apps/landing/assets/art/final/**`; `content/art/asset_manifest.json` (8 slots `final`, `art_packs[0]`) y `asset_paths.js`.
-- **Landing:**
-  - `apps/landing/index.html`: src, favicon y etiqueta «Concepto ilustrado» ×4;
-  - `app.js`: aclaración de que las pantallas no son capturas y texto alternativo de Milo con poncho;
-  - `styles.css`: `.concept-tag`;
-  - `catalog.js`: 2 rutas derivadas.
-- **Regenerados:** `content/ads/*`, `og.png`, `content/video/*` (los 4), la lotería (HTML + PDF).
-- **Herramientas:** `tools/video/render.js` (por defecto genera los 4 videos).
-- **Pruebas y documentación:**
-  - `tests/python/test_assets.py` y `tests/landing/artpack.test.js` (nuevo);
-  - `docs/VISUAL_CONCEPT.md` (Milo oficial), `docs/ART_PACK_SPEC.md`, `docs/TEST_STRATEGY.md`;
-  - `PROJECT_STATUS.md`, `BACKLOG.md` (ART-2…6).
-- **Sin cambios:** `catalog.json`, `packages/little_commerce` y la tienda parental.
+## Archivos del último incremento (Art Pack 2.0)
+- **Migración (commit propio):**
+  - `tools/art/build_vocab_svgs.py`: lista `LOTERIA`, nota «dalia» y placeholders `nopal.svg` y `piramide.svg`;
+  - `content/art/vocab/index.json` (ahora con `asset_id`);
+  - `asset_manifest.json`: slots renombrados;
+  - `docs/ART_PACK_SPEC.md`, `docs/VISUAL_CONCEPT.md`, `DECISIONS.md` (D-023);
+  - `tests/python/test_assets.py` (prueba de vocabulario D-023).
+- **Integración:**
+  - `content/art/final/vocab/*` (16 PNG) y su copia en la landing; manifiesto (`art_packs[1]`) y `asset_paths.js`; `index.html`;
+  - `tools/lead_magnet/build_loteria.py`: `asset_id`, detalle «dalia · dahlia», leyenda «arte en revisión»;
+  - regenerados: la lotería (HTML + PDF), `content/ads/*`, `og.png` y `content/video/*`;
+  - `tests/landing/artpack.test.js`: vocabulario final; evidencia en `art-pack-v2`.
+- **Sin cambios:** `catalog.json`, `catalog.js`, `packages/little_commerce`, la tienda parental y los precios.
 
 ## Pruebas pendientes (no ejecutables sin el fundador)
 - Netlify real: publicación, detección del formulario y correo de notificación.
@@ -55,6 +54,7 @@ Ninguna interrumpida. El Art Pack 1.0 quedó integrado: Milo oficial, favicon, 4
 | D-020 | Etsy fuera de Little México |
 | D-021 | Este checkpoint |
 | D-022 | Arte definitivo externo (ChatGPT); recursos por asset_id. Art Pack 1.0 integrado (Milo oficial aprobado por el fundador) |
+| D-023 | Vocabulario de la lotería: nopal, pirámide, flor = dalia, casa colonial; cempasúchil reservado para Día de Muertos. Art Pack 2.0 integrado |
 
 **Propuesta pendiente de tu aprobación:** D-019, la primera tanda:
 - A2-roots-en + B2-words-en, $300 MXN cada uno;
@@ -70,10 +70,10 @@ Ninguna interrumpida. El Art Pack 1.0 quedó integrado: Milo oficial, favicon, 4
 3. A1: dominio (opcional, con gasto) y publicación en Netlify.
 4. Aprobar D-019 y enviar la respuesta a Muse.
 5. A3: Meta Ads, ≤ $600 MXN.
-6. A6: revisión cultural.
+6. A6: revisión cultural y de derechos. Del Art Pack 2.0 faltan sol, luna, estrella, corazón, maceta, ajolote, aguacate y tortuga.
 7. A5: reserva de US$5, más adelante.
 
 ## Siguiente acción exacta
-- **Si llega el Art Pack 1.1+:** `python3 tools/art/assets.py import <zip>`, después `--apply`, regenerar (`build_catalog_js`, lotería, `sync_landing_assets`, `build_ad_stills`, `render.js`), `bash scripts/check.sh`, capturas, commit y push.
+- **Si llega el Art Pack 3.0 (íconos de mundo):** `python3 tools/art/assets.py import <zip>`, después `--apply`, regenerar (`build_catalog_js`, lotería, `sync_landing_assets`, `build_ad_stills`, `render.js`), `bash scripts/check.sh`, capturas, commit y push.
 - **Si el fundador aprueba ART-6:** generar versiones web ligeras del arte al sincronizar, sin tocar el manifiesto ni la lógica.
 - **Si llegan los 3 datos del aviso:** `python3 tools/deploy/build_netlify.py`, luego `node --test tests/landing/live.test.js`, y entregar el ZIP para Netlify Drop.

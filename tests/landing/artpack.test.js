@@ -9,7 +9,8 @@ const ROOT = path.resolve(__dirname, '../..');
 const URL = 'file://' + path.join(ROOT, 'apps/landing/index.html');
 const MANIFEST = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/art/asset_manifest.json'), 'utf8'));
 const FINAL = Object.fromEntries(MANIFEST.slots.filter((s) => s.status === 'final').map((s) => [s.id, s]));
-const EVIDENCE = path.join(ROOT, 'docs/evidence/art-pack-v1');
+// Evidencia del último Art Pack integrado (la de la 1.0 queda en docs/evidence/art-pack-v1 como registro)
+const EVIDENCE = path.join(ROOT, 'docs/evidence/art-pack-v2');
 let browser;
 before(async () => { browser = await chromium.launch(); fs.mkdirSync(EVIDENCE, { recursive: true }); });
 after(async () => { await browser.close(); });
@@ -47,6 +48,10 @@ for (const lang of ['es', 'en']) {
       // Los íconos de mundos con arte final se usan en las tarjetas del catálogo
       const worldSrcs = await page.evaluate(() => [...document.querySelectorAll('img')].map((i) => i.getAttribute('src')));
       assert.ok(worldSrcs.includes('assets/art/final/worlds/world.mexican_kitchen.icon.png'));
+      // Art Pack 2.0: las ilustraciones de vocabulario de la landing son finales
+      const vocab = imgs.filter((i) => i.id.startsWith('vocab.'));
+      assert.ok(vocab.length >= 4);
+      for (const v of vocab) assert.match(v.src, /^assets\/art\/final\/vocab\/vocab\.[a-z]+\.png$/, v.id);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       assert.ok(overflow <= 0, `desbordamiento ${overflow}px`);
       assert.deepEqual(errors, []);
