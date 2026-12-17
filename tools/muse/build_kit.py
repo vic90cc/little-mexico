@@ -142,6 +142,18 @@ def main() -> None:
     for t in (ROOT / "business/muse/templates").iterdir():
         copy(f"business/muse/templates/{t.name}", f"templates/{t.name}")
     copy("business/muse/MUSE_NEXT_PROMPT.md", "MUSE_NEXT_PROMPT.md")
+    # Experimento LA de 14 días (D-025): plan, anuncios, calendario, CSVs y sus creativos
+    for f in sorted((ROOT / "business/campaigns/la-14d").iterdir()):
+        if f.is_file():
+            copy(f"business/campaigns/la-14d/{f.name}", f"09_EXPERIMENTO_LA14/{f.name}")
+    for f in sorted((ROOT / "content/video").glob("LA14-*.mp4")):
+        copy(f"content/video/{f.name}", f"assets/videos/{f.name}")
+    for f in sorted((ROOT / "content/ads").glob("LA14-*.png")):
+        copy(f"content/ads/{f.name}", f"assets/images/{f.name}")
+    # Arte final aprobado (Art Packs 1.0–4.0): personaje, logotipo, íconos de mundos y vocabulario
+    for f in sorted((ROOT / "content/art/final").rglob("*.png")):
+        rel = f.relative_to(ROOT / "content/art").as_posix()
+        copy(f"content/art/{rel}", f"assets/art/{rel}")
     copy("business/muse/reports/2026-12-17_revision_claude_code.md", "07_REVISION_T1.md")
     copy("business/muse/input/2026-12-17_respuesta_a_muse.md", "08_RESPUESTA_A_MUSE.md")
     copy("apps/landing/assets/fonts/OFL-Baloo2.txt", "assets/fonts/OFL-Baloo2.txt")

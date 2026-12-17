@@ -17,10 +17,20 @@ for (const lang of ['es', 'en']) {
   }
 }
 specs.push({ id: 'B2-colores-es-1080x1080', layout: 'houses', h: 'Sus primeras palabras, jugando.', l: 'Colores, números y primeras palabras en español con Milo el ajolote. Sin anuncios.', ...T.es, ...SQ });
+// Experimento LA de 14 días (D-025): 3 imágenes 4:5 bilingües, una por ángulo. Precio y mundos salen del catálogo.
+const CAT = JSON.parse(fs.readFileSync(path.join(ROOT, 'business/catalog/catalog.json'), 'utf8'));
+const PRICE = 'US$' + CAT.price_tiers.single.USD;
+const P45 = { w: 1080, hh: 1350 };
+specs.push({ id: 'LA14-A-static-1080x1350', layout: 'la14_roots', es: 'Un pedacito de México<br>para jugar.', en: 'A little piece of Mexico to play with.', ...P45 });
+specs.push({ id: 'LA14-B-static-1080x1350', layout: 'la14_spanish', es: 'Primeras palabras<br>en español, jugando.', en: 'First Spanish words, through play.',
+  words: [['nopal', 'el nopal', 'prickly pear'], ['piramide', 'la pirámide', 'the pyramid'], ['pinata', 'la piñata', 'the piñata'],
+          ['sol', 'el sol', 'the sun'], ['mariposa', 'la mariposa', 'the butterfly'], ['taco', 'el taco', 'the taco']], ...P45 });
+specs.push({ id: 'LA14-C-static-1080x1350', layout: 'la14_nofee', es: 'Sin mensualidades.<br>13 mundos planeados.', en: 'No monthly fees. 13 worlds planned.',
+  worlds: CAT.worlds, price: PRICE, ...P45 });
 const og = { id: 'og', layout: 'og', h: EXP.roots.es.headline, l: 'Concepto en desarrollo · un mundo gratis, sin anuncios · aventuras de pago único', ...T.es, w: 1200, hh: 630 };
 (async () => {
   const b = await chromium.launch();
-  const p = await b.newPage({ viewport: { width: 1200, height: 1200 } });
+  const p = await b.newPage({ viewport: { width: 1200, height: 1400 } });
   p.on('request', (r) => { if (!r.url().startsWith('file://')) throw new Error('externa: ' + r.url()); });
   await p.goto('file://' + path.join(__dirname, 'stills.html'));
   await p.evaluate(() => document.fonts.ready);

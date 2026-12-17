@@ -449,6 +449,8 @@
     document.getElementById("msg").value = msg;
     document.getElementById("offer").value = offer;
     document.getElementById("utm_campaign").value = (params.get("utm_campaign") || "").slice(0, 80);
+    // utm_content = id del anuncio (p. ej. LA14-A-reel): atribución por creativo, sin datos de la persona
+    document.getElementById("utm_content").value = (params.get("utm_content") || "").slice(0, 80);
   }
   setHidden();
 
@@ -494,6 +496,7 @@
       msg: msg,
       offer: offer,
       utm_campaign: document.getElementById("utm_campaign").value,
+      utm_content: document.getElementById("utm_content").value,
       lang: lang
     };
     var hp = form.querySelector("input[name=bot-field]");

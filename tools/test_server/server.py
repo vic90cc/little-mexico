@@ -42,7 +42,7 @@ PAY_PREFS = {"singles", "bundle", "subscription", "unsure"}
 MAX_WORLDS = 3
 CONSENT_VERSION = "aviso-borrador-2026-12-17"
 
-ALLOWED_LEAD_KEYS = {"email", "interest", "worlds", "pay_pref", "adult", "privacy", "news", "msg", "offer", "utm_campaign", "lang"}
+ALLOWED_LEAD_KEYS = {"email", "interest", "worlds", "pay_pref", "adult", "privacy", "news", "msg", "offer", "utm_campaign", "utm_content", "lang"}
 EMAIL_RE = re.compile(r"^[^\s@]{1,64}@([A-Za-z0-9-]+\.)+[A-Za-z]{2,}$")
 TEST_DOMAIN_RE = re.compile(r"@(?:[A-Za-z0-9-]+\.)*(example\.(com|org|net)|[A-Za-z0-9-]+\.(test|example))$", re.I)
 UTM_RE = re.compile(r"^[A-Za-z0-9_-]{0,80}$")
@@ -119,11 +119,14 @@ def validate_lead(data) -> tuple[dict | None, str | None]:
     utm = str(data.get("utm_campaign", ""))
     if not UTM_RE.match(utm):
         return None, "utm_campaign inválido"
+    utm_content = str(data.get("utm_content", ""))
+    if not UTM_RE.match(utm_content):
+        return None, "utm_content inválido"
     if data.get("lang", "es") not in ("es", "en"):
         return None, "idioma inválido"
     return {"email": email, "interest": data["interest"], "worlds": worlds, "pay_pref": data.get("pay_pref", "unsure"),
             "news": data.get("news", False), "msg": data["msg"], "offer": data.get("offer", "none"),
-            "utm_campaign": utm, "lang": data.get("lang", "es")}, None
+            "utm_campaign": utm, "utm_content": utm_content, "lang": data.get("lang", "es")}, None
 
 
 def make_handler(store: Store, reservation_url: str, quiet: bool = False):

@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Actualizado:** 2026-12-17 (Art Pack 2.0 integrado; arte web ligero ART-6; ver SESSION_CHECKPOINT.md) · **Fase:** 0 (validación comercial) · **Gate:** pendiente. Sin pagos ni datos reales, **no hay validación**.
+**Actualizado:** 2026-12-17 (experimento LA14 listo para aprobar, D-025; Art Packs 3.0 y 4.0 integrados, D-026; ver SESSION_CHECKPOINT.md) · **Fase:** 0 (validación comercial) · **Gate:** pendiente. Sin pagos ni datos reales, **no hay validación**.
 
 **Aprobado por el fundador:** ciudad piloto LA (D-003), formulario y reserva en modo prueba (D-010) y el **cambio a compras únicas por mundo y paquetes** (D-011, que reemplaza los precios de suscripción de D-009). Los precios v2 son hipótesis.
 
@@ -21,6 +21,8 @@
 | **Arquitectura de recursos para el Art Pack externo** (45 slots por asset_id, importador con validación, especificación para ChatGPT) | ✅ implementado y probado |
 | **Art Pack 1.0 integrado (parcial):** Milo oficial (aprobado por el fundador), favicon, 4 pantallas de concepto, íconos de *Mi pueblito mágico* y *La cocina de la abuela* | ✅ validado (0 errores), integrado, con landing, anuncios, 4 videos y lotería regenerados; ⏳ faltan 27 slots requeridos (placeholders) y la revisión cultural (A6) | `content/art/final/`, `docs/evidence/art-pack-v1/` | `content/art/asset_manifest.json`, `tools/art/assets.py`, `docs/ART_PACK_SPEC.md` (D-022) |
 | **Art Pack 2.0 integrado:** las 16 ilustraciones de la lotería; vocabulario D-023 (nopal, pirámide, flor = dalia, casa colonial; cempasúchil reservado para Día de Muertos) | ✅ validado (0 errores) e integrado; lotería, landing, anuncios y 4 videos regenerados. Faltan 11 íconos de mundo y la revisión cultural de 8 ilustraciones | `docs/evidence/art-pack-v2/` |
+| **Experimento LA14 (D-025):** 3 ángulos (Raíces, Español, Pago único), 6 anuncios bilingües, 3 Reels de 15 s, 14 días orgánicos, segmentación solo de adultos, $516 MXN + IVA ≈ $599, reglas de paro y de ganador, embudo hasta la reserva (A5) | ✅ preparado y validado por `tools/campaign/build_campaign.py` + 20 pruebas; las 6 URL probadas E2E en ES/EN con `utm_content`; ⛔ publicación y gasto (A1–A3) | `business/campaigns/la-14d/`, `docs/evidence/la14/` |
+| **Art Packs 3.0 y 4.0 (D-026):** 11 íconos de mundo y logotipo horizontal | ✅ los 35 slots requeridos son finales; el logotipo aparece en la landing, los anuncios y los videos; ⏳ `brand.app_icon` rechazado (1575 KB > 1500 KB) | `docs/evidence/art-pack-v3-v4/` |
 | **Arte web ligero (ART-6, D-024):** la landing sirve variantes WebP generadas al sincronizar | ✅ arte descargado 7534 → 825 KB; carga inicial 1952 → 114 KB; sin pérdida visible; presupuesto vigilado por pruebas | `docs/evidence/art-6-web-variants/` |
 | Respuesta de Muse revisada; T1 final propuesto (D-019). Etsy fuera de alcance (D-020) | ✅ revisión; ⛔ A3 | `business/muse/reports/`, videos `A2-roots-en.mp4` y `B2-words-en.mp4` |
 | Formulario y reserva en modo prueba local | ✅ local; ⛔ «live» (A1, A2, A5) | `tools/test_server/`, docs/TEST_MODE.md |
@@ -40,11 +42,12 @@ Salidas completas: `docs/evidence/test-runs/2026-12-17/` (índice en su README.m
 
 | Comando | Resultado |
 |---|---|
-| `python3 -m pytest -v tests/python` | **128 passed**. Corrida tras ART-6: `docs/evidence/art-6-web-variants/check.txt` |
-| `node --test tests/landing/*.test.js` | **37 pass, 0 fail**: 15 demo + 4 modo prueba + 9 modo live/Netlify + 5 tienda parental + **4 Art Pack** (arte final, vocabulario final y «Concepto ilustrado» visibles en ES/EN, móvil y escritorio) |
+| `bash scripts/check.sh` (tras LA14) | exit 0: **pytest 149 passed**, **E2E 49/49**, `dart analyze` sin hallazgos, **dart 35 passed**. Salida: `docs/evidence/la14/check_2026-12-17.log` |
+| `python3 -m pytest -v tests/python` | **149 passed** (+20 de campaña, +1 de `utm_content`) |
+| `node --test tests/landing/*.test.js` | **49 pass, 0 fail** (+12: las 6 URL de LA14 en es-MX y en-US). Antes, 37: 15 demo + 4 modo prueba + 9 modo live/Netlify + 5 tienda parental + **4 Art Pack** (arte final, vocabulario final y «Concepto ilustrado» visibles en ES/EN, móvil y escritorio) |
 | `dart analyze` + `dart test` (`packages/little_commerce`) | **No issues; 35 passed** |
 | `python3 tools/deploy/build_netlify.py` | Se niega con `deploy/site.config.json` vacío (esperado); `--preview` arma la carpeta con franja «NO PUBLICAR» |
-| `python3 tools/muse/build_kit.py` | Kit de 50 archivos; validado por `test_muse_kit.py` |
+| `python3 tools/muse/build_kit.py` | Kit de 105 archivos (incluye `09_EXPERIMENTO_LA14/`, Reels, estáticos 4:5 y arte final); validado por `test_muse_kit.py` |
 
 **Capturas:** `docs/evidence/landing/` (generadas por las pruebas) y `docs/entrega/capturas/` (12 capturas de entrega: secciones ES/EN, escritorio y móvil).
 

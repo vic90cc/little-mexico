@@ -166,3 +166,19 @@ Formato: ID · fecha · decisión · alternativas · razón · evidencia · apro
   - para generar variantes nuevas hace falta ffmpeg; si no está, se reutilizan las versionadas.
 - **Compatibilidad:** WebP funciona en Safari 14+, Chrome y Firefox. No hay fallback a PNG para navegadores anteriores a 2020.
 - **Sin cambios:** el arte original, los anuncios, los videos, la lotería, el catálogo, los precios y las compras.
+
+## D-025 · 2026-12-17 · Experimento LA14: 3 ángulos, 14 días, ≤ $600 MXN con IVA
+- **Decisión (pedida por el fundador; publicación y gasto pendientes de A1–A3):** la primera tanda pagada pasa de 2 ángulos en inglés (D-019) a **3 ángulos bilingües**: A Raíces (`roots`), B Español (`spanish`) y C Pago único (`nofee`). Son 6 anuncios, 3 Reels de 15 s y 14 días orgánicos.
+- **Presupuesto:** $172 MXN *lifetime* por conjunto (ABO), días 3–9. Total $516 MXN, ≈ $599 con un IVA del 16 % (VERIFICAR). Sustituye el reparto de $300 + $300 de D-019. El tope de $600 MXN no cambia.
+- **Público:** adultos de 25–49 años, LA ciudad + 25 mi, categorías de padres (VERIFICAR). Mismo público en todos los conjuntos y nunca segmentación étnica.
+- **Reglas de paro adaptadas al tamaño:** $50 sin clics; CTR < 0.4 % tras 800 impresiones; CPC > US$1.50 tras $100.
+- **Regla de ganador:** CTR ≥ 1.5× el del segundo, con ≥ 15 clics.
+- **Medición:** el formulario agrega `utm_content` (id del anuncio).
+- **Fuente única:** `business/campaigns/la-14d/campaign.json`. `tools/campaign/build_campaign.py` la valida: aviso «en desarrollo», sin testimonios ni urgencia, precios del catálogo marcados como experimentales y sin Etsy.
+- **Sin cambios:** catálogo, precios, compras y landing (salvo `utm_content`).
+
+## D-026 · 2026-12-17 · Art Pack 3.0 (íconos de mundo) y 4.0 (logotipo)
+- **3.0:** se integraron los 11 íconos de mundo pendientes. Los **35 slots requeridos ya son arte final**.
+- **4.0:** se integró `brand.logo.horizontal`, que ahora aparece en el encabezado de la landing, los anuncios y los videos.
+- **`brand.app_icon` rechazado:** pesa 1575 KB y el máximo de la especificación es 1500 KB. La recompresión sin pérdida no lo bajó del límite y el límite **no se relajó**. Hay que pedir a ChatGPT una versión que cumpla. Es opcional en la fase 0.
+- **Paquetes v1_4 y v2 reenviados:** idénticos a los ya integrados; no se hizo nada.

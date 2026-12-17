@@ -42,11 +42,11 @@ T1 no alcanza para los cinco: se sugiere C en T1 (dos creativos) y A/B en T2. Lo
 
 | Tramo | Monto | Condición para liberarlo |
 |---|---|---|
-| T1 EUA | US$ equivalente a $600 MXN (≈ US$33 a 18 MXN/USD, HIPÓTESIS) | Aprobación explícita + checklist de CAMPAIGN_PLAN.md completo |
+| T1 EUA = **LA14** (D-025) | $516 MXN + IVA ≈ $599 MXN, 3 ángulos × $172 | Aprobación explícita + checklist de `campaigns/la-14d/PLAN.md` §9 |
 | T2 EUA | hasta $900 MXN | Después de T1, en la variante con mejor CPL **y** con al menos 1 señal de pago o reserva, 10 leads, o CTR ≥ 1 % con costo por correo ≤ $60 MXN (criterio de Muse, D-019) |
 | MX | hasta $500 MXN | Solo con aprobación y si T1 dejó dudas interpretables |
 
-**Pausa automática (manual por ahora):** detener un creativo si (a) el gasto llega al 90% del tramo, (b) se gastan $100 MXN sin clics en el enlace, (c) el CTR es < 0.5% después de 2,000 impresiones, (d) el CPC > US$1.50 después de $150 MXN gastados, o (e) recibe un reporte de contenido engañoso. Las «visitas» se miden con los clics en el enlace de Meta: el sitio no tiene píxel ni analítica (D-019).
+**Para LA14 aplican las reglas adaptadas de `campaigns/la-14d/PLAN.md` §6.** Reglas generales para los tramos siguientes. **Pausa automática (manual por ahora):** detener un creativo si (a) el gasto llega al 90% del tramo, (b) se gastan $100 MXN sin clics en el enlace, (c) el CTR es < 0.5% después de 2,000 impresiones, (d) el CPC > US$1.50 después de $150 MXN gastados, o (e) recibe un reporte de contenido engañoso. Las «visitas» se miden con los clics en el enlace de Meta: el sitio no tiene píxel ni analítica (D-019).
 
 ## 4. Gates (brief §6)
 
@@ -79,7 +79,7 @@ T1 no alcanza para los cinco: se sugiere C en T1 (dos creativos) y A/B en T2. Lo
 |---|---|---|---|
 | A1 | Publicar la landing en **Netlify** (gratis) y, opcional, dominio en Cloudflare Registrar | Publicación; dominio .com ≈ US$10–11/año (ESTIMACIÓN; Cloudflare cobra al costo) | 🟡 Listo para publicar: `tools/deploy/build_netlify.py` + docs/LAUNCH_GUIDE.md; falta tu decisión |
 | A2 | Activar el registro real con **Netlify Forms** y aprobar el aviso de privacidad (responsable y correo de contacto) | Captación de datos de adultos | 🟡 Modo «live» implementado y probado (7 E2E con un servidor que imita a Netlify); falta tu decisión y tus datos de responsable |
-| A3 | Crear o usar una cuenta de Meta Ads y su método de pago; aprobar los creativos y el T1 | Gasto ≤ $600 MXN | Pendiente · creativos listos: 2 videos + 7 imágenes (`content/`), kit para Muse en `dist/MUSE_CAMPAIGN_KIT.zip` |
+| A3 | Crear o usar una cuenta de Meta Ads y su método de pago; aprobar los creativos y el T1 | Gasto ≤ $600 MXN | Pendiente · creativos LA14 listos: 6 anuncios, 3 Reels, 14 días orgánicos (`business/campaigns/la-14d/`), kit para Muse en `dist/MUSE_CAMPAIGN_KIT.zip` |
 | A4 | Liberar T2 y MX | Gasto ≤ $1,400 MXN | Pendiente, condicionado |
 | A5 | Elegir procesador y activar la reserva de US$5 en modo **real** después de probarla en modo test | Cobro real a terceros | 🟡 Simulación local lista; siguiente paso: Payment Link de Stripe en modo test (tu cuenta) |
 | A6 | Publicar la lotería (después de la revisión cultural) | Publicación | Pendiente |

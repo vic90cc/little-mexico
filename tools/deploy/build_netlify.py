@@ -23,7 +23,7 @@ EMAIL_RE = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]{2,}$")
 PREVIEW = {"controller": "EJEMPLO — nombre del responsable", "contact_email": "contacto@example.com",
            "site_url": "https://ejemplo.netlify.app"}
 # Campos que Netlify debe conocer (formulario estático oculto). Deben coincidir con lo que envía app.js.
-FIELDS = ["email", "interest", "worlds", "pay_pref", "adult", "privacy", "news", "msg", "offer", "utm_campaign", "lang", "privacy_version"]
+FIELDS = ["email", "interest", "worlds", "pay_pref", "adult", "privacy", "news", "msg", "offer", "utm_campaign", "utm_content", "lang", "privacy_version"]
 CSP = ("default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; "
        "connect-src 'self'; form-action 'self'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'")
 

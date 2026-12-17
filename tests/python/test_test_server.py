@@ -61,7 +61,7 @@ def test_lead_created_with_consent_version_and_no_extra_data(srv):
     assert rec["env"] == "test" and rec["confirmed"] is False
     assert rec["consent_version"].startswith("aviso-")
     assert set(rec) == {"id", "env", "email", "interest", "worlds", "pay_pref", "news", "msg", "offer", "utm_campaign",
-                        "lang", "consent_version", "created_at", "confirmed", "token"}
+                        "utm_content", "lang", "consent_version", "created_at", "confirmed", "token"}
     assert rec["worlds"] == ["mexican_kitchen", "xochimilco"]
 
 
@@ -88,6 +88,7 @@ def test_duplicate_is_idempotent(srv):
     ({"worlds": ["xochimilco", "maya_jungle", "little_market", "monarch_forest"]}, 400),  # máximo 3
     ({"worlds": "xochimilco"}, 400),
     ({"utm_campaign": "<script>"}, 400),
+    ({"utm_content": "<script>"}, 400),
     ({"child_name": "x"}, 400),                          # campos fuera de lista blanca
     ({"child_age": 3}, 400),
 ])

@@ -2,6 +2,9 @@
 
 **Estado:** borrador para aprobación. **Nada está configurado ni publicado.** Todo el texto habla en futuro y lleva la etiqueta «concepto/prototipo», como pide el brief (§7).
 
+
+> **Vigente (D-025): experimento LA14** → [`campaigns/la-14d/PLAN.md`](campaigns/la-14d/PLAN.md). Sustituye el T1 de D-019 descrito abajo, que se conserva como historial.
+
 ## 1. Configuración común
 
 - **Plataforma:** Meta (Facebook e Instagram, Reels y Feed). Shorts queda opcional y fuera del T1.

@@ -5,6 +5,7 @@ cd "$(dirname "$0")/.."
 python3 tools/art/assets.py check
 python3 tools/landing/build_catalog_js.py
 git diff --quiet -- apps/landing/catalog.js 2>/dev/null || echo "AVISO: catalog.js cambió; revisa y haz commit"
+python3 tools/campaign/build_campaign.py --check   # experimento LA de 14 días (D-025)
 python3 -m pytest -q tests/python
 node --test tests/landing/*.test.js
 python3 business/analytics/analyze.py

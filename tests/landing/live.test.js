@@ -11,7 +11,7 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '../..');
 const OUT = path.join(ROOT, 'dist/netlify-test');  // nunca la carpeta que se publica
 const EVIDENCE = path.join(ROOT, 'docs/evidence/live');
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.ttf': 'font/ttf', '.pdf': 'application/pdf', '.png': 'image/png', '.txt': 'text/plain' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.ttf': 'font/ttf', '.pdf': 'application/pdf', '.png': 'image/png', '.txt': 'text/plain', '.webp': 'image/webp' };
 let browser, server, base, posts = [], configOverride = null;
 
 before(async () => {
@@ -53,7 +53,7 @@ test('build: formulario estático para Netlify con todos los campos que envía a
   const form = html.match(/<form name="beta-padres" data-netlify="true" netlify-honeypot="bot-field" hidden>([\s\S]*?)<\/form>/);
   assert.ok(form, 'formulario estático');
   const names = [...form[1].matchAll(/name="([^"]+)"/g)].map((m) => m[1]);
-  for (const f of ['bot-field', 'email', 'interest', 'worlds', 'pay_pref', 'adult', 'privacy', 'news', 'msg', 'offer', 'utm_campaign', 'lang', 'privacy_version']) assert.ok(names.includes(f), f);
+  for (const f of ['bot-field', 'email', 'interest', 'worlds', 'pay_pref', 'adult', 'privacy', 'news', 'msg', 'offer', 'utm_campaign', 'utm_content', 'lang', 'privacy_version']) assert.ok(names.includes(f), f);
   assert.match(html, /connect-src 'self'/);
   assert.match(html, /<meta property="og:image" content="https:\/\/little-mexico-test\.example\.com\/assets\/og\.png">/);
   assert.ok(fs.existsSync(path.join(OUT, 'assets/og.png')));
@@ -124,7 +124,7 @@ for (const [cid, msg, camp] of T1_FINAL) {
     await page.waitForSelector('#success:not([hidden])');
     const p = Object.fromEntries(new URLSearchParams(posts[0].body));
     assert.equal(p.msg, msg); assert.equal(p.offer, 'single'); assert.equal(p.lang, 'en');
-    assert.equal(p.utm_campaign, camp);
+    assert.equal(p.utm_campaign, camp); assert.equal(p.utm_content, cid);
     assert.deepEqual(external, []); assert.deepEqual(errors, []);
     await ctx.close();
   });
@@ -186,3 +186,46 @@ test('live: evidencia visual en móvil y escritorio, sin desbordamiento', async 
     await ctx.close();
   }
 });
+
+// Experimento LA de 14 días (D-025): cada URL de campaign.json lleva a su mensaje, en el idioma del navegador,
+// con US$4.99 destacado, aviso «en desarrollo» y atribución por anuncio (utm_campaign + utm_content).
+const CAMPAIGN = JSON.parse(fs.readFileSync(path.join(ROOT, 'business/campaigns/la-14d/campaign.json'), 'utf8'));
+const EXPM = JSON.parse(fs.readFileSync(path.join(ROOT, 'business/experiments/experiments.json'), 'utf8')).messages;
+const URLS = Object.fromEntries(fs.readFileSync(path.join(ROOT, 'business/campaigns/la-14d/urls.csv'), 'utf8')
+  .trim().split('\n').slice(1).map((l) => l.split(',')).map(([, id, url]) => [id, url]));
+for (const ad of CAMPAIGN.ads) {
+  for (const [locale, lang] of [['es-MX', 'es'], ['en-US', 'en']]) {
+    test(`campaña LA14: ${ad.id} (${locale}) → mensaje del ángulo ${ad.angle}, US$4.99, «en desarrollo» y atribución`, async () => {
+      posts = [];
+      const url = URLS[ad.id];
+      assert.ok(url && url.startsWith('https://{DOMINIO}/?'), 'URL generada por build_campaign.py');
+      assert.doesNotMatch(url, /[?&]lang=/, 'el idioma lo decide el navegador');
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale });
+      const page = await ctx.newPage();
+      const external = [];
+      page.on('request', (r) => { if (!r.url().startsWith(base) && !r.url().startsWith('data:')) external.push(r.url()); });
+      await page.goto(base + '/' + url.slice('https://{DOMINIO}/'.length));
+      await page.waitForLoadState('load');
+      const msg = CAMPAIGN.angles[ad.angle].msg;
+      assert.match(await page.getAttribute('html', 'lang'), new RegExp('^' + lang));
+      assert.equal((await page.textContent('[data-msg=headline]')).trim(), EXPM[msg][lang].headline);
+      const featured = page.locator('#plans .plan.featured');
+      assert.equal(await featured.getAttribute('data-tier'), 'single');
+      assert.match(await featured.textContent(), /\$4\.99/);
+      assert.match(await page.textContent('body'), lang === 'es' ? /en desarrollo/i : /in development/i);
+      await page.fill('#email', 'familia@example.com');
+      await page.check('input[name=interest][value=both]');
+      await page.check('input[name=worlds][value=mexican_kitchen]');
+      await page.check('input[name=pay_pref][value=singles]');
+      await page.check('#adult'); await page.check('#privacy');
+      await page.click('#submit');
+      await page.waitForSelector('#success:not([hidden])');
+      const p = Object.fromEntries(new URLSearchParams(posts[0].body));
+      assert.equal(p.msg, msg); assert.equal(p.offer, 'single'); assert.equal(p.lang, lang);
+      assert.equal(p.utm_campaign, CAMPAIGN.angles[ad.angle].utm_campaign);
+      assert.equal(p.utm_content, ad.id);
+      assert.deepEqual(external, []);
+      await ctx.close();
+    });
+  }
+}

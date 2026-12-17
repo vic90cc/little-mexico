@@ -15,16 +15,21 @@ html,body{margin:0;background:#FFF4DC;font-family:Nunito,sans-serif;color:#3A254
 .words{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .w{background:#fff;border-radius:28px;text-align:center;padding:18px 8px;box-shadow:0 8px 24px #d9774522}.w img{width:120px}.w b{display:block;font:800 40px Baloo;color:#E83E8C}.w span{font-size:24px;color:#2589BD;font-weight:700}
 .worlds{display:flex;gap:16px;flex-wrap:nowrap;justify-content:center}.world{width:140px;height:140px;border-radius:30px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px #d9774522;position:relative}.world img{width:96px}
-.world.free{outline:6px solid #38A169}.free-tag{position:absolute;bottom:-14px;background:#38A169;color:#fff;font:800 20px Baloo;padding:2px 12px;border-radius:20px}
+.world.free{outline:6px solid #38A169}.free-tag{white-space:nowrap;position:absolute;bottom:-14px;background:#38A169;color:#fff;font:800 20px Baloo;padding:2px 12px;border-radius:20px}
 .glow{position:absolute;border-radius:50%;background:radial-gradient(circle,#FFB52E 0,#FFB52E99 45%,#FFF4DC00 70%)}
 .mock{border-radius:24px;box-shadow:0 12px 30px #3a254022}
+.logo{height:76px;display:block}
+.en{font:700 40px/1.2 Nunito;color:#2589BD;margin:10px 0 0}
+.bil{position:absolute;left:60px;right:60px;top:150px}
+.dev{position:absolute;left:60px;right:60px;bottom:140px;text-align:center;font:700 28px/1.35 Nunito;color:#5b4560;background:#fff;border-radius:22px;padding:12px 16px;box-shadow:0 8px 24px #d9774522}
+.wg{display:flex;flex-wrap:wrap;justify-content:center;gap:22px 18px}.wg .world{width:150px;height:150px}.wg .world img{width:128px}
 </style></head><body><div id="c"></div>
 <script src="../../content/art/asset_paths.js"></script>
 <script>
 // Arte por asset_id (D-022): content/art/asset_manifest.json → asset_paths.js
 const R=(id)=>{const p=window.ASSET_PATHS[id];if(!p)throw new Error('asset_id sin archivo: '+id);return '../../'+p};
 const pic=()=>`<div class="picado">${Array.from({length:12},(_,i)=>`<i style="background:${['#E83E8C','#FFB52E','#19B5B0','#7954B3','#38A169'][i%5]}"></i>`).join('')}</div>`;
-const brand=()=>`<div class="brand"><img src="${R('character.milo.main')}" alt="">Little <b>México</b></div>`;
+const brand=()=>`<img class="logo" src="${R('brand.logo.horizontal')}" alt="Little México">`;  // logotipo aprobado (Art Pack 4.0)
 const LAYOUTS={
  roots:(s)=>`${pic()}<div class="tag">${s.tag}</div>
    <div style="position:absolute;left:60px;right:60px;top:150px"><p class="h">${s.h}</p><p class="l">${s.l}</p></div>
@@ -47,6 +52,24 @@ const LAYOUTS={
    <div style="position:absolute;left:60px;top:130px;width:700px"><p class="h" style="font-size:64px">${s.h}</p><p class="l" style="font-size:30px">${s.l}</p></div>
    <div class="foot">${brand()}<span class="note">${s.note}</span></div>`,
 };
+const DEV=`<b>App en desarrollo · aún no disponible</b><br>In development · not available yet`;
+Object.assign(LAYOUTS,{
+ // Experimento LA de 14 días (D-025): 1080×1350, bilingüe ES/EN, un ángulo por imagen
+ la14_roots:(s)=>`${pic()}<div class="tag">CONCEPTO · CONCEPT</div>
+   <div class="bil"><p class="h">${s.es}</p><p class="en">${s.en}</p></div>
+   <img class="mock" src="${R('screen.map')}" style="position:absolute;left:120px;width:840px;top:410px">
+   <div class="worlds" style="position:absolute;left:60px;right:60px;top:920px">${['day_of_the_dead','grandparents_games','magical_posadas'].map(x=>`<div class="world"><img src="${R('world.'+x+'.icon')}" alt=""></div>`).join('')}</div>
+   <div class="dev">${DEV}</div><div class="foot">${brand()}</div>`,
+ la14_spanish:(s)=>`${pic()}<div class="tag">CONCEPTO · CONCEPT</div>
+   <div class="bil"><p class="h">${s.es}</p><p class="en">${s.en}</p></div>
+   <div class="words" style="position:absolute;left:60px;right:60px;top:480px">${s.words.map(([id,es,en])=>`<div class="w"><img src="${R('vocab.'+id)}" alt=""><b>${es}</b><span>${en}</span></div>`).join('')}</div>
+   <div class="dev">${DEV}</div><div class="foot">${brand()}</div>`,
+ la14_nofee:(s)=>`${pic()}<div class="tag">CONCEPTO · CONCEPT</div>
+   <div class="bil"><p class="h">${s.es}</p><p class="en">${s.en}</p></div>
+   <div class="wg" style="position:absolute;left:60px;right:60px;top:400px">${s.worlds.map(w=>`<div class="world ${w.tier==='free'?'free':''}"><img src="${R(w.art_id)}" alt="">${w.tier==='free'?'<span class="free-tag">GRATIS · FREE</span>':''}</div>`).join('')}</div>
+   <div style="position:absolute;left:60px;right:60px;top:930px;text-align:center;font:800 44px/1.2 Baloo">1 mundo gratis · los demás ${s.price} c/u<br>pago único · sin anuncios<br><span style="font:700 32px Nunito;color:#2589BD">1 free world · others ${s.price} each, one-time · no ads</span></div>
+   <div class="dev"><b>App en desarrollo · precios experimentales · nada a la venta aún</b><br>In development · experimental prices · nothing for sale yet</div><div class="foot">${brand()}</div>`,
+});
 window.draw=(s)=>{const c=document.getElementById('c');c.style.width=s.w+'px';c.style.height=s.hh+'px';c.innerHTML=LAYOUTS[s.layout](s);
   return Promise.all([...c.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));};
 </script></body></html>

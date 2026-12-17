@@ -24,11 +24,23 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#FFF4DC
 .word{font:800 200px Baloo;color:#E83E8C;text-align:center}
 .trans{font:700 80px Nunito;color:#2589BD;text-align:center}
 .wimg{display:block;margin:0 auto;width:520px}
+.brandlogo{display:block;margin:0 auto;width:880px}
+.en{font:700 54px Nunito;color:#2589BD;text-align:center;line-height:1.2}
+.grid{position:absolute;display:grid;gap:26px;justify-content:center}
+.cell{width:200px;height:200px;border-radius:44px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px #d9774533;position:relative}
+.cell img{width:170px}
+.cell.free{outline:10px solid #38A169}
+.freetag{position:absolute;bottom:-24px;background:#38A169;color:#fff;font:800 26px Baloo;padding:2px 14px;border-radius:24px;white-space:nowrap}
+.flexgrid{position:absolute;left:100px;right:100px;display:flex;flex-wrap:wrap;justify-content:center;gap:34px 26px}
+.price{position:absolute;left:90px;right:90px;background:#fff;border-radius:48px;padding:50px 40px;box-shadow:0 30px 80px #d9774533;text-align:center}
+.price b{font:800 92px Baloo;color:#E83E8C}
+.fine{font:600 38px Nunito;color:#5b4560;text-align:center}
 </style></head><body>
 <div class="picado" id="picado"></div>
 <div class="tag" id="tag">CONCEPTO</div>
 <div id="root"></div>
 <script src="../../content/art/asset_paths.js"></script>
+<script src="../../apps/landing/catalog.js"></script>
 <script>
 const COLORS=['#E83E8C','#FFB52E','#19B5B0','#7954B3','#38A169'];
 document.getElementById('picado').innerHTML=Array.from({length:14},(_,i)=>`<i style="background:${COLORS[i%5]}"></i>`).join('');
@@ -39,6 +51,17 @@ const clamp=(x)=>Math.max(0,Math.min(1,x));
 // fade window: visible between a and b with 0.35s fades
 const win=(t,a,b,f=.35)=>clamp(Math.min((t-a)/f,(b-t)/f));
 const pop=(t,a)=>{const k=clamp((t-a)/.45);return k<=0?0:1+Math.sin(k*Math.PI)*.18*(1-k)+ (k<1? (k-1)*0.0:0)};
+
+// Catálogo (fuente única de precios y mundos) y vocabulario de la lotería
+const WORLDS=window.CATALOG.worlds;
+const PRICE='US$'+window.CATALOG.price_tiers.single.USD;
+const VOCAB={nopal:{es:'el nopal',en:'the prickly pear cactus'},piramide:{es:'la pirámide',en:'the pyramid'},pinata:{es:'la piñata',en:'the piñata'}};
+const END_CARD=(a)=>({a,b:15.5,html:`<div style="position:absolute;top:470px;left:0;right:0;text-align:center">
+       <img class="brandlogo" src="${R('brand.logo.horizontal')}" alt="Little México">
+       <div class="sub" style="margin:46px 70px 10px;font-size:50px"><b>App en desarrollo</b> · aún no disponible</div>
+       <div class="en" style="font-size:44px;margin:0 70px 60px">In development · not available yet</div>
+       <div class="pill">Únete a la beta · Join the beta</div>
+       <div class="sub" style="margin-top:50px;font-size:38px">Para mamás, papás y tutores<br>For parents and caregivers</div></div>`});
 
 const ADS={
  'A1-plaza-es':{dur:15,lang:'es',tag:'CONCEPTO',scenes:[
@@ -55,7 +78,7 @@ const ADS={
      <div class="c big" style="top:1420px;font-size:80px">Explora, juega y<br>colecciona estampas</div>`,
    anim:(t,el)=>{[0,1,2].forEach(i=>{const s=pop(t,9.4+i*.9);el.querySelector('#s'+i).style.transform=`scale(${s})`})}},
   {a:12.85,b:15.5,html:`<div style="position:absolute;top:560px;left:0;right:0;text-align:center">
-       <div class="logo"><img src="${R('character.milo.main')}" style="width:170px">Little <b>México</b></div>
+       <img class="brandlogo" src="${R('brand.logo.horizontal')}" alt="Little México">
        <div class="sub" style="margin:50px 80px 70px">Un mundo gratis · sin anuncios<br>Sin mensualidades obligatorias</div>
        <div class="pill">Únete a la beta para padres</div>
        <div class="sub" style="margin-top:60px;font-size:42px">Concepto en desarrollo · la app aún no existe</div></div>`}]},
@@ -73,7 +96,7 @@ const ADS={
      <div class="c sub" style="top:1000px;font-size:62px">Mexican culture inside</div>
      <img src="${R('screen.color_houses')}" style="position:absolute;left:140px;width:800px;top:1180px;border-radius:30px">`},
   {a:17.85,b:20.5,html:`<div style="position:absolute;top:560px;left:0;right:0;text-align:center">
-       <div class="logo"><img src="${R('character.milo.main')}" style="width:170px">Little <b>México</b></div>
+       <img class="brandlogo" src="${R('brand.logo.horizontal')}" alt="Little México">
        <div class="sub" style="margin:50px 80px 70px">One free world · no ads<br>Buy your favorite adventures once</div>
        <div class="pill">Join the parent beta</div>
        <div class="sub" style="margin-top:60px;font-size:42px">Concept in development · the app doesn't exist yet</div></div>`}]},
@@ -92,7 +115,7 @@ const ADS={
      <div class="c sub" style="top:900px;font-size:64px">for ages 3–5 · in Spanish & English</div>
      <img src="${R('screen.map')}" style="position:absolute;left:90px;width:900px;top:1120px;border-radius:30px">`},
   {a:11.85,b:15.5,html:`<div style="position:absolute;top:560px;left:0;right:0;text-align:center">
-       <div class="logo"><img src="${R('character.milo.main')}" style="width:170px">Little <b>México</b></div>
+       <img class="brandlogo" src="${R('brand.logo.horizontal')}" alt="Little México">
        <div class="sub" style="margin:50px 80px 70px">One free world · no ads<br>One-time modules · no subscription required</div>
        <div class="pill">Join the parent beta</div>
        <div class="sub" style="margin-top:60px;font-size:42px">Concept in development · the app doesn't exist yet</div></div>`}]},
@@ -106,10 +129,61 @@ const ADS={
      <div class="c sub" style="top:1330px;font-size:60px">First Spanish words,<br>through the games we grew up with</div>`,
    anim:(t,el)=>{el.querySelector('#milo').style.transform=`translateY(${-Math.abs(Math.sin((t-8)*3.2))*90}px)`}},
   {a:11.35,b:15.5,html:`<div style="position:absolute;top:560px;left:0;right:0;text-align:center">
-       <div class="logo"><img src="${R('character.milo.main')}" style="width:170px">Little <b>México</b></div>
+       <img class="brandlogo" src="${R('brand.logo.horizontal')}" alt="Little México">
        <div class="sub" style="margin:50px 80px 70px">Ages 3–5 · one free world · no ads<br>No subscription required</div>
        <div class="pill">Join the parent beta</div>
-       <div class="sub" style="margin-top:60px;font-size:42px">Concept in development · the app doesn't exist yet</div></div>`}]}
+       <div class="sub" style="margin-top:60px;font-size:42px">Concept in development · the app doesn't exist yet</div></div>`}]},
+
+ // ── Experimento LA de 14 días (D-025): 3 reels bilingües de 15 s, uno por ángulo ──
+ 'LA14-A-reel':{dur:15,lang:'es',tag:'CONCEPTO · CONCEPT',scenes:[
+  {a:0,b:3.65,html:`<div class="glow" style="left:240px;top:380px;width:600px;height:600px"></div>
+     <img id="milo" src="${R('character.milo.main')}" style="position:absolute;left:290px;top:400px;width:500px">
+     <div class="c big" style="top:1110px;font-size:92px">¿Tus peques crecen<br>lejos de México?</div>
+     <div class="c en" style="top:1360px">Raising little ones<br>far from Mexico?</div>`,
+   anim:(t,el)=>{el.querySelector('#milo').style.transform=`translateY(${(1-ease(t/0.8))*500}px) rotate(${Math.sin(t*6)*4}deg)`}},
+  {a:3.35,b:8.15,html:`<div class="grid" style="top:430px;left:0;right:0;grid-template-columns:repeat(3,260px)">
+       ${['day_of_the_dead','grandparents_games','magical_posadas'].map((w,i)=>`<div class="cell" id="t${i}" style="width:260px;height:260px"><img src="${R('world.'+w+'.icon')}" style="width:230px"></div>`).join('')}</div>
+     <div class="c big" style="top:860px;font-size:96px">Tradiciones<br>para jugar</div>
+     <div class="c en" style="top:1110px">Mexican traditions to play</div>
+     <div class="c sub" style="top:1260px;font-size:44px">Día de Muertos · Juegos de mis abuelitos · Posadas</div>`,
+   anim:(t,el)=>{[0,1,2].forEach(i=>{el.querySelector('#t'+i).style.transform=`scale(${pop(t,3.6+i*.5)})`})}},
+  {a:7.85,b:11.65,html:`<div style="position:absolute;left:0;top:330px;width:1080px;height:760px;overflow:hidden;border-radius:0 0 60px 60px">
+       <img id="map" src="${R('screen.map')}" style="position:absolute;height:760px;top:0"></div>
+     <div class="c big" style="top:1170px;font-size:84px">Un pueblito mágico<br>para explorar</div>
+     <div class="c en" style="top:1400px">A magical village to explore</div>`,
+   anim:(t,el)=>{const k=clamp((t-8)/3.6);el.querySelector('#map').style.left=`${-k*270}px`}},
+  END_CARD(11.35)]},
+ 'LA14-B-reel':{dur:15,lang:'es',tag:'CONCEPTO · CONCEPT',scenes:[
+  ...[['nopal',0,3.15],['piramide',2.85,5.65],['pinata',5.35,8.15]].map(([id,a,b])=>{const v=VOCAB[id];return {a,b,
+   html:`<div class="c big" style="top:250px;font-size:84px;color:#7954B3">¿Qué es esto?</div><div class="c en" style="top:350px;font-size:46px">What is this?</div>
+     <img class="wimg" id="w" src="${R('vocab.'+id)}" style="margin-top:450px"><div class="word" style="font-size:170px">${v.es}</div><div class="trans">${v.en}</div>`,
+   anim:(t,el)=>{el.querySelector('#w').style.transform=`scale(${pop(t,a+.3)})`}}}),
+  {a:7.85,b:11.65,html:`<div class="glow" style="left:240px;top:360px;width:600px;height:600px"></div>
+     <img id="icon" src="${R('world.first_spanish_words.icon')}" style="position:absolute;left:290px;top:400px;width:500px">
+     <div class="c big" style="top:1040px;font-size:88px">Primeras palabras<br>en español, jugando</div>
+     <div class="c en" style="top:1290px">First Spanish words,<br>through play</div>`,
+   anim:(t,el)=>{el.querySelector('#icon').style.transform=`translateY(${-Math.abs(Math.sin((t-8)*3.2))*60}px)`}},
+  END_CARD(11.35)]},
+ 'LA14-C-reel':{dur:15,lang:'es',tag:'CONCEPTO · CONCEPT',scenes:[
+  {a:0,b:3.65,html:`<div class="glow" style="left:240px;top:380px;width:600px;height:600px"></div>
+     <img id="milo" src="${R('character.milo.main')}" style="position:absolute;left:290px;top:400px;width:500px">
+     <div class="c big" style="top:1110px;font-size:110px">Sin mensualidades</div>
+     <div class="c en" style="top:1260px;font-size:64px">No monthly fees</div>`,
+   anim:(t,el)=>{el.querySelector('#milo').style.transform=`translateY(${(1-ease(t/0.8))*500}px)`}},
+  {a:3.35,b:8.65,html:`<div class="c big" style="top:250px;font-size:90px">13 mundos planeados</div>
+     <div class="c en" style="top:360px">13 worlds planned</div>
+     <div class="flexgrid" style="top:500px">
+       ${WORLDS.map((w,i)=>`<div class="cell ${w.tier==='free'?'free':''}" id="g${i}"><img src="${R(w.art_id)}">${w.tier==='free'?'<span class="freetag">GRATIS · FREE</span>':''}</div>`).join('')}</div>`,
+   anim:(t,el)=>{WORLDS.forEach((_,i)=>{el.querySelector('#g'+i).style.transform=`scale(${pop(t,3.5+i*.22)})`})}},
+  {a:8.35,b:12.15,html:`<div class="price" style="top:420px">
+       <div class="big" style="font-size:66px;color:#38A169">1 mundo gratis</div><div class="en" style="font-size:44px">1 free world</div>
+       <div style="height:40px"></div>
+       <div class="big" style="font-size:60px">Los demás:</div><b>${PRICE} c/u</b>
+       <div class="big" style="font-size:60px">pago único</div>
+       <div class="en" style="font-size:44px;margin-top:10px">Others: ${PRICE} each, one-time</div></div>
+     <div class="c sub" style="top:1330px;font-size:52px">Sin anuncios · No ads</div>
+     <div class="c fine" style="top:1440px">Precios experimentales: aún no hay nada a la venta<br>Experimental prices: nothing is for sale yet</div>`},
+  END_CARD(11.85)]},
 };
 window.setup=(id)=>{const ad=ADS[id];document.documentElement.lang=ad.lang;document.getElementById('tag').textContent=ad.tag;
   const root=document.getElementById('root');root.innerHTML='';

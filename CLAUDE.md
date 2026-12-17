@@ -13,7 +13,7 @@ Little México (nombre de trabajo; marca pendiente) es un parque cultural mexica
 - **Mundos:** *Mi pueblito mágico* es el mundo gratuito. *La cocina de la abuela* es el primer candidato premium, sujeto a validación.
 - **Precios EUA (hipótesis, en `catalog.json`):** 1 mundo US$4.99 · 2 por US$8.99 · 3 por US$12.99 · 6 por US$22.99 · 12 por US$39.99.
 - **Compras:** todas dentro del área parental, sin anuncios ni presión a menores, offline-first. Sin suscripción en el MVP.
-- **Presupuesto:** $5,000 MXN para toda la validación, de los cuales $2,000 MXN como máximo van a publicidad. La primera tanda cuesta ≤ $600 MXN: A Raíces + B Español, $300 cada una, en inglés, con oferta US$4.99 y aviso «en desarrollo» (D-019).
+- **Presupuesto:** $5,000 MXN para toda la validación, de los cuales $2,000 MXN como máximo van a publicidad. La primera tanda cuesta ≤ $600 MXN con IVA: **experimento LA14** (D-025), con 3 ángulos bilingües (A Raíces, B Español, C Pago único) a $172 MXN cada uno, 14 días y oferta US$4.99 con aviso «en desarrollo». Plan en `business/campaigns/la-14d/PLAN.md`.
 - **Roles:** Claude Code desarrolla. Muse (Meta) se encarga de investigación comercial, contenido, campañas y análisis, mediante archivos (`business/muse/`).
 - **Fuera de alcance:** **Etsy** y los imprimibles son otro proyecto independiente (D-020). No incorporar sus métricas, presupuesto ni tareas.
 
@@ -46,7 +46,7 @@ business/            investigación, segmentos, plan, validación, campaña, Fin
   analytics/         experiment_metrics.csv (SOLO REAL) + analyze.py
   finops/            escenarios de compra única + rentabilidad por mundo
   lead_magnet/       lotería de Milo (HTML → PDF; borrador)
-content/art/         asset_manifest.json (slots por asset_id, D-022); final/ = Art Pack integrado (v1.0 + v2.0: 24 de 35 requeridos); vocab/index.json = vocabulario de la lotería (D-023); el resto es PLACEHOLDER
+content/art/         asset_manifest.json (slots por asset_id, D-022); final/ = Art Pack integrado (v1.0–4.0: los 35 requeridos + logotipo; falta el app_icon, opcional); vocab/index.json = vocabulario de la lotería (D-023); el resto es PLACEHOLDER
 content/video/       videos de concepto para anuncios (generados; sin voz)
 content/ads/         imágenes fijas 1080×1080 para anuncios (generadas)
 deploy/              site.config.json (datos del responsable para publicar; vacío en el repo)
@@ -73,7 +73,8 @@ python3 business/analytics/analyze.py [--synthetic]
 python3 business/finops/scenarios.py && python3 business/finops/world_profitability.py
 python3 business/prioritization/prioritize.py [--write]
 python3 business/muse/validate.py <archivos>
-node tools/video/render.js                     # los 4 videos de concepto (A1, B1, A2, B2) → content/video/ (Playwright + ffmpeg)
+python3 tools/campaign/build_campaign.py [--check]  # experimento LA14: valida campaign.json y genera ADS.md, calendario y CSVs
+node tools/video/render.js                     # los 7 videos (A1, B1, A2, B2 + Reels LA14-A/B/C) → content/video/ (Playwright + ffmpeg)
 node tools/art/build_ad_stills.js              # imágenes fijas de anuncios → content/ads/ y og.png
 python3 tools/deploy/build_netlify.py [--preview]  # carpeta publicable dist/netlify/ (requiere deploy/site.config.json; guía docs/LAUNCH_GUIDE.md)
 python3 tools/muse/build_kit.py                # dist/MUSE_CAMPAIGN_KIT.zip (+ business/muse/MUSE_NEXT_PROMPT.md)

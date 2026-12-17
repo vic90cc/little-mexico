@@ -2,7 +2,7 @@
 
 > Léelo **primero** al iniciar cada sesión y actualízalo después de cada incremento relevante (D-021).
 
-**Última actualización:** 2026-12-17 · ART-6: variantes web ligeras del arte (D-024). Art Pack 2.0 integrado (24 de 35 slots requeridos)
+**Última actualización:** 2026-12-17 · Experimento LA14 listo para aprobar (D-025). Art Packs 3.0 y 4.0 integrados (D-026): los 35 slots requeridos son finales.
 
 ## Fase actual
 **Fase 0 — Validación comercial.** El gate GO **no** se ha superado: no hay pagos ni datos reales. El juego Flutter sigue pausado (`apps/mobile/PAUSED.md`). No se desarrollan mundos nuevos.
@@ -11,11 +11,27 @@
 - **Repositorio:** `vic90cc/radar-competitivo-ai-saas-de-inteligencia-competitiva`, rama `main`, en `/home/user/radar-competitivo-ai-saas-de-inteligencia-competitiva`.
   - Contiene el historial completo de Little México; el README inicial se reemplazó.
   - La carpeta antigua `/home/user/little-mexico` ya no se usa.
-- **Commit:** el último de `main` («Variantes web ligeras del arte (ART-6)…»), ya subido.
-- **Verificación:** `bash scripts/check.sh` con exit 0: pytest 128, E2E 37/37; `dart analyze` sin hallazgos y `dart test` 35 (con `PATH=/opt/flutter/bin:$PATH`). Evidencia: `docs/evidence/art-6-web-variants/` y `docs/evidence/art-pack-v2/`.
+- **Commit:** el último de `main` («Experimento LA14…»), ya subido.
+- **Verificación:** `bash scripts/check.sh` con exit 0: pytest 149, E2E 49/49; `dart analyze` sin hallazgos y `dart test` 35 (con `PATH=/opt/flutter/bin:$PATH`). Evidencia: `docs/evidence/la14/` y `docs/evidence/art-pack-v3-v4/`.
 
 ## Tarea en ejecución
-Ninguna interrumpida. ART-6 terminado: la landing sirve variantes WebP (arte descargado 7.5 MB → 0.8 MB). **Se espera el Art Pack 3.0** con los 11 íconos de mundo; primero `world.xochimilco.icon`, que hoy muestra el Milo antiguo.
+Ninguna interrumpida. **El experimento LA14 está listo para aprobar:** 6 anuncios, 3 Reels, 14 días orgánicos y el plan. Se esperan la aprobación de A1–A3 y la decisión sobre la edad que se anuncia (3–6 o 3–5).
+
+## Archivos del incremento LA14 + Art Packs 3.0 y 4.0
+- **Campaña:**
+  - `business/campaigns/la-14d/`: `campaign.json` (fuente única), `PLAN.md` y los generados `ADS.md`, `ORGANIC_CALENDAR.md`, `ads_manager_setup.csv`, `urls.csv` y `organic_calendar.csv`;
+  - `tools/campaign/build_campaign.py` y `tests/python/test_campaign.py` (20 pruebas).
+- **Creativos:**
+  - Reels LA14-A/B/C en `tools/video/ad.html` y `render.js` (7 videos);
+  - estáticos 4:5 LA14-A/B/C en `tools/art/stills.html` y `build_ad_stills.js`;
+  - todos los videos y estáticos anteriores se regeneraron con el logotipo.
+- **Medición:** `utm_content` en `index.html`, `app.js`, `test_server/server.py` y `build_netlify.py`; E2E de las 6 URL en `tests/landing/live.test.js`.
+- **Arte:**
+  - `content/art/final/worlds/*` (11 íconos) y `brand.logo.horizontal`;
+  - manifiesto, variantes web y logotipo en el encabezado de la landing (`styles.css`);
+  - `tests/python/test_assets.py` ajustado porque ya no queda ningún requerido pendiente.
+- **Muse:** `tools/muse/build_kit.py` (carpeta `09_EXPERIMENTO_LA14/`, Reels, estáticos y arte final) y `business/muse/MUSE_NEXT_PROMPT.md` reescrito.
+- **Documentación:** `DECISIONS.md` (D-025, D-026), `CLAUDE.md`, `business/CAMPAIGN_PLAN.md`, `VALIDATION_PLAN.md` §3 y §6, `PROJECT_STATUS.md`, `BACKLOG.md` y `NEXT_ACTIONS.md`.
 
 ## Archivos del incremento ART-6
 - **Código:**
@@ -66,6 +82,8 @@ Ninguna interrumpida. ART-6 terminado: la landing sirve variantes WebP (arte des
 | D-021 | Este checkpoint |
 | D-022 | Arte definitivo externo (ChatGPT); recursos por asset_id. Art Pack 1.0 integrado (Milo oficial aprobado por el fundador) |
 | D-024 | Variantes web ligeras del arte en la landing (ART-6) |
+| D-025 | Experimento LA14 **listo para aprobar** (sustituye la propuesta D-019): 3 ángulos × $172 MXN, ≤ $600 con IVA |
+| D-026 | Art Packs 3.0 y 4.0: 35/35 requeridos finales y logotipo; `brand.app_icon` pendiente por peso |
 | D-023 | Vocabulario de la lotería: nopal, pirámide, flor = dalia, casa colonial; cempasúchil reservado para Día de Muertos. Art Pack 2.0 integrado |
 
 **Propuesta pendiente de tu aprobación:** D-019, la primera tanda:
@@ -80,11 +98,15 @@ Ninguna interrumpida. ART-6 terminado: la landing sirve variantes WebP (arte des
 1. A8, búsqueda de marca.
 2. A2: responsable y correo del aviso.
 3. A1: dominio (opcional, con gasto) y publicación en Netlify.
-4. Aprobar D-019 y enviar la respuesta a Muse.
-5. A3: Meta Ads, ≤ $600 MXN.
+4. Aprobar el plan LA14 (D-025), decidir la edad anunciada (3–6 o 3–5) y entregar el kit a Muse.
+5. A3: Meta Ads, ≤ $600 MXN con IVA.
 6. A6: revisión cultural y de derechos. Del Art Pack 2.0 faltan sol, luna, estrella, corazón, maceta, ajolote, aguacate y tortuga.
 7. A5: reserva de US$5, más adelante.
 
 ## Siguiente acción exacta
-- **Si llega el Art Pack 3.0 (íconos de mundo):** `python3 tools/art/assets.py import <zip>`, después `--apply`, regenerar (`build_catalog_js`, lotería, `sync_landing_assets`, `build_ad_stills`, `render.js`), `bash scripts/check.sh`, capturas, commit y push.
-- **Si llegan los 3 datos del aviso:** `python3 tools/deploy/build_netlify.py`, luego `node --test tests/landing/live.test.js`, y entregar el ZIP para Netlify Drop.
+- **Si el fundador aprueba LA14 y manda los 3 datos del aviso:**
+  1. `python3 tools/deploy/build_netlify.py` y entregar el ZIP para Netlify Drop;
+  2. con la URL publicada, sustituir `{DOMINIO}` en `campaign.json` → `landing.base_url`;
+  3. `python3 tools/campaign/build_campaign.py`, `bash scripts/check.sh`, commit y push.
+- **Si decide anunciar 3–6 años:** cambiar el texto de edad en la landing (ES/EN) y sus pruebas.
+- **Si llega un `brand.app_icon` ≤ 1500 KB:** `python3 tools/art/assets.py import <zip>`, después `--apply`.
