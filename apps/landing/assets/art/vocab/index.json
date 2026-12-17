@@ -3,96 +3,100 @@
     "id": "sol",
     "es": "el sol",
     "en": "the sun",
-    "file": "content/art/vocab/sol.svg"
+    "asset_id": "vocab.sol"
   },
   {
     "id": "luna",
     "es": "la luna",
     "en": "the moon",
-    "file": "content/art/vocab/luna.svg"
+    "asset_id": "vocab.luna"
   },
   {
     "id": "estrella",
     "es": "la estrella",
     "en": "the star",
-    "file": "content/art/vocab/estrella.svg"
+    "asset_id": "vocab.estrella"
   },
   {
     "id": "corazon",
     "es": "el corazón",
     "en": "the heart",
-    "file": "content/art/vocab/corazon.svg"
+    "asset_id": "vocab.corazon"
   },
   {
     "id": "casa",
     "es": "la casa",
     "en": "the house",
-    "file": "content/art/vocab/casa.svg"
+    "asset_id": "vocab.casa"
   },
   {
     "id": "flor",
     "es": "la flor",
     "en": "the flower",
-    "file": "content/art/vocab/flor.svg"
+    "asset_id": "vocab.flor",
+    "note": {
+      "es": "dalia",
+      "en": "dahlia"
+    }
   },
   {
-    "id": "arbol",
-    "es": "el árbol",
-    "en": "the tree",
-    "file": "content/art/vocab/arbol.svg"
+    "id": "nopal",
+    "es": "el nopal",
+    "en": "the prickly pear cactus",
+    "asset_id": "vocab.nopal"
   },
   {
-    "id": "globo",
-    "es": "el globo",
-    "en": "the balloon",
-    "file": "content/art/vocab/globo.svg"
+    "id": "piramide",
+    "es": "la pirámide",
+    "en": "the pyramid",
+    "asset_id": "vocab.piramide"
   },
   {
     "id": "maceta",
     "es": "la maceta",
     "en": "the flower pot",
-    "file": "content/art/vocab/maceta.svg"
+    "asset_id": "vocab.maceta"
   },
   {
     "id": "ajolote",
     "es": "el ajolote",
     "en": "the axolotl",
-    "file": "content/art/vocab/ajolote.svg"
+    "asset_id": "vocab.ajolote"
   },
   {
     "id": "aguacate",
     "es": "el aguacate",
     "en": "the avocado",
-    "file": "content/art/vocab/aguacate.svg"
+    "asset_id": "vocab.aguacate"
   },
   {
     "id": "tortuga",
     "es": "la tortuga",
     "en": "the turtle",
-    "file": "content/art/vocab/tortuga.svg"
+    "asset_id": "vocab.tortuga"
   },
   {
     "id": "mariposa",
     "es": "la mariposa",
     "en": "the butterfly",
-    "file": "content/art/vocab/mariposa.svg"
+    "asset_id": "vocab.mariposa"
   },
   {
     "id": "pez",
     "es": "el pez",
     "en": "the fish",
-    "file": "content/art/vocab/pez.svg"
+    "asset_id": "vocab.pez"
   },
   {
     "id": "pinata",
     "es": "la piñata",
     "en": "the piñata",
-    "file": "content/art/vocab/pinata.svg"
+    "asset_id": "vocab.pinata"
   },
   {
     "id": "taco",
     "es": "el taco",
     "en": "the taco",
-    "file": "content/art/vocab/taco.svg"
+    "asset_id": "vocab.taco"
   }
 ]

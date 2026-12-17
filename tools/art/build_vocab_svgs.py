@@ -23,6 +23,9 @@ ICONS = {
         f'<ellipse cx="50" cy="24" rx="9" ry="15" fill="{ROSA}" transform="rotate({a} 50 40)"/>' for a in range(0, 360, 60)) + f'<circle cx="50" cy="40" r="9" fill="{CEMP}"/>'),
     "arbol": ("el árbol", "the tree", SH + f'<rect x="44" y="56" width="12" height="36" rx="5" fill="#8A5A3B"/><circle cx="34" cy="48" r="20" fill="#2E8B57"/><circle cx="66" cy="48" r="20" fill="{JADE}"/><circle cx="50" cy="30" r="22" fill="{JADE}"/><circle cx="44" cy="24" r="8" fill="#6FCB8F"/>'),
     "globo": ("el globo", "the balloon", f'<path d="M50 70 Q44 80 52 94" stroke="{CACAO}" stroke-width="2" fill="none"/><ellipse cx="50" cy="38" rx="28" ry="32" fill="{MOR}"/><path d="M46 70 L54 70 L50 76 Z" fill="{MOR}"/><ellipse cx="38" cy="24" rx="5" ry="8" fill="#fff" opacity=".5"/>'),
+    # D-023: placeholders técnicos de los slots nuevos (el arte definitivo llega en el Art Pack)
+    "nopal": ("el nopal", "the prickly pear cactus", SH + f'<ellipse cx="50" cy="66" rx="16" ry="22" fill="{JADE}"/><ellipse cx="34" cy="38" rx="12" ry="16" fill="#2E8B57" transform="rotate(-20 34 38)"/><ellipse cx="66" cy="40" rx="11" ry="15" fill="{JADE}" transform="rotate(18 66 40)"/><circle cx="30" cy="22" r="5" fill="{ROSA}"/><circle cx="70" cy="25" r="5" fill="{ROSA}"/>'),
+    "piramide": ("la pirámide", "the pyramid", SH + f'<path d="M14 90 H86 L80 76 H20 Z" fill="{TERRA}"/><path d="M22 76 H78 L72 60 H28 Z" fill="#C96A3B"/><path d="M30 60 H70 L64 44 H36 Z" fill="{TERRA}"/><path d="M38 44 H62 L58 30 H42 Z" fill="#C96A3B"/><rect x="44" y="20" width="12" height="10" fill="{TERRA}"/><rect x="46" y="44" width="8" height="46" fill="#E0B07A"/>'),
     "maceta": ("la maceta", "the flower pot", f'<path d="M50 50 V28" stroke="{JADE}" stroke-width="4"/>' + "".join(
         f'<circle cx="{50+dx}" cy="{24+dy}" r="7" fill="{CEMP}"/>' for dx, dy in [(-8, 0), (8, 0), (0, -8), (0, 8), (0, 0)]) + f'<path d="M28 52 H72 L66 90 H34 Z" fill="{TERRA}"/><rect x="24" y="46" width="52" height="10" rx="3" fill="#C96A3B"/><rect x="32" y="66" width="36" height="6" fill="{CREMA}"/>'),
     "ajolote": ("el ajolote", "the axolotl", '<image href="../characters/milo.svg" x="2" y="0" width="96" height="100"/>'),
@@ -37,14 +40,28 @@ ICONS = {
 }
 
 
+# Vocabulario bilingüe de la lotería (16 cartas, en orden). FUENTE DE VERDAD de las palabras.
+# D-023 (aprobado por el fundador): árbol → nopal, globo → pirámide; la flor se ilustra como dalia;
+# el cempasúchil se reserva para el mundo Día de Muertos. «arbol» y «globo» siguen existiendo solo como
+# placeholders de íconos de mundo (asset_manifest.json), no como cartas.
+LOTERIA = ["sol", "luna", "estrella", "corazon", "casa", "flor", "nopal", "piramide",
+           "maceta", "ajolote", "aguacate", "tortuga", "mariposa", "pez", "pinata", "taco"]
+NOTES = {"flor": {"es": "dalia", "en": "dahlia"}}
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    index = []
     for key, (es, en, body) in ICONS.items():
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="{es} / {en}">'
                f'<title>{es} / {en} — arte original provisional</title>{body}</svg>\n')
         (OUT / f"{key}.svg").write_text(svg, encoding="utf-8")
-        index.append({"id": key, "es": es, "en": en, "file": f"content/art/vocab/{key}.svg"})
+    index = []
+    for key in LOTERIA:
+        es, en, _ = ICONS[key]
+        entry = {"id": key, "es": es, "en": en, "asset_id": f"vocab.{key}"}
+        if key in NOTES:
+            entry["note"] = NOTES[key]
+        index.append(entry)
     (OUT / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"{len(index)} ilustraciones en {OUT}")
 

@@ -51,7 +51,7 @@ Reglas comunes:
 
 ## Vocabulario (lead magnet y anuncio B1)
 
-Son 16 ilustraciones en `content/art/vocab/` con su palabra en español y en inglés: sol, luna, estrella, corazón, casa, flor, árbol, globo, maceta, ajolote, aguacate, tortuga, mariposa, pez, piñata y taco. Están en el PDF `business/lead_magnet/loteria-de-milo.pdf`, que es un **borrador no publicable** hasta la revisión cultural.
+Son 16 ilustraciones en `content/art/vocab/` con su palabra en español y en inglés: sol, luna, estrella, corazón, casa, flor, nopal, pirámide, maceta, ajolote, aguacate, tortuga, mariposa, pez, piñata y taco (D-023: la casa es colonial mexicana; la flor se ilustra como **dalia** —«la flor», con el detalle «dalia / dahlia»—; el **cempasúchil se reserva para el mundo Día de Muertos**; la pirámide es una interpretación ilustrada mesoamericana, no la réplica de un sitio concreto). Están en el PDF `business/lead_magnet/loteria-de-milo.pdf`, que es un **borrador no publicable** hasta la revisión cultural.
 
 ## Guion de video de demo (20 s, ES; versión EN con subtítulos)
 

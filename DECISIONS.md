@@ -138,3 +138,16 @@ Formato: ID · fecha · decisión · alternativas · razón · evidencia · apro
   - la especificación para ChatGPT está en docs/ART_PACK_SPEC.md.
 - **Garantía:** integrar arte no modifica `catalog.json`, precios, compras ni textos. Una prueba lo verifica con un paquete sintético.
 - **Formatos:** PNG o SVG, sRGB; transparencia donde aplica; proporciones exactas (1:1, 16:9, 4:1). Los SVG no pueden tener scripts ni recursos externos, y los metadatos de los PNG se eliminan.
+
+## D-023 · 2026-12-17 · Vocabulario de la lotería y Art Pack 2.0
+- **Decisión (del fundador):**
+  - la casa se rediseña con arquitectura colonial mexicana;
+  - la flor se ilustra como **dalia** (la carta dice «la flor», con el detalle «dalia / dahlia»);
+  - el **nopal** sustituye al árbol y la **pirámide mesoamericana** sustituye al globo;
+  - el **cempasúchil se reserva** para el mundo Día de Muertos.
+- **Implementación:**
+  - slots `vocab.arbol` → `vocab.nopal` y `vocab.globo` → `vocab.piramide` en `asset_manifest.json` (siguen siendo 16 cartas y 35 slots requeridos);
+  - el vocabulario bilingüe sale de la lista `LOTERIA` de `tools/art/build_vocab_svgs.py` → `content/art/vocab/index.json`, ahora referenciado por `asset_id`;
+  - `arbol.svg` y `globo.svg` se conservan solo como placeholders de íconos de mundo;
+  - el Art Pack 2.0 no reemplaza arte de la 1.0 (prueba `test_art_pack_v1_partial_integration`).
+- **Sin cambios:** catálogo, precios, compras y estrategia comercial.

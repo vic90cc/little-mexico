@@ -562,8 +562,8 @@
    "id": "vocab.casa",
    "group": "vocab",
    "description": {
-    "es": "Ilustración de vocabulario: la casa",
-    "en": "Vocabulary illustration: the house"
+    "es": "Ilustración de vocabulario: la casa (fachada colonial mexicana)",
+    "en": "Vocabulary illustration: the house (Mexican colonial façade)"
    },
    "file": "content/art/vocab/casa.svg",
    "status": "placeholder",
@@ -591,8 +591,8 @@
    "id": "vocab.flor",
    "group": "vocab",
    "description": {
-    "es": "Ilustración de vocabulario: la flor",
-    "en": "Vocabulary illustration: the flower"
+    "es": "Ilustración de vocabulario: la flor (dalia; el cempasúchil se reserva para Día de Muertos)",
+    "en": "Vocabulary illustration: the flower (dahlia; marigold reserved for Day of the Dead)"
    },
    "file": "content/art/vocab/flor.svg",
    "status": "placeholder",
@@ -617,13 +617,13 @@
    ]
   },
   {
-   "id": "vocab.arbol",
+   "id": "vocab.nopal",
    "group": "vocab",
    "description": {
-    "es": "Ilustración de vocabulario: el árbol",
-    "en": "Vocabulary illustration: the tree"
+    "es": "Ilustración de vocabulario: el nopal",
+    "en": "Vocabulary illustration: the prickly pear cactus"
    },
-   "file": "content/art/vocab/arbol.svg",
+   "file": "content/art/vocab/nopal.svg",
    "status": "placeholder",
    "required": true,
    "spec": {
@@ -646,13 +646,13 @@
    ]
   },
   {
-   "id": "vocab.globo",
+   "id": "vocab.piramide",
    "group": "vocab",
    "description": {
-    "es": "Ilustración de vocabulario: el globo",
-    "en": "Vocabulary illustration: the balloon"
+    "es": "Ilustración de vocabulario: la pirámide (interpretación ilustrada mesoamericana)",
+    "en": "Vocabulary illustration: the pyramid (illustrated Mesoamerican interpretation)"
    },
-   "file": "content/art/vocab/globo.svg",
+   "file": "content/art/vocab/piramide.svg",
    "status": "placeholder",
    "required": true,
    "spec": {

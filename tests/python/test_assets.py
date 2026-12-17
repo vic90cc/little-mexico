@@ -84,8 +84,28 @@ def test_art_pack_v1_partial_integration():
     final = {s["id"] for s in M["slots"] if s["status"] == "final"}
     assert final >= {"character.milo.main", "brand.favicon", "screen.map", "screen.color_houses", "screen.build_house",
                      "screen.count_pots", "world.magical_village.icon", "world.mexican_kitchen.icon"}
-    assert REG["vocab.sol"]["status"] == "placeholder" and REG["vocab.sol"]["file"] == "content/art/vocab/sol.svg"
     assert any(p["pack_version"] == "1.0" and len(p["slots"]) == 8 for p in M["art_packs"])
+    v1 = next(p for p in M["art_packs"] if p["pack_version"] == "1.0")
+    assert all(REG[i]["pack_version"] == "1.0" for i in v1["slots"]), "el Art Pack 2.0 no reemplaza arte de la 1.0"
+
+
+VOCAB = json.loads((ROOT / "content/art/vocab/index.json").read_text(encoding="utf-8"))
+
+
+def test_loteria_vocabulary_d023():
+    """D-023: 16 cartas; nopal y pirámide sustituyen a árbol y globo; la flor es dalia; sin cempasúchil."""
+    ids = [v["id"] for v in VOCAB]
+    assert ids == ["sol", "luna", "estrella", "corazon", "casa", "flor", "nopal", "piramide",
+                   "maceta", "ajolote", "aguacate", "tortuga", "mariposa", "pez", "pinata", "taco"]
+    for v in VOCAB:
+        assert v["es"] and v["en"] and REG[v["asset_id"]]["group"] == "vocab" and REG[v["asset_id"]]["required"]
+    flor = next(v for v in VOCAB if v["id"] == "flor")
+    assert flor["note"] == {"es": "dalia", "en": "dahlia"}
+    text = json.dumps(VOCAB, ensure_ascii=False).lower()
+    assert "cempas" not in text and "marigold" not in text, "el cempasúchil se reserva para Día de Muertos"
+    assert "vocab.arbol" not in REG and "vocab.globo" not in REG
+    vocab_slots = {s["id"] for s in M["slots"] if s["group"] == "vocab"}
+    assert vocab_slots == {v["asset_id"] for v in VOCAB}
 
 
 def test_every_catalog_world_has_an_icon_slot():

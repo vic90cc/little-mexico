@@ -18,7 +18,7 @@ def uri(asset_id):
     mime = "image/png" if path.endswith(".png") else "image/svg+xml"
     return f"data:{mime};base64," + base64.b64encode((ROOT / path).read_bytes()).decode()
 for it in items:
-    it["uri"] = uri("vocab." + it["id"])
+    it["uri"] = uri(it["asset_id"])
 milo = uri("character.milo.main")
 fonts = "../../apps/landing/assets/fonts"  # relativo a business/lead_magnet/: portable entre máquinas
 
@@ -32,7 +32,9 @@ while len(boards) < 4:
 
 DRAFT = "BORRADOR · arte provisional · pendiente de revisión cultural · no publicar sin aprobación"
 def cell(it, cls="cell"):
-    return f'<div class="{cls}"><img src="{it["uri"]}" alt=""><b>{it["es"]}</b><i>{it["en"]}</i></div>'
+    note = it.get("note")  # detalle bilingüe opcional (D-023: la flor es una dalia)
+    sub = f'<small>{note["es"]} · {note["en"]}</small>' if note else ""
+    return f'<div class="{cls}"><img src="{it["uri"]}" alt=""><b>{it["es"]}</b><i>{it["en"]}</i>{sub}</div>'
 
 pages = [f"""<section class="page cover">
 <img class="milo" src="{milo}" alt="Milo">
@@ -75,8 +77,9 @@ h1{{font-size:46pt;color:#B8216A;line-height:1}} .en-t{{font-size:16pt;margin:0 
 .cell,.card{{background:#fff;border:3px solid #D97745;border-radius:16px;display:flex;flex-direction:column;align-items:center;padding:.1in;text-align:center}}
 .cell{{height:2.65in}} .cell img{{width:1.75in;height:1.75in}}
 .cards{{display:grid;grid-template-columns:repeat(2,1fr);gap:.15in}}
-.card{{height:2.1in;border-style:dashed}} .card img{{width:1.35in;height:1.35in}}
+.card{{height:2.1in;border-style:dashed}} .card img{{width:1.28in;height:1.28in}}
 .cell b,.card b{{font-family:Baloo2,sans-serif;font-size:17pt;line-height:1.1}} .cell i,.card i{{font-size:10pt;color:#5E4B62}}
+.cell small,.card small{{font-size:8pt;color:#7954B3;letter-spacing:.02em}}
 .draft{{position:absolute;left:.5in;right:.5in;bottom:.32in;text-align:center;font-size:8.5pt;font-weight:800;color:#7954B3;margin:0}}
 </style></head><body>{''.join(pages)}</body></html>"""
 out = ROOT / "business/lead_magnet/loteria-de-milo.html"
