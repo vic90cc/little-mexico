@@ -46,7 +46,9 @@ def test_budget_never_exceeds_600_mxn_even_with_vat():
 
 def test_campaign_is_not_published_and_spends_nothing():
     assert "LISTO PARA APROBAR" in C["_status"] and "$0" in C["_status"]
-    assert "{DOMINIO}" in C["landing"]["base_url"], "la URL real se pone solo al publicar (A1)"
+    # El dominio ya está configurado, pero la compuerta sigue cerrada: nada se publica ni se paga antes de G1–G8.
+    assert C["landing"]["base_url"] == "https://playlittlemexico.netlify.app/"
+    assert not bc.gate_status(C)[0]
 
 
 @pytest.mark.parametrize("phrase", [

@@ -198,13 +198,14 @@ for (const ad of CAMPAIGN.ads) {
     test(`campaña LA14: ${ad.id} (${locale}) → mensaje del ángulo ${ad.angle}, US$4.99, «en desarrollo» y atribución`, async () => {
       posts = [];
       const url = URLS[ad.id];
-      assert.ok(url && url.startsWith('https://{DOMINIO}/?'), 'URL generada por build_campaign.py');
+      const ORIGIN = CAMPAIGN.landing.base_url;
+      assert.ok(url && url.startsWith(ORIGIN + '?'), 'URL generada por build_campaign.py');
       assert.doesNotMatch(url, /[?&]lang=/, 'el idioma lo decide el navegador');
       const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale });
       const page = await ctx.newPage();
       const external = [];
       page.on('request', (r) => { if (!r.url().startsWith(base) && !r.url().startsWith('data:')) external.push(r.url()); });
-      await page.goto(base + '/' + url.slice('https://{DOMINIO}/'.length));
+      await page.goto(base + '/' + url.slice(ORIGIN.length));
       await page.waitForLoadState('load');
       const msg = CAMPAIGN.angles[ad.angle].msg;
       assert.match(await page.getAttribute('html', 'lang'), new RegExp('^' + lang));

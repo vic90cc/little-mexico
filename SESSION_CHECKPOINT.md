@@ -21,13 +21,8 @@
 Ninguna interrumpida. Se espera al fundador: `docs/OPERATIONS_GUIDE.md`, empezando por el paso 1 (correo del proyecto).
 - **Verificación:** `check.sh` con exit 0: pytest 180, E2E 57/57 y dart 35. Log: `docs/evidence/final-readiness/`.
 
-**Siguiente acción exacta de Claude** cuando lleguen los 3 datos:
-1. llenar `deploy/site.config.json`;
-2. `python3 tools/deploy/build_netlify.py`;
-3. sustituir `{DOMINIO}` en `campaign.json` → `landing.base_url`;
-4. `python3 tools/campaign/build_campaign.py`;
-5. `python3 tools/muse/build_la14_kit.py`;
-6. marcar G2 cuando el fundador publique.
+**Datos del responsable recibidos (2026-12-17):** guardados SOLO en `private/site.config.json` (fuera de git). Build final en `dist/little-mexico-landing-netlify.zip` (reserva desactivada). Dominio `https://playlittlemexico.netlify.app/` ya está en `campaign.json`, URLs y kit de Muse.
+**Pendiente:** que el fundador confirme el texto del aviso (nombre + correo), publique en Netlify y verifique el formulario. Entonces se marcan G2 y G3 en `launch_gate` con fecha y evidencia. Si el subdominio no está disponible: cambiar `site_url` en `private/site.config.json` y `landing.base_url` en `campaign.json`, y regenerar la build, la campaña y el kit.
 
 **Al llegar el resumen de Stripe test:** compararlo con `docs/STRIPE_TEST_MODE.md` §3 y marcar G4 en `launch_gate` (con fecha y evidencia).
 

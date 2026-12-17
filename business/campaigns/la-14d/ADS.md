@@ -19,7 +19,7 @@
 
 - **Creativos:** solo ES `content/video/LA14-A-reel-es.mp4` · solo EN `content/video/LA14-A-reel-en.mp4` · bilingüe `content/video/LA14-A-reel.mp4` · ubicaciones: Reels, Stories, Feed
 - **Conjunto:** LA14-A · CTA: `LEARN_MORE`
-- **URL:** `https://{DOMINIO}/?msg=roots&offer=single&utm_source=meta&utm_medium=paid_social&utm_campaign=lm_la14_A_raices&utm_content=LA14-A-reel`
+- **URL:** `https://playlittlemexico.netlify.app/?msg=roots&offer=single&utm_source=meta&utm_medium=paid_social&utm_campaign=lm_la14_A_raices&utm_content=LA14-A-reel`
 
 | | Español | English |
 |---|---|---|
@@ -31,7 +31,7 @@
 
 - **Creativos:** solo ES `content/ads/LA14-A-static-es-1080x1350.png` · solo EN `content/ads/LA14-A-static-en-1080x1350.png` · bilingüe `content/ads/LA14-A-static-1080x1350.png` · ubicaciones: Feed
 - **Conjunto:** LA14-A · CTA: `LEARN_MORE`
-- **URL:** `https://{DOMINIO}/?msg=roots&offer=single&utm_source=meta&utm_medium=paid_social&utm_campaign=lm_la14_A_raices&utm_content=LA14-A-static`
+- **URL:** `https://playlittlemexico.netlify.app/?msg=roots&offer=single&utm_source=meta&utm_medium=paid_social&utm_campaign=lm_la14_A_raices&utm_content=LA14-A-static`
 
 | | Español | English |
 |---|---|---|
@@ -47,7 +47,7 @@
 
 - **Creativos:** solo ES `content/video/LA14-B-reel-es.mp4` · solo EN `content/video/LA14-B-reel-en.mp4` · bilingüe `content/video/LA14-B-reel.mp4` · ubicaciones: Reels, Stories, Feed
 - **Conjunto:** LA14-B · CTA: `SIGN_UP`
-- **URL:** `https://{DOMINIO}/?msg=spanish&offer=single&utm_source=meta&utm_medium=paid_social&utm_campaign=lm_la14_B_espanol&utm_content=LA14-B-reel`
+- **URL:** `https://playlittlemexico.netlify.app/?msg=spanish&offer=single&utm_source=meta&utm_medium=paid_social&utm_campaign=lm_la14_B_espanol&utm_content=LA14-B-reel`
 
 | | Español | English |
 |---|---|---|
@@ -59,7 +59,7 @@
 
 - **Creativos:** solo ES `content/ads/LA14-B-static-es-1080x1350.png` · solo EN `content/ads/LA14-B-static-en-1080x1350.png` · bilingüe `content/ads/LA14-B-static-1080x1350.png` · ubicaciones: Feed
 - **Conjunto:** LA14-B · CTA: `SIGN_UP`
-- **URL:** `https://{DOMINIO}/?msg=spanish&offer=single&utm_source=meta&utm_medium=paid_social&utm_campaign=lm_la14_B_espanol&utm_content=LA14-B-static`
+- **URL:** `https://playlittlemexico.netlify.app/?msg=spanish&offer=single&utm_source=meta&utm_medium=paid_social&utm_campaign=lm_la14_B_espanol&utm_content=LA14-B-static`
 
 | | Español | English |
 |---|---|---|
@@ -75,7 +75,7 @@
 
 - **Creativos:** solo ES `content/video/LA14-C-reel-es.mp4` · solo EN `content/video/LA14-C-reel-en.mp4` · bilingüe `content/video/LA14-C-reel.mp4` · ubicaciones: Reels, Stories, Feed
 - **Conjunto:** LA14-C · CTA: `LEARN_MORE`
-- **URL:** `https://{DOMINIO}/?msg=nofee&offer=single&utm_source=meta&utm_medium=paid_social&utm_campaign=lm_la14_C_pago_unico&utm_content=LA14-C-reel`
+- **URL:** `https://playlittlemexico.netlify.app/?msg=nofee&offer=single&utm_source=meta&utm_medium=paid_social&utm_campaign=lm_la14_C_pago_unico&utm_content=LA14-C-reel`
 
 | | Español | English |
 |---|---|---|
@@ -87,7 +87,7 @@
 
 - **Creativos:** solo ES `content/ads/LA14-C-static-es-1080x1350.png` · solo EN `content/ads/LA14-C-static-en-1080x1350.png` · bilingüe `content/ads/LA14-C-static-1080x1350.png` · ubicaciones: Feed
 - **Conjunto:** LA14-C · CTA: `LEARN_MORE`
-- **URL:** `https://{DOMINIO}/?msg=nofee&offer=single&utm_source=meta&utm_medium=paid_social&utm_campaign=lm_la14_C_pago_unico&utm_content=LA14-C-static`
+- **URL:** `https://playlittlemexico.netlify.app/?msg=nofee&offer=single&utm_source=meta&utm_medium=paid_social&utm_campaign=lm_la14_C_pago_unico&utm_content=LA14-C-static`
 
 | | Español | English |
 |---|---|---|

@@ -1,5 +1,5 @@
 # Siguientes acciones (exactamente 3)
 
-1. **Fundador (15 min):** crea un correo solo para el proyecto y haz la búsqueda de marca (G1). Guía: `docs/OPERATIONS_GUIDE.md`, pasos 1–2.
-2. **Fundador (5 min):** mándame los 3 datos: el nombre público del responsable (aprobado por ti), el correo del proyecto y el subdominio. Claude genera la build final de Netlify; luego la publicas y haces el registro de prueba (G2, G3).
-3. **Fundador (40 min):** haz la prueba real de Stripe en modo test (`docs/STRIPE_TEST_MODE.md` §3) y pide la revisión legal y fiscal de la reserva (G4, G5). La campaña no empieza hasta que G1–G8 estén completos.
+1. **Fundador (2 min):** confirma el texto del aviso de privacidad («Responsable: [nombre]. Contacto: playlittlemexico@gmail.com»), o pide un cambio.
+2. **Fundador (30 min):** crea la cuenta de Netlify con el correo del proyecto, publica `dist/netlify` y nombra el proyecto `playlittlemexico`. Activa Forms y los avisos por correo, y haz un registro de prueba (G2, G3). Guía en el chat y en `docs/LAUNCH_GUIDE.md` §3 y §5.
+3. **Fundador (20 + 40 min):** búsqueda de marca (G1) y prueba real de Stripe en modo test (G4, `docs/STRIPE_TEST_MODE.md` §3).

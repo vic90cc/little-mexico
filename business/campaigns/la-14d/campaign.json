@@ -10,8 +10,8 @@
   "audience": "personas adultas (madres, padres y tutores) de niñas y niños de 3 a 5 años"
  },
  "landing": {
-  "base_url": "https://{DOMINIO}/",
-  "note": "Dominio PENDIENTE (A1). Sin parámetro lang: la landing usa el idioma del navegador y ofrece el botón ES/EN.",
+  "base_url": "https://playlittlemexico.netlify.app/",
+  "note": "Subdominio solicitado por el fundador (Netlify). PENDIENTE confirmar que esté disponible al nombrar el proyecto en Netlify (G2). Sin parámetro lang: la landing usa el idioma del navegador y ofrece el botón ES/EN.",
   "offer": "single",
   "fixed_params": {
    "utm_source": "meta",
