@@ -44,7 +44,7 @@ Presupuesto de tiempo del fundador: 4 h/semana. Gasto acumulado: $0 de $5,000 MX
 | ART-3 | Integrar el paquete: validar, `--apply`, regenerar anuncios, videos y lotería, pruebas, capturas | C | ✅ v1.0 y v2.0 (`docs/evidence/art-pack-v1/`, `…-v2/`); repetir con cada entrega |
 | ART-4 | Revisión visual, cultural y de derechos del arte integrado (A6) | F | ⏳ aprobados: Milo, mariposa, pez, piñata, taco, casa, dalia, nopal y pirámide. Faltan: pantallas, 2 íconos, sol, luna, estrella, corazón, maceta, ajolote, aguacate y tortuga |
 | ART-5 | Siguiente entrega: los 11 íconos de mundo; primero `world.xochimilco.icon` (hoy muestra el Milo antiguo) y `world.day_of_the_dead.icon` (aquí sí va el cempasúchil) | F (ChatGPT) | ⏳ `vocab.ajolote` ✅ resuelto en la v2.0 |
-| ART-6 | Rendimiento: versiones web ligeras del arte (p. ej. Milo de 44 px y 360 px, pantallas a 800 px) generadas al sincronizar; la carpeta de arte final de la landing ya suma ~11 MB; recomendado antes de publicar (A1) | C | ⏳ propuesta: recomendable antes de lanzar anuncios |
+| ART-6 | Rendimiento: variantes web ligeras del arte generadas al sincronizar (D-024) | C | ✅ arte descargado 7.5 MB → 0.8 MB; presupuesto vigilado por pruebas (`docs/evidence/art-6-web-variants/`) |
 
 ## P0 — Llegar a la primera señal de pago
 

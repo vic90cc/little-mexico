@@ -7,21 +7,26 @@ El código nunca usa rutas de arte directamente: usa un `asset_id` estable
 externo (Little México Art Pack) reemplaza placeholders sin tocar la lógica.
 
 Uso:
-  python3 tools/art/assets.py sync                 # regenera asset_paths.js, rutas en index.html y copia a la landing
+  python3 tools/art/assets.py sync                 # regenera asset_paths.js, variantes web ligeras, rutas en index.html y copia a la landing
+  python3 tools/art/assets.py weight               # peso del arte que descarga la landing (inicial y total)
   python3 tools/art/assets.py check                # verifica que todo id usado exista y tenga archivo
   python3 tools/art/assets.py report               # tabla de slots: placeholder / final / faltante
   python3 tools/art/assets.py import <carpeta|zip>          # valida el Art Pack (no cambia nada)
   python3 tools/art/assets.py import <carpeta|zip> --apply  # lo integra y regenera lo derivado
 
 Solo biblioteca estándar (sin Pillow) para que funcione en cualquier Mac.
+Las variantes web ligeras (ART-6) se generan con ffmpeg (libwebp); si ffmpeg no está
+instalado, se reutilizan las variantes ya versionadas en el repositorio.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import pathlib
 import re
 import shutil
+import subprocess
 import struct
 import sys
 import tempfile
@@ -34,6 +39,15 @@ ART_DIR = "content/art"
 LANDING_ART = "apps/landing/assets/art"
 PATHS_JS = ROOT / "content/art/asset_paths.js"
 LANDING_HTML = ROOT / "apps/landing/index.html"
+# ART-6: la landing sirve variantes web del arte FINAL (PNG), no los originales del Art Pack.
+# Los originales siguen en content/art/final/ para anuncios, videos y la lotería impresa.
+WEB_DIR = "assets/art/web"             # relativo a apps/landing/
+FAVICON_PX = 64                        # el favicon se muestra a 16–32 px
+WEBP_QUALITY = 82
+# Escalar en RGBA antes de pasar a YUVA: la conversión directa deja alfa residual (≈4/255) en el fondo
+# transparente, visible como un cuadro tenue detrás de Milo. Cambiar la receta regenera las variantes (hash).
+VARIANT_FILTER = "scale={w}:-2:flags=lanczos,format=rgba"
+
 FORMATS = ("png", "svg")
 STRIP_PNG_CHUNKS = {b"tEXt", b"zTXt", b"iTXt", b"eXIf", b"tIME"}
 PACK_FIELDS = ("pack_version", "created", "tool", "rights_note")
@@ -66,6 +80,68 @@ def landing_src(asset_id: str, m: dict | None = None) -> str:
     if not f.startswith(ART_DIR + "/"):
         raise ValueError(f"{asset_id}: el archivo debe vivir bajo {ART_DIR}/")
     return "assets/art/" + f[len(ART_DIR) + 1:]
+
+
+# ---------- variantes web ligeras (ART-6) ----------
+
+def webp_size(data: bytes) -> tuple[int, int]:
+    """Ancho y alto de un WebP (VP8X, VP8L o VP8), sin dependencias."""
+    if data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+        raise ValueError("no es un WebP válido")
+    kind = data[12:16]
+    if kind == b"VP8X":
+        return 1 + int.from_bytes(data[24:27], "little"), 1 + int.from_bytes(data[27:30], "little")
+    if kind == b"VP8L":
+        b = int.from_bytes(data[21:25], "little")
+        return 1 + (b & 0x3FFF), 1 + ((b >> 14) & 0x3FFF)
+    if kind == b"VP8 ":
+        return (int.from_bytes(data[26:28], "little") & 0x3FFF, int.from_bytes(data[28:30], "little") & 0x3FFF)
+    raise ValueError("WebP con formato desconocido")
+
+
+def web_target(asset_id: str, display_px: int | None, m: dict, root: pathlib.Path = ROOT) -> tuple[int, str] | None:
+    """(ancho, extensión) de la variante web para un tamaño de pantalla dado; None si se sirve tal cual (SVG)."""
+    f = root / resolve(asset_id, m)
+    if f.suffix != ".png":
+        return None
+    w = png_info(f.read_bytes())["width"]
+    if display_px is None:                       # favicon
+        return min(w, FAVICON_PX), "png"
+    return min(w, 2 * display_px), "webp"       # 2× para pantallas retina, nunca más grande que el original
+
+
+def web_src(asset_id: str, display_px: int | None, m: dict | None = None, root: pathlib.Path = ROOT,
+            build: bool = True) -> str:
+    """Ruta servida por la landing: variante ligera si el arte es PNG; el archivo original si es SVG."""
+    m = m or load()
+    t = web_target(asset_id, display_px, m, root)
+    if t is None:
+        return landing_src(asset_id, m)
+    width, ext = t
+    src = root / resolve(asset_id, m)
+    # El hash del original (y de los parámetros) va en el nombre: se regenera solo si el arte cambia
+    # y el navegador nunca reutiliza una versión vieja en caché.
+    h = hashlib.sha256(src.read_bytes() + f"{width}:{ext}:{WEBP_QUALITY}:{VARIANT_FILTER}".encode()).hexdigest()[:10]
+    rel = f"{WEB_DIR}/{asset_id}-{width}-{h}.{ext}"
+    if build:
+        _build_variant(src, root / "apps/landing" / rel, width, ext)
+    return rel
+
+
+def _build_variant(src: pathlib.Path, out: pathlib.Path, width: int, ext: str) -> None:
+    if out.is_file():
+        return
+    if not shutil.which("ffmpeg"):
+        raise SystemExit(f"falta ffmpeg para generar {out.name} (brew install ffmpeg) o la variante versionada")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    codec = (["-c:v", "libwebp", "-quality", str(WEBP_QUALITY), "-compression_level", "6", "-pix_fmt", "yuva420p"]
+             if ext == "webp" else ["-c:v", "png", "-pix_fmt", "rgba"])
+    tmp = out.with_suffix(".tmp." + ext)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-vf", VARIANT_FILTER.format(w=width),
+                    "-map_metadata", "-1", "-bitexact", *codec, str(tmp)], check=True)
+    if ext == "png":
+        tmp.write_bytes(strip_png_metadata(tmp.read_bytes()))
+    tmp.replace(out)
 
 
 # ---------- inspección de archivos ----------
@@ -259,17 +335,22 @@ def _dims(m: dict, aid: str, root: pathlib.Path) -> tuple[float, float] | None:
     return (a, 1.0) if a else None
 
 
-def rewrite_html(html: str, m: dict, root: pathlib.Path = ROOT) -> str:
-    """Pone src/href (y alto proporcional) de cada elemento con data-asset según el manifiesto."""
+def rewrite_html(html: str, m: dict, root: pathlib.Path = ROOT, build: bool = True) -> str:
+    """Pone src/href (y alto proporcional) de cada elemento con data-asset según el manifiesto.
+
+    El arte final PNG se sirve como variante web ligera al doble del `width` declarado en la etiqueta.
+    """
     def fix(mt: re.Match) -> str:
         tag, aid = mt.group(0), mt.group(2)
-        src = landing_src(aid, m)
         attr = "href" if mt.group(1) == "link" else "src"
+        w = re.search(r'\bwidth="(\d+)"', tag)
+        if attr == "src" and not w:
+            raise ValueError(f"<img data-asset=\"{aid}\"> necesita width=\"…\" para elegir su variante web")
+        src = web_src(aid, int(w.group(1)) if attr == "src" else None, m, root, build=build)
         tag = re.sub(rf'\b{attr}="[^"]*"', f'{attr}="{src}"', tag, count=1)
         if attr == "href":
             mime = "image/png" if src.endswith(".png") else "image/svg+xml"
             tag = re.sub(r'\btype="[^"]*"', f'type="{mime}"', tag, count=1)
-        w = re.search(r'\bwidth="(\d+)"', tag)
         d = _dims(m, aid, root)
         if w and d and re.search(r'\bheight="\d+"', tag):
             tag = re.sub(r'\bheight="\d+"', f'height="{round(int(w.group(1)) * d[1] / d[0])}"', tag, count=1)
@@ -284,8 +365,42 @@ def sync(m: dict | None = None, root: pathlib.Path = ROOT) -> None:
     html.write_text(rewrite_html(html.read_text(encoding="utf-8"), m, root), encoding="utf-8")
     dst = root / LANDING_ART
     for d in sorted((root / ART_DIR).iterdir()):
-        if d.is_dir():
+        if d.is_dir() and d.name != "final":   # ART-6: los originales finales no se publican; solo sus variantes web
             shutil.copytree(d, dst / d.name, dirs_exist_ok=True)
+    if (dst / "final").exists():
+        shutil.rmtree(dst / "final")
+    # Variantes web en uso: las de index.html y las de catalog.js (íconos de mundos)
+    used = set(re.findall(r'(assets/art/web/[^"\s]+)', html.read_text(encoding="utf-8")))
+    for w in json.loads((root / "business/catalog/catalog.json").read_text(encoding="utf-8"))["worlds"]:
+        src = web_src(w["art_id"], WORLD_ICON_PX, m, root)
+        if src.startswith(WEB_DIR):
+            used.add(src)
+    for f in (dst / "web").glob("*") if (dst / "web").is_dir() else []:
+        if f"assets/art/web/{f.name}" not in used:
+            f.unlink()                          # variantes obsoletas (p. ej. tras un nuevo Art Pack)
+
+
+WORLD_ICON_PX = 64  # tamaño en pantalla de los íconos de mundo en la landing (app.js)
+
+
+def landing_weight(root: pathlib.Path = ROOT) -> dict:
+    """Bytes de arte que referencia la landing: inicial (sin loading=lazy) y total."""
+    html = (root / "apps/landing/index.html").read_text(encoding="utf-8")
+    initial = total = 0
+    seen = set()
+    for tag in re.findall(r"<(?:img|link)\b[^>]*\bdata-asset=[^>]*>", html):
+        src = re.search(r'\b(?:src|href)="([^"]+)"', tag).group(1)
+        if src in seen:
+            continue
+        seen.add(src)
+        n = (root / "apps/landing" / src).stat().st_size
+        total += n
+        if 'loading="lazy"' not in tag:
+            initial += n
+    js = (root / "apps/landing/catalog.js").read_text(encoding="utf-8")
+    for src in set(re.findall(r'"art":\s*"([^"]+)"', js)) - seen:
+        total += (root / "apps/landing" / src).stat().st_size   # se cargan con loading=lazy
+    return {"initial_bytes": initial, "total_bytes": total}
 
 
 def check(m: dict | None = None, root: pathlib.Path = ROOT) -> list[str]:
@@ -322,7 +437,7 @@ def report(m: dict | None = None) -> str:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("sync"); sub.add_parser("check"); sub.add_parser("report")
+    sub.add_parser("sync"); sub.add_parser("check"); sub.add_parser("report"); sub.add_parser("weight")
     ip = sub.add_parser("import"); ip.add_argument("pack"); ip.add_argument("--apply", action="store_true")
     a = ap.parse_args(argv)
     if a.cmd == "sync":
@@ -332,6 +447,9 @@ def main(argv: list[str] | None = None) -> int:
         print("\n".join(errs) if errs else "manifiesto de recursos OK"); return 1 if errs else 0
     if a.cmd == "report":
         print(report()); return 0
+    if a.cmd == "weight":
+        w = landing_weight()
+        print(f"arte de la landing: inicial {w['initial_bytes'] / 1024:.0f} KB · total {w['total_bytes'] / 1024:.0f} KB"); return 0
     m = load()
     pack, tmp = _open_pack(pathlib.Path(a.pack))
     try:

@@ -31,10 +31,10 @@ for (const lang of ['es', 'en']) {
       const imgs = await page.evaluate(() => [...document.querySelectorAll('img[data-asset]')].map((i) => ({ id: i.dataset.asset, src: i.getAttribute('src'), w: i.naturalWidth })));
       for (const i of imgs) {
         assert.ok(i.w > 0, `${i.id} no cargó`);
-        if (FINAL[i.id]) assert.equal(i.src, FINAL[i.id].file.replace('content/art/', 'assets/art/'), i.id);
+        if (FINAL[i.id]) assert.match(i.src, new RegExp(`^assets/art/web/${i.id.replace(/\./g, '\\.')}-\\d+-[0-9a-f]{10}\\.webp$`), i.id); // ART-6: variante ligera
       }
       assert.ok(imgs.some((i) => FINAL[i.id]), 'hay arte final en la landing');
-      assert.match(await page.getAttribute('link[rel=icon]', 'href'), /final\/brand\/brand\.favicon\.png$/);
+      assert.match(await page.getAttribute('link[rel=icon]', 'href'), /^assets\/art\/web\/brand\.favicon-64-[0-9a-f]{10}\.png$/);
       // Aclaración: subtítulo + etiqueta visible sobre cada una de las 4 pantallas
       assert.match(await page.textContent('#demo .sub'), SUB[lang]);
       const tags = page.locator('#demo figure .concept-tag');
@@ -47,11 +47,11 @@ for (const lang of ['es', 'en']) {
       }
       // Los íconos de mundos con arte final se usan en las tarjetas del catálogo
       const worldSrcs = await page.evaluate(() => [...document.querySelectorAll('img')].map((i) => i.getAttribute('src')));
-      assert.ok(worldSrcs.includes('assets/art/final/worlds/world.mexican_kitchen.icon.png'));
+      assert.ok(worldSrcs.some((s) => /^assets\/art\/web\/world\.mexican_kitchen\.icon-128-[0-9a-f]{10}\.webp$/.test(s || '')));
       // Art Pack 2.0: las ilustraciones de vocabulario de la landing son finales
       const vocab = imgs.filter((i) => i.id.startsWith('vocab.'));
       assert.ok(vocab.length >= 4);
-      for (const v of vocab) assert.match(v.src, /^assets\/art\/final\/vocab\/vocab\.[a-z]+\.png$/, v.id);
+      for (const v of vocab) assert.match(v.src, /^assets\/art\/web\/vocab\.[a-z]+-140-[0-9a-f]{10}\.webp$/, v.id);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       assert.ok(overflow <= 0, `desbordamiento ${overflow}px`);
       assert.deepEqual(errors, []);

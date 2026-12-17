@@ -60,7 +60,7 @@ window.CATALOG = {
     "cultural": "pending",
     "pedagogical": "pending"
    },
-   "art": "assets/art/final/worlds/world.magical_village.icon.png"
+   "art": "assets/art/web/world.magical_village.icon-128-b0a06afc02.webp"
   },
   {
    "world_id": "mexican_kitchen",
@@ -95,7 +95,7 @@ window.CATALOG = {
     "cultural": "pending",
     "pedagogical": "pending"
    },
-   "art": "assets/art/final/worlds/world.mexican_kitchen.icon.png"
+   "art": "assets/art/web/world.mexican_kitchen.icon-128-1f51db67f9.webp"
   },
   {
    "world_id": "first_spanish_words",

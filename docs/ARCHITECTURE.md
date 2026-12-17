@@ -25,6 +25,13 @@ Principio: el acceso se decide **por mundo**. Un producto (individual o paquete)
   - los generadores de videos e imágenes usan `asset_paths.js`, que se genera desde el manifiesto;
   - la lotería imprimible resuelve por id.
 - **Integración:** `python3 tools/art/assets.py import <pack> [--apply]` valida el Art Pack (formato, proporción, tamaño, transparencia, seguridad del SVG, procedencia) y copia los archivos a `content/art/final/`. Los placeholders se conservan. Ver docs/ART_PACK_SPEC.md.
+- **Variantes web ligeras (ART-6, D-024):**
+  - la landing no sirve los originales del Art Pack;
+  - `assets.py sync` genera con ffmpeg una variante por uso: WebP al doble del `width` de la etiqueta (retina), íconos de mundo a 128 px y favicon PNG de 64 px;
+  - el nombre lleva el hash del original y de la receta (`<asset_id>-<ancho>-<hash>.webp`): solo se regenera si el arte cambia y no hay caché vieja;
+  - las variantes se versionan, así que sin ffmpeg se reutilizan; se borran las huérfanas;
+  - los anuncios, los videos y la lotería impresa siguen usando los originales de `content/art/final/`;
+  - presupuesto de peso: ≤ 300 KB de arte inicial y ≤ 1.5 MB en total (prueba `test_landing_art_weight_budget`); medir con `python3 tools/art/assets.py weight`.
 - **Flutter (en pausa):** cuando se reanude, el `pubspec.yaml` y las rutas del juego se generarán desde el mismo manifiesto.
 
 ## Entidades del brief §5 → implementación

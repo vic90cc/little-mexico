@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Actualizado:** 2026-12-17 (Art Pack 2.0 integrado: vocabulario completo; ver SESSION_CHECKPOINT.md) · **Fase:** 0 (validación comercial) · **Gate:** pendiente. Sin pagos ni datos reales, **no hay validación**.
+**Actualizado:** 2026-12-17 (Art Pack 2.0 integrado; arte web ligero ART-6; ver SESSION_CHECKPOINT.md) · **Fase:** 0 (validación comercial) · **Gate:** pendiente. Sin pagos ni datos reales, **no hay validación**.
 
 **Aprobado por el fundador:** ciudad piloto LA (D-003), formulario y reserva en modo prueba (D-010) y el **cambio a compras únicas por mundo y paquetes** (D-011, que reemplaza los precios de suscripción de D-009). Los precios v2 son hipótesis.
 
@@ -21,6 +21,7 @@
 | **Arquitectura de recursos para el Art Pack externo** (45 slots por asset_id, importador con validación, especificación para ChatGPT) | ✅ implementado y probado |
 | **Art Pack 1.0 integrado (parcial):** Milo oficial (aprobado por el fundador), favicon, 4 pantallas de concepto, íconos de *Mi pueblito mágico* y *La cocina de la abuela* | ✅ validado (0 errores), integrado, con landing, anuncios, 4 videos y lotería regenerados; ⏳ faltan 27 slots requeridos (placeholders) y la revisión cultural (A6) | `content/art/final/`, `docs/evidence/art-pack-v1/` | `content/art/asset_manifest.json`, `tools/art/assets.py`, `docs/ART_PACK_SPEC.md` (D-022) |
 | **Art Pack 2.0 integrado:** las 16 ilustraciones de la lotería; vocabulario D-023 (nopal, pirámide, flor = dalia, casa colonial; cempasúchil reservado para Día de Muertos) | ✅ validado (0 errores) e integrado; lotería, landing, anuncios y 4 videos regenerados. Faltan 11 íconos de mundo y la revisión cultural de 8 ilustraciones | `docs/evidence/art-pack-v2/` |
+| **Arte web ligero (ART-6, D-024):** la landing sirve variantes WebP generadas al sincronizar | ✅ arte descargado 7534 → 825 KB; carga inicial 1952 → 114 KB; sin pérdida visible; presupuesto vigilado por pruebas | `docs/evidence/art-6-web-variants/` |
 | Respuesta de Muse revisada; T1 final propuesto (D-019). Etsy fuera de alcance (D-020) | ✅ revisión; ⛔ A3 | `business/muse/reports/`, videos `A2-roots-en.mp4` y `B2-words-en.mp4` |
 | Formulario y reserva en modo prueba local | ✅ local; ⛔ «live» (A1, A2, A5) | `tools/test_server/`, docs/TEST_MODE.md |
 | FinOps de compra única y rentabilidad por mundo | ✅ (hipótesis) | `business/finops/`, FINOPS.md §3 |
@@ -39,7 +40,7 @@ Salidas completas: `docs/evidence/test-runs/2026-12-17/` (índice en su README.m
 
 | Comando | Resultado |
 |---|---|
-| `python3 -m pytest -v tests/python` | **124 passed**. Corrida tras integrar el Art Pack 2.0: `docs/evidence/art-pack-v2/check.txt` |
+| `python3 -m pytest -v tests/python` | **128 passed**. Corrida tras ART-6: `docs/evidence/art-6-web-variants/check.txt` |
 | `node --test tests/landing/*.test.js` | **37 pass, 0 fail**: 15 demo + 4 modo prueba + 9 modo live/Netlify + 5 tienda parental + **4 Art Pack** (arte final, vocabulario final y «Concepto ilustrado» visibles en ES/EN, móvil y escritorio) |
 | `dart analyze` + `dart test` (`packages/little_commerce`) | **No issues; 35 passed** |
 | `python3 tools/deploy/build_netlify.py` | Se niega con `deploy/site.config.json` vacío (esperado); `--preview` arma la carpeta con franja «NO PUBLICAR» |

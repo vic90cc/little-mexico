@@ -1,0 +1,257 @@
+manifiesto de recursos OK
+catalog.js generado (13 mundos, 17 productos)
+AVISO: catalog.js cambió; revisa y haz commit
+........................................................................ [ 56%]
+........................................................                 [100%]
+128 passed in 18.72s
+TAP version 13
+# Subtest: art pack es/movil: arte final visible, pantallas marcadas como concepto ilustrado
+ok 1 - art pack es/movil: arte final visible, pantallas marcadas como concepto ilustrado
+  ---
+  duration_ms: 1329.395997
+  type: 'test'
+  ...
+# Subtest: art pack es/escritorio: arte final visible, pantallas marcadas como concepto ilustrado
+ok 2 - art pack es/escritorio: arte final visible, pantallas marcadas como concepto ilustrado
+  ---
+  duration_ms: 801.248811
+  type: 'test'
+  ...
+# Subtest: art pack en/movil: arte final visible, pantallas marcadas como concepto ilustrado
+ok 3 - art pack en/movil: arte final visible, pantallas marcadas como concepto ilustrado
+  ---
+  duration_ms: 1150.312051
+  type: 'test'
+  ...
+# Subtest: art pack en/escritorio: arte final visible, pantallas marcadas como concepto ilustrado
+ok 4 - art pack en/escritorio: arte final visible, pantallas marcadas como concepto ilustrado
+  ---
+  duration_ms: 934.609152
+  type: 'test'
+  ...
+# Subtest: render es/desktop: sin red, sin errores, sin desbordamiento, evidencia
+ok 5 - render es/desktop: sin red, sin errores, sin desbordamiento, evidencia
+  ---
+  duration_ms: 773.494401
+  type: 'test'
+  ...
+# Subtest: render es/mobile: sin red, sin errores, sin desbordamiento, evidencia
+ok 6 - render es/mobile: sin red, sin errores, sin desbordamiento, evidencia
+  ---
+  duration_ms: 347.731105
+  type: 'test'
+  ...
+# Subtest: render en/desktop: sin red, sin errores, sin desbordamiento, evidencia
+ok 7 - render en/desktop: sin red, sin errores, sin desbordamiento, evidencia
+  ---
+  duration_ms: 465.712823
+  type: 'test'
+  ...
+# Subtest: render en/mobile: sin red, sin errores, sin desbordamiento, evidencia
+ok 8 - render en/mobile: sin red, sin errores, sin desbordamiento, evidencia
+  ---
+  duration_ms: 365.132249
+  type: 'test'
+  ...
+# Subtest: i18n: EN no deja textos en español en elementos traducibles clave
+ok 9 - i18n: EN no deja textos en español en elementos traducibles clave
+  ---
+  duration_ms: 250.840819
+  type: 'test'
+  ...
+# Subtest: mensajes (EXP-C/D): v=a|b y msg=edu|nofee cambian solo titular y bajada; mismos precios
+ok 10 - mensajes (EXP-C/D): v=a|b y msg=edu|nofee cambian solo titular y bajada; mismos precios
+  ---
+  duration_ms: 950.28383
+  type: 'test'
+  ...
+# Subtest: precios mostrados = business/catalog/catalog.json (pago único, USD y MXN)
+ok 11 - precios mostrados = business/catalog/catalog.json (pago único, USD y MXN)
+  ---
+  duration_ms: 254.857966
+  type: 'test'
+  ...
+# Subtest: mundos: 1 gratuito + 12 propuestos desde el catálogo, sin botones de compra
+ok 12 - mundos: 1 gratuito + 12 propuestos desde el catálogo, sin botones de compra
+  ---
+  duration_ms: 232.818554
+  type: 'test'
+  ...
+# Subtest: ofertas (EXP-A/B/E): resaltado de precio y suscripción solo como idea etiquetada
+ok 13 - ofertas (EXP-A/B/E): resaltado de precio y suscripción solo como idea etiquetada
+  ---
+  duration_ms: 731.850875
+  type: 'test'
+  ...
+# Subtest: i18n: todos los textos traducibles cambian entre ES y EN
+ok 14 - i18n: todos los textos traducibles cambian entre ES y EN
+  ---
+  duration_ms: 341.772584
+  type: 'test'
+  ...
+# Subtest: formulario: estados de validación y modo demo sin red ni almacenamiento
+ok 15 - formulario: estados de validación y modo demo sin red ni almacenamiento
+  ---
+  duration_ms: 4377.707485
+  type: 'test'
+  ...
+# Subtest: privacidad infantil: ningún campo sobre menores; sin trackers en el código
+ok 16 - privacidad infantil: ningún campo sobre menores; sin trackers en el código
+  ---
+  duration_ms: 174.629038
+  type: 'test'
+  ...
+# Subtest: accesibilidad básica: un h1, jerarquía, alt, etiquetas, foco y objetivos táctiles
+ok 17 - accesibilidad básica: un h1, jerarquía, alt, etiquetas, foco y objetivos táctiles
+  ---
+  duration_ms: 149.236832
+  type: 'test'
+  ...
+# Subtest: modo demo (repo): sin banner de prueba ni sección de reserva
+ok 18 - modo demo (repo): sin banner de prueba ni sección de reserva
+  ---
+  duration_ms: 151.070547
+  type: 'test'
+  ...
+# Subtest: honestidad: la página declara concepto, sin fecha, sin cobro; el PDF existe
+ok 19 - honestidad: la página declara concepto, sin fecha, sin cobro; el PDF existe
+  ---
+  duration_ms: 301.235047
+  type: 'test'
+  ...
+# Subtest: build: formulario estático para Netlify con todos los campos que envía app.js; cabeceras de seguridad
+ok 20 - build: formulario estático para Netlify con todos los campos que envía app.js; cabeceras de seguridad
+  ---
+  duration_ms: 86.395758
+  type: 'test'
+  ...
+# Subtest: live: registro real llega a Netlify (urlencoded, form-name, mundos), sin red externa ni errores
+ok 21 - live: registro real llega a Netlify (urlencoded, form-name, mundos), sin red externa ni errores
+  ---
+  duration_ms: 3060.02189
+  type: 'test'
+  ...
+# Subtest: live: URL de T1 A2-roots-en muestra mensaje, US$4.99 destacado, «en desarrollo» y guarda la campaña
+ok 22 - live: URL de T1 A2-roots-en muestra mensaje, US$4.99 destacado, «en desarrollo» y guarda la campaña
+  ---
+  duration_ms: 5289.412877
+  type: 'test'
+  ...
+# Subtest: live: URL de T1 B2-words-en muestra mensaje, US$4.99 destacado, «en desarrollo» y guarda la campaña
+ok 23 - live: URL de T1 B2-words-en muestra mensaje, US$4.99 destacado, «en desarrollo» y guarda la campaña
+  ---
+  duration_ms: 5279.35669
+  type: 'test'
+  ...
+# Subtest: live: el aviso de privacidad muestra responsable, contacto y proveedor
+ok 24 - live: el aviso de privacidad muestra responsable, contacto y proveedor
+  ---
+  duration_ms: 229.433236
+  type: 'test'
+  ...
+# Subtest: live: la trampa anti-spam llena no envía nada
+ok 25 - live: la trampa anti-spam llena no envía nada
+  ---
+  duration_ms: 343.901102
+  type: 'test'
+  ...
+# Subtest: live: error del servidor muestra mensaje y no confirma
+ok 26 - live: error del servidor muestra mensaje y no confirma
+  ---
+  duration_ms: 2817.484838
+  type: 'test'
+  ...
+# Subtest: live: configuración incompleta bloquea el formulario y muestra aviso
+ok 27 - live: configuración incompleta bloquea el formulario y muestra aviso
+  ---
+  duration_ms: 125.918801
+  type: 'test'
+  ...
+# Subtest: live: evidencia visual en móvil y escritorio, sin desbordamiento
+ok 28 - live: evidencia visual en móvil y escritorio, sin desbordamiento
+  ---
+  duration_ms: 732.648974
+  type: 'test'
+  ...
+# Subtest: puerta parental: respuesta incorrecta no entra; correcta sí
+ok 29 - puerta parental: respuesta incorrecta no entra; correcta sí
+  ---
+  duration_ms: 348.741202
+  type: 'test'
+  ...
+# Subtest: catálogo real: hoy todo es «Próximamente» y no hay botón de compra
+ok 30 - catálogo real: hoy todo es «Próximamente» y no hay botón de compra
+  ---
+  duration_ms: 187.095749
+  type: 'test'
+  ...
+# Subtest: paquete con un mundo ya adquirido: muestra lo nuevo, exige confirmación y recomienda individuales
+ok 31 - paquete con un mundo ya adquirido: muestra lo nuevo, exige confirmación y recomienda individuales
+  ---
+  duration_ms: 416.876353
+  type: 'test'
+  ...
+# Subtest: paquetes sin contenido nuevo se ocultan; restaurar es idempotente
+ok 32 - paquetes sin contenido nuevo se ocultan; restaurar es idempotente
+  ---
+  duration_ms: 460.563294
+  type: 'test'
+  ...
+# Subtest: sin datos guardados ni contenido infantil comercial; móvil sin desbordamiento
+ok 33 - sin datos guardados ni contenido infantil comercial; móvil sin desbordamiento
+  ---
+  duration_ms: 274.66855
+  type: 'test'
+  ...
+# Subtest: banner de prueba visible y reserva visible con términos y monto del catálogo
+ok 34 - banner de prueba visible y reserva visible con términos y monto del catálogo
+  ---
+  duration_ms: 310.449592
+  type: 'test'
+  ...
+# Subtest: registro real en modo prueba: correo no de prueba rechazado; correo de prueba guardado
+ok 35 - registro real en modo prueba: correo no de prueba rechazado; correo de prueba guardado
+  ---
+  duration_ms: 1963.126041
+  type: 'test'
+  ...
+# Subtest: reserva: exige aceptar términos; pago simulado regresa con confirmación
+ok 36 - reserva: exige aceptar términos; pago simulado regresa con confirmación
+  ---
+  duration_ms: 2623.04145
+  type: 'test'
+  ...
+# Subtest: reserva cancelada: mensaje sin cargo
+ok 37 - reserva cancelada: mensaje sin cargo
+  ---
+  duration_ms: 790.644567
+  type: 'test'
+  ...
+1..37
+# tests 37
+# suites 0
+# pass 37
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18276.468286
+# Embudo de validación — DATOS REALES
+
+Sin filas. No hay datos reales todavía: ninguna campaña se ha lanzado.
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+Analyzing little_commerce...
+No issues found!
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
++35: All tests passed!
+MUSE_CAMPAIGN_KIT armado en dist/

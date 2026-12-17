@@ -151,3 +151,18 @@ Formato: ID · fecha · decisión · alternativas · razón · evidencia · apro
   - `arbol.svg` y `globo.svg` se conservan solo como placeholders de íconos de mundo;
   - el Art Pack 2.0 no reemplaza arte de la 1.0 (prueba `test_art_pack_v1_partial_integration`).
 - **Sin cambios:** catálogo, precios, compras y estrategia comercial.
+
+## D-024 · 2026-12-17 · Variantes web ligeras del arte en la landing (ART-6)
+- **Decisión (aprobada por el fundador):** la landing sirve variantes WebP generadas al sincronizar, no los originales del Art Pack. El favicon es un PNG de 64 px.
+- **Medición** (Chromium, `?lang=es`; evidencia en `docs/evidence/art-6-web-variants/`):
+  - arte descargado en escritorio: 7534 KB → **825 KB**;
+  - página completa: 8555 KB → **1846 KB**;
+  - arte de carga inicial (sin `loading=lazy`), según `assets.py weight`: 1952 KB → **114 KB**;
+  - carpeta `apps/landing`: 18 MB → 8 MB.
+- **Detalles:**
+  - WebP calidad 82, al doble del ancho mostrado;
+  - se escala en RGBA antes de codificar para evitar alfa residual (se veía un cuadro tenue detrás de Milo);
+  - el hash en el nombre evita cachés viejas;
+  - para generar variantes nuevas hace falta ffmpeg; si no está, se reutilizan las versionadas.
+- **Compatibilidad:** WebP funciona en Safari 14+, Chrome y Firefox. No hay fallback a PNG para navegadores anteriores a 2020.
+- **Sin cambios:** el arte original, los anuncios, los videos, la lotería, el catálogo, los precios y las compras.

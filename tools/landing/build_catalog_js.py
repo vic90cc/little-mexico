@@ -15,7 +15,7 @@ import assets  # noqa: E402  (registro de recursos, D-022)
 catalog = json.loads((ROOT / "business/catalog/catalog.json").read_text(encoding="utf-8"))
 _manifest = assets.load()
 for _w in catalog["worlds"]:  # el catálogo guarda art_id; la landing recibe la ruta resuelta
-    _w["art"] = assets.landing_src(_w["art_id"], _manifest)
+    _w["art"] = assets.web_src(_w["art_id"], assets.WORLD_ICON_PX, _manifest)  # variante ligera (ART-6)
 experiments = json.loads((ROOT / "business/experiments/experiments.json").read_text(encoding="utf-8"))
 out = ROOT / "apps/landing/catalog.js"
 out.write_text(

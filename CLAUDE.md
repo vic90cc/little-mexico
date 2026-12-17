@@ -66,7 +66,7 @@ python3 -m pytest -q tests/python              # catálogo, análisis, FinOps, p
 node --test tests/landing/*.test.js            # E2E de la landing (Chromium local de Playwright)
 python3 tools/landing/build_catalog_js.py      # tras editar catalog.json o experiments.json
 (cd packages/little_commerce && dart test)     # lógica de compras (PATH=/opt/flutter/bin:$PATH en este contenedor)
-python3 tools/art/assets.py check|report|sync     # registro de recursos por asset_id (D-022)
+python3 tools/art/assets.py check|report|sync|weight  # registro por asset_id (D-022); sync genera las variantes web ligeras con ffmpeg (D-024)
 python3 tools/art/assets.py import <pack.zip> [--apply]  # validar / integrar el Little México Art Pack (docs/ART_PACK_SPEC.md)
 python3 tools/lead_magnet/build_loteria.py && node tools/lead_magnet/print_pdf.js && bash tools/art/sync_landing_assets.sh
 python3 business/analytics/analyze.py [--synthetic]

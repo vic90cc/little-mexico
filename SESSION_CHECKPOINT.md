@@ -2,7 +2,7 @@
 
 > Léelo **primero** al iniciar cada sesión y actualízalo después de cada incremento relevante (D-021).
 
-**Última actualización:** 2026-12-17 · Art Pack 2.0 integrado (24 de 35 slots requeridos; vocabulario D-023)
+**Última actualización:** 2026-12-17 · ART-6: variantes web ligeras del arte (D-024). Art Pack 2.0 integrado (24 de 35 slots requeridos)
 
 ## Fase actual
 **Fase 0 — Validación comercial.** El gate GO **no** se ha superado: no hay pagos ni datos reales. El juego Flutter sigue pausado (`apps/mobile/PAUSED.md`). No se desarrollan mundos nuevos.
@@ -11,13 +11,24 @@
 - **Repositorio:** `vic90cc/radar-competitivo-ai-saas-de-inteligencia-competitiva`, rama `main`, en `/home/user/radar-competitivo-ai-saas-de-inteligencia-competitiva`.
   - Contiene el historial completo de Little México; el README inicial se reemplazó.
   - La carpeta antigua `/home/user/little-mexico` ya no se usa.
-- **Commit:** el último de `main` («Integrar Little México Art Pack 2.0…»), ya subido.
-- **Verificación:** `bash scripts/check.sh` con exit 0: pytest 124, E2E 37/37; `dart analyze` sin hallazgos y `dart test` 35 (con `PATH=/opt/flutter/bin:$PATH`). Evidencia: `docs/evidence/art-pack-v2/`.
+- **Commit:** el último de `main` («Variantes web ligeras del arte (ART-6)…»), ya subido.
+- **Verificación:** `bash scripts/check.sh` con exit 0: pytest 128, E2E 37/37; `dart analyze` sin hallazgos y `dart test` 35 (con `PATH=/opt/flutter/bin:$PATH`). Evidencia: `docs/evidence/art-6-web-variants/` y `docs/evidence/art-pack-v2/`.
 
 ## Tarea en ejecución
-Ninguna interrumpida. El Art Pack 2.0 quedó integrado: las 16 ilustraciones de la lotería, con el vocabulario D-023 (nopal, pirámide, flor = dalia, casa colonial; el cempasúchil se reserva para Día de Muertos). La 1.0 no cambió. **Se espera la siguiente entrega:** los 11 íconos de mundo; primero `world.xochimilco.icon`, que hoy muestra el Milo antiguo.
+Ninguna interrumpida. ART-6 terminado: la landing sirve variantes WebP (arte descargado 7.5 MB → 0.8 MB). **Se espera el Art Pack 3.0** con los 11 íconos de mundo; primero `world.xochimilco.icon`, que hoy muestra el Milo antiguo.
 
-## Archivos del último incremento (Art Pack 2.0)
+## Archivos del incremento ART-6
+- **Código:**
+  - `tools/art/assets.py`: `web_src`, `webp_size`, `landing_weight`, el comando `weight`, y `sync` ya sin copiar `final/`;
+  - `tools/landing/build_catalog_js.py`: íconos de mundo de 128 px.
+- **Generados:**
+  - `apps/landing/assets/art/web/*` (13 variantes);
+  - se eliminó `apps/landing/assets/art/final/` (eran copias de los originales);
+  - `index.html` y `catalog.js`.
+- **Pruebas:** `tests/python/test_assets.py` (+4) y `tests/landing/artpack.test.js`.
+- **Documentación:** `docs/ARCHITECTURE.md`, `docs/ART_PACK_SPEC.md`, `docs/TEST_STRATEGY.md`, `DECISIONS.md` (D-024) y `CLAUDE.md`.
+
+## Archivos del incremento anterior (Art Pack 2.0)
 - **Migración (commit propio):**
   - `tools/art/build_vocab_svgs.py`: lista `LOTERIA`, nota «dalia» y placeholders `nopal.svg` y `piramide.svg`;
   - `content/art/vocab/index.json` (ahora con `asset_id`);
@@ -54,6 +65,7 @@ Ninguna interrumpida. El Art Pack 2.0 quedó integrado: las 16 ilustraciones de 
 | D-020 | Etsy fuera de Little México |
 | D-021 | Este checkpoint |
 | D-022 | Arte definitivo externo (ChatGPT); recursos por asset_id. Art Pack 1.0 integrado (Milo oficial aprobado por el fundador) |
+| D-024 | Variantes web ligeras del arte en la landing (ART-6) |
 | D-023 | Vocabulario de la lotería: nopal, pirámide, flor = dalia, casa colonial; cempasúchil reservado para Día de Muertos. Art Pack 2.0 integrado |
 
 **Propuesta pendiente de tu aprobación:** D-019, la primera tanda:
@@ -75,5 +87,4 @@ Ninguna interrumpida. El Art Pack 2.0 quedó integrado: las 16 ilustraciones de 
 
 ## Siguiente acción exacta
 - **Si llega el Art Pack 3.0 (íconos de mundo):** `python3 tools/art/assets.py import <zip>`, después `--apply`, regenerar (`build_catalog_js`, lotería, `sync_landing_assets`, `build_ad_stills`, `render.js`), `bash scripts/check.sh`, capturas, commit y push.
-- **Si el fundador aprueba ART-6:** generar versiones web ligeras del arte al sincronizar, sin tocar el manifiesto ni la lógica.
 - **Si llegan los 3 datos del aviso:** `python3 tools/deploy/build_netlify.py`, luego `node --test tests/landing/live.test.js`, y entregar el ZIP para Netlify Drop.

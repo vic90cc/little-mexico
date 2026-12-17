@@ -120,10 +120,62 @@ def test_generated_files_are_in_sync():
     paths = json.loads(re.search(r"window\.ASSET_PATHS = (\{.*\});", js, re.S).group(1))
     assert paths == {s["id"]: s["file"] for s in M["slots"] if s["file"]}, "ejecuta python3 tools/art/assets.py sync"
     html = (ROOT / "apps/landing/index.html").read_text(encoding="utf-8")
-    assert assets.rewrite_html(html, M) == html, "ejecuta python3 tools/art/assets.py sync"
+    assert assets.rewrite_html(html, M, build=False) == html, "ejecuta python3 tools/art/assets.py sync"
     for s in M["slots"]:
-        if s["file"]:
+        if s["file"] and s["status"] != "final":
             assert (ROOT / "apps/landing" / assets.landing_src(s["id"], M)).is_file(), s["id"]
+    # ART-6: los originales del Art Pack no se publican en la landing (solo sus variantes web)
+    assert not (ROOT / "apps/landing/assets/art/final").exists()
+
+
+WEB = ROOT / "apps/landing/assets/art/web"
+BUDGET_INITIAL_KB, BUDGET_TOTAL_KB = 300, 1500   # ART-6: presupuesto de peso del arte de la landing
+
+
+def _landing_srcs():
+    html = (ROOT / "apps/landing/index.html").read_text(encoding="utf-8")
+    js = (ROOT / "apps/landing/catalog.js").read_text(encoding="utf-8")
+    tags = re.findall(r"<(?:img|link)\b[^>]*\bdata-asset=[^>]*>", html)
+    return tags, set(re.findall(r'"art":\s*"([^"]+)"', js))
+
+
+def test_landing_serves_light_web_variants_of_final_art():
+    tags, world_srcs = _landing_srcs()
+    used = set()
+    for tag in tags:
+        aid = re.search(r'data-asset="([^"]+)"', tag).group(1)
+        src = re.search(r'\b(?:src|href)="([^"]+)"', tag).group(1)
+        if REG[aid]["status"] != "final":
+            continue
+        assert src.startswith("assets/art/web/"), (aid, src)
+        used.add(src)
+        data = (ROOT / "apps/landing" / src).read_bytes()
+        if tag.startswith("<link"):
+            info = assets.png_info(data)
+            assert src.endswith(".png") and info["width"] <= assets.FAVICON_PX and info["metadata"] == []
+        else:
+            w, h = assets.webp_size(data)
+            shown = int(re.search(r'\bwidth="(\d+)"', tag).group(1))
+            assert w <= 2 * shown and w == min(2 * shown, assets.png_info((ROOT / REG[aid]["file"]).read_bytes())["width"]), aid
+        assert src == assets.web_src(aid, None if tag.startswith("<link") else shown, M, build=False), "variante desactualizada"
+    for src in world_srcs:
+        if src.startswith("assets/art/web/"):
+            used.add(src)
+            assert assets.webp_size((ROOT / "apps/landing" / src).read_bytes())[0] <= 2 * assets.WORLD_ICON_PX
+    assert {f"assets/art/web/{f.name}" for f in WEB.iterdir()} == used, "variantes huérfanas o faltantes: ejecuta sync"
+
+
+def test_landing_art_weight_budget():
+    w = assets.landing_weight()
+    assert w["initial_bytes"] <= BUDGET_INITIAL_KB * 1024, w
+    assert w["total_bytes"] <= BUDGET_TOTAL_KB * 1024, w
+
+
+def test_webp_size_parser():
+    vp8x = b"RIFF" + b"\0" * 4 + b"WEBPVP8X" + b"\0" * 4 + b"\x10\0\0\0" + (719).to_bytes(3, "little") + (359).to_bytes(3, "little")
+    assert assets.webp_size(vp8x) == (720, 360)
+    with pytest.raises(ValueError):
+        assets.webp_size(b"\x89PNG\r\n\x1a\n")
 
 
 def test_no_hardcoded_art_paths_in_code():
@@ -214,9 +266,10 @@ def test_apply_integrates_pack_and_updates_derived_files(tmp_path):
     assert assets.png_info(data)["metadata"] == [] and b"someone" not in data
     html = (repo / "apps/landing/index.html").read_text(encoding="utf-8")
     tag = re.search(r'<img data-asset="screen\.map"[^>]*>', html).group(0)
-    assert 'src="assets/art/final/screens/screen.map.png"' in tag and 'width="800" height="450"' in tag
-    assert 'data-asset="vocab.sol" src="assets/art/final/vocab/vocab.sol.png"' in html
-    assert (repo / "apps/landing/assets/art/final/vocab/vocab.sol.png").is_file()
+    assert re.search(r'src="assets/art/web/screen\.map-1600-[0-9a-f]{10}\.webp"', tag) and 'width="800" height="450"' in tag
+    sol = re.search(r'data-asset="vocab\.sol" src="(assets/art/web/vocab\.sol-140-[0-9a-f]{10}\.webp)"', html)
+    assert sol and assets.webp_size((repo / "apps/landing" / sol.group(1)).read_bytes()) == (140, 140)
+    assert not (repo / "apps/landing/assets/art/final").exists(), "los originales no se copian a la landing"
     paths = (repo / "content/art/asset_paths.js").read_text(encoding="utf-8")
     assert '"world.mexican_kitchen.icon": "content/art/final/worlds/world.mexican_kitchen.icon.png"' in paths
     assert m["art_packs"][-1]["pack_version"] == "SYN-0.1"
@@ -229,7 +282,7 @@ def test_catalog_js_resolves_world_art_through_manifest():
     js = (ROOT / "apps/landing/catalog.js").read_text(encoding="utf-8")
     cat = json.loads(re.search(r"window\.CATALOG = (\{.*?\});\nwindow\.EXPERIMENTS", js, re.S).group(1))
     for w in cat["worlds"]:
-        assert w["art"] == assets.landing_src(w["art_id"], M)
+        assert w["art"] == assets.web_src(w["art_id"], assets.WORLD_ICON_PX, M, build=False)
 
 
 def test_art_pack_spec_documents_every_slot():
@@ -246,3 +299,18 @@ def test_art_pack_spec_documents_every_slot():
         assert sp["aspect_label"] in doc and f"{sp['min_width']} px" in doc
     assert f"Requeridos ({sum(s['required'] for s in M['slots'])})" in doc
     assert f"Opcionales ({sum(not s['required'] for s in M['slots'])})" in doc
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="decodificar WebP requiere ffmpeg")
+def test_transparent_web_variants_keep_a_fully_transparent_background():
+    """Regresión ART-6: sin alfa residual en el fondo (se veía un cuadro tenue detrás de Milo)."""
+    import subprocess
+    for f in sorted(WEB.glob("*.webp")):
+        aid = f.name.rsplit("-", 2)[0]
+        if not REG[aid]["spec"].get("transparent"):
+            continue
+        raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(f), "-vf", "format=rgba", "-frames:v", "1",
+                              "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
+        w, h = assets.webp_size(f.read_bytes())
+        corners = [0, w - 1, (h - 1) * w, h * w - 1]
+        assert all(raw[i * 4 + 3] == 0 for i in corners), f.name

@@ -97,7 +97,9 @@ bash scripts/check.sh                                                           
 Qué hace `--apply`:
 - copia cada archivo a `content/art/final/<grupo>/<asset_id>.<ext>` y elimina los metadatos de los PNG;
 - marca el slot como `final`, guarda `placeholder_file` y registra el paquete en `art_packs`;
-- regenera `content/art/asset_paths.js`, reescribe `src` y el alto proporcional de las imágenes de `index.html` y copia todo a `apps/landing/assets/art/`.
+- regenera `content/art/asset_paths.js`, reescribe `src` y el alto proporcional de las imágenes de `index.html`, y genera las **variantes web ligeras** de la landing (WebP; ver docs/ARCHITECTURE.md, ART-6). Los originales no se publican en la landing.
+
+Por eso conviene entregar los PNG en la resolución recomendada: el peso del original no afecta a la landing, solo a los anuncios, los videos y la lotería impresa.
 
 Qué **no** cambia:
 - `catalog.json`, precios, productos, compras, textos ni pruebas de negocio;

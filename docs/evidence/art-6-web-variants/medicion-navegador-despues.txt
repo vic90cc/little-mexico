@@ -1,0 +1,2 @@
+escritorio: arte al cargar 825 KB (página 1846 KB); arte tras recorrer toda la página 825 KB (página 1846 KB); imágenes rotas 0
+movil: arte al cargar 815 KB (página 1835 KB); arte tras recorrer toda la página 825 KB (página 1846 KB); imágenes rotas 0
