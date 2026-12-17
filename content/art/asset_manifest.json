@@ -9,8 +9,8 @@
     "es": "Milo de cuerpo completo, de frente, saludando (personaje principal)",
     "en": "Milo full body, front, waving"
    },
-   "file": "content/art/characters/milo.svg",
-   "status": "placeholder",
+   "file": "content/art/final/characters/character.milo.main.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -30,7 +30,9 @@
     "video",
     "lead_magnet",
     "favicon"
-   ]
+   ],
+   "placeholder_file": "content/art/characters/milo.svg",
+   "pack_version": "1.0"
   },
   {
    "id": "brand.favicon",
@@ -39,8 +41,8 @@
     "es": "Ícono pequeño del sitio (cara de Milo, legible a 32 px)",
     "en": "Site icon (Milo's face, readable at 32 px)"
    },
-   "file": "content/art/characters/milo.svg",
-   "status": "placeholder",
+   "file": "content/art/final/brand/brand.favicon.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -56,7 +58,9 @@
    },
    "consumers": [
     "landing"
-   ]
+   ],
+   "placeholder_file": "content/art/characters/milo.svg",
+   "pack_version": "1.0"
   },
   {
    "id": "brand.logo.horizontal",
@@ -325,8 +329,8 @@
     "es": "Mapa de Mi pueblito mágico (pantalla de concepto)",
     "en": "Mapa de Mi pueblito mágico (pantalla de concepto)"
    },
-   "file": "content/art/mockups/map.svg",
-   "status": "placeholder",
+   "file": "content/art/final/screens/screen.map.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -344,7 +348,9 @@
     "landing",
     "ads",
     "video"
-   ]
+   ],
+   "placeholder_file": "content/art/mockups/map.svg",
+   "pack_version": "1.0"
   },
   {
    "id": "screen.color_houses",
@@ -353,8 +359,8 @@
     "es": "Juego Las casas de colores (pantalla de concepto)",
     "en": "Juego Las casas de colores (pantalla de concepto)"
    },
-   "file": "content/art/mockups/color_houses.svg",
-   "status": "placeholder",
+   "file": "content/art/final/screens/screen.color_houses.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -372,7 +378,9 @@
     "landing",
     "ads",
     "video"
-   ]
+   ],
+   "placeholder_file": "content/art/mockups/color_houses.svg",
+   "pack_version": "1.0"
   },
   {
    "id": "screen.build_house",
@@ -381,8 +389,8 @@
     "es": "Juego Construye tu casita (pantalla de concepto)",
     "en": "Juego Construye tu casita (pantalla de concepto)"
    },
-   "file": "content/art/mockups/build_house.svg",
-   "status": "placeholder",
+   "file": "content/art/final/screens/screen.build_house.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -400,7 +408,9 @@
     "landing",
     "ads",
     "video"
-   ]
+   ],
+   "placeholder_file": "content/art/mockups/build_house.svg",
+   "pack_version": "1.0"
   },
   {
    "id": "screen.count_pots",
@@ -409,8 +419,8 @@
     "es": "Juego Cuenta las macetas (pantalla de concepto)",
     "en": "Juego Cuenta las macetas (pantalla de concepto)"
    },
-   "file": "content/art/mockups/count_pots.svg",
-   "status": "placeholder",
+   "file": "content/art/final/screens/screen.count_pots.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -428,7 +438,9 @@
     "landing",
     "ads",
     "video"
-   ]
+   ],
+   "placeholder_file": "content/art/mockups/count_pots.svg",
+   "pack_version": "1.0"
   },
   {
    "id": "vocab.sol",
@@ -901,8 +913,8 @@
     "es": "Ícono del mundo «Mi pueblito mágico»",
     "en": "World icon «My Magical Village»"
    },
-   "file": "content/art/vocab/casa.svg",
-   "status": "placeholder",
+   "file": "content/art/final/worlds/world.magical_village.icon.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -920,7 +932,9 @@
     "landing",
     "parent_store",
     "ads"
-   ]
+   ],
+   "placeholder_file": "content/art/vocab/casa.svg",
+   "pack_version": "1.0"
   },
   {
    "id": "world.mexican_kitchen.icon",
@@ -929,8 +943,8 @@
     "es": "Ícono del mundo «La cocina de la abuela»",
     "en": "World icon «Grandma's Kitchen»"
    },
-   "file": "content/art/vocab/taco.svg",
-   "status": "placeholder",
+   "file": "content/art/final/worlds/world.mexican_kitchen.icon.png",
+   "status": "final",
    "required": true,
    "spec": {
     "formats": [
@@ -948,7 +962,9 @@
     "landing",
     "parent_store",
     "ads"
-   ]
+   ],
+   "placeholder_file": "content/art/vocab/taco.svg",
+   "pack_version": "1.0"
   },
   {
    "id": "world.first_spanish_words.icon",
@@ -1259,5 +1275,22 @@
    ]
   }
  ],
- "art_packs": []
+ "art_packs": [
+  {
+   "pack_version": "1.0",
+   "created": "2026-12-17",
+   "tool": "ChatGPT (generación de imágenes; ajuste técnico de dimensiones, encuadre y compresión)",
+   "rights_note": "Arte original generado para Little México sin intención de imitar marcas ni personajes de terceros. Milo fue aprobado visualmente por el fundador; la confirmación de derechos de uso comercial, revisión cultural y aprobación del resto de recursos corresponde al fundador antes de aplicar/publicar.",
+   "slots": [
+    "brand.favicon",
+    "character.milo.main",
+    "screen.build_house",
+    "screen.color_houses",
+    "screen.count_pots",
+    "screen.map",
+    "world.magical_village.icon",
+    "world.mexican_kitchen.icon"
+   ]
+  }
+ ]
 }

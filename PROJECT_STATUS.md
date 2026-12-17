@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Actualizado:** 2026-12-17 (arquitectura del Art Pack; repositorio en GitHub; ver SESSION_CHECKPOINT.md) · **Fase:** 0 (validación comercial) · **Gate:** pendiente. Sin pagos ni datos reales, **no hay validación**.
+**Actualizado:** 2026-12-17 (Art Pack 1.0 integrado de forma parcial; ver SESSION_CHECKPOINT.md) · **Fase:** 0 (validación comercial) · **Gate:** pendiente. Sin pagos ni datos reales, **no hay validación**.
 
 **Aprobado por el fundador:** ciudad piloto LA (D-003), formulario y reserva en modo prueba (D-010) y el **cambio a compras únicas por mundo y paquetes** (D-011, que reemplaza los precios de suscripción de D-009). Los precios v2 son hipótesis.
 
@@ -16,15 +16,16 @@
 | Landing v2 (mundos, precios de pago único, experimentos A–E, formulario con mundos y preferencia de pago) | ✅ local; ⛔ publicación (A1) | `apps/landing/` |
 | **Modo live para Netlify** (envío a Netlify Forms, trampa anti-spam, aviso de privacidad con responsable, cabeceras de seguridad, Open Graph, bloqueo si faltan datos) | ✅ implementado y probado con servidor local que imita Netlify; ⛔ publicación (A1/A2) y tus 3 datos | `tools/deploy/build_netlify.py`, `deploy/site.config.json`, `docs/LAUNCH_GUIDE.md` |
 | Kit de campaña para Muse (brief, hechos de producto, URLs con UTM, reglas de copy, assets, plantillas, prompt) | ✅ | `dist/MUSE_CAMPAIGN_KIT.zip`, `tools/muse/build_kit.py`, `business/muse/MUSE_NEXT_PROMPT.md` |
-| Imágenes fijas 1080×1080 (6 de mensaje ES/EN + 1 de colores) y og.png | 🟡 generadas con arte placeholder; se regeneran con el Art Pack | `content/ads/`, `tools/art/build_ad_stills.js` |
+| Imágenes fijas 1080×1080 (6 de mensaje ES/EN + 1 de colores) y og.png | 🟡 regeneradas con el Art Pack 1.0 (Milo, pantallas e íconos nuevos; vocabulario aún placeholder); falta tu revisión | `content/ads/`, `tools/art/build_ad_stills.js` |
 | Lista de acciones del fundador | ✅ | `FOUNDER_ACTIONS.md` |
-| **Arquitectura de recursos para el Art Pack externo** (45 slots por asset_id, importador con validación, especificación para ChatGPT) | ✅ implementado y probado con un paquete sintético; ⏳ espera el Little México Art Pack | `content/art/asset_manifest.json`, `tools/art/assets.py`, `docs/ART_PACK_SPEC.md` (D-022) |
+| **Arquitectura de recursos para el Art Pack externo** (45 slots por asset_id, importador con validación, especificación para ChatGPT) | ✅ implementado y probado |
+| **Art Pack 1.0 integrado (parcial):** Milo oficial (aprobado por el fundador), favicon, 4 pantallas de concepto, íconos de *Mi pueblito mágico* y *La cocina de la abuela* | ✅ validado (0 errores), integrado, con landing, anuncios, 4 videos y lotería regenerados; ⏳ faltan 27 slots requeridos (placeholders) y la revisión cultural (A6) | `content/art/final/`, `docs/evidence/art-pack-v1/` | `content/art/asset_manifest.json`, `tools/art/assets.py`, `docs/ART_PACK_SPEC.md` (D-022) |
 | Respuesta de Muse revisada; T1 final propuesto (D-019). Etsy fuera de alcance (D-020) | ✅ revisión; ⛔ A3 | `business/muse/reports/`, videos `A2-roots-en.mp4` y `B2-words-en.mp4` |
 | Formulario y reserva en modo prueba local | ✅ local; ⛔ «live» (A1, A2, A5) | `tools/test_server/`, docs/TEST_MODE.md |
 | FinOps de compra única y rentabilidad por mundo | ✅ (hipótesis) | `business/finops/`, FINOPS.md §3 |
 | Priorización de mundos | ✅ (hipótesis; sin demanda observada) | `business/WORLD_PRIORITIZATION.md` |
 | Intercambio con Muse | ✅ plantillas + validador + brief de campaña v2; sin integración | `business/muse/` |
-| Videos de concepto A1 (15 s, ES) y B1 (20 s, EN) | 🟡 hechos **sin voz**; falta tu revisión | `content/video/`, `tools/video/` |
+| Videos de concepto A1, B1, A2-roots-en y B2-words-en | 🟡 regenerados con el Art Pack 1.0, **sin voz**; falta tu revisión | `content/video/`, `tools/video/` |
 | Hosting y formularios (para A1/A2) | ✅ recomendación definitiva (D-016): Netlify Drop + Netlify Forms; dominio opcional en Cloudflare | docs/HOSTING_AND_FORMS.md |
 | Reseñas de la competencia | 🟡 parcial: quejas anecdóticas con fuente; muestra de 30 bloqueada por la red | MARKET_RESEARCH §2 |
 | Agentes y skills | ✅ 5 agentes, 16 skills, 3 reglas | `.claude/` |
@@ -37,8 +38,8 @@ Salidas completas: `docs/evidence/test-runs/2026-12-17/` (índice en su README.m
 
 | Comando | Resultado |
 |---|---|
-| `python3 -m pytest -v tests/python` | **122 passed** (+20 del registro de recursos). Corrida: `docs/evidence/test-runs/2026-12-17-art-pack-arch/` |
-| `node --test tests/landing/*.test.js` | **33 pass, 0 fail**: 15 demo + 4 modo prueba + **9 modo live/Netlify** (incluye las 2 URLs exactas de la primera tanda) + 5 tienda parental. Corrida de Recovery: `docs/evidence/test-runs/2026-12-17-recovery/` |
+| `python3 -m pytest -v tests/python` | **123 passed**. Corrida tras integrar el Art Pack 1.0: `docs/evidence/art-pack-v1/check.txt` |
+| `node --test tests/landing/*.test.js` | **37 pass, 0 fail**: 15 demo + 4 modo prueba + 9 modo live/Netlify + 5 tienda parental + **4 Art Pack** (arte final y «Concepto ilustrado» visibles en ES/EN, móvil y escritorio) |
 | `dart analyze` + `dart test` (`packages/little_commerce`) | **No issues; 35 passed** |
 | `python3 tools/deploy/build_netlify.py` | Se niega con `deploy/site.config.json` vacío (esperado); `--preview` arma la carpeta con franja «NO PUBLICAR» |
 | `python3 tools/muse/build_kit.py` | Kit de 50 archivos; validado por `test_muse_kit.py` |

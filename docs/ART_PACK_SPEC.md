@@ -56,7 +56,7 @@ ChatGPT entrega 1024×1024, 1536×1024 o 1024×1536.
 - **Pantallas (16:9):** genera en 1536×1024 y **recorta a 1536×864**, o escala a 1600×900. El importador rechaza un 3:2 sin recortar.
 - **Logotipo (4:1):** recorta un horizontal a 1600×400.
 - **Transparencia:** pídela explícitamente («fondo transparente, PNG») y revisa que el fondo no venga blanco. El importador rechaza un PNG sin canal alfa donde se requiere transparencia.
-- **Consistencia de Milo:** usa la misma imagen de referencia de Milo en cada conversación, para mantener la pañoleta turquesa, las 3 branquias por lado y las proporciones.
+- **Consistencia de Milo:** usa la misma imagen de referencia de Milo en cada conversación, para mantener el poncho turquesa con rombo naranja y amarillo, las branquias coral (3 por lado), los ojos cafés, la cola moteada y las proporciones del diseño aprobado (Art Pack 1.0).
 
 ## 3. Slots
 

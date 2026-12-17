@@ -1,12 +1,12 @@
 // Renderiza los anuncios de concepto a MP4 (1080x1920, 30 fps, sin audio).
-// Uso: node tools/video/render.js [A1-plaza-es|B1-palabras-en]  → content/video/<id>.mp4
+// Uso: node tools/video/render.js [A1-plaza-es|B1-palabras-en|A2-roots-en|B2-words-en] (sin argumentos: los 4)  → content/video/<id>.mp4
 const { chromium } = require('playwright');
 const { execFileSync } = require('child_process');
 const fs = require('fs'), os = require('os'), path = require('path');
 const ROOT = path.resolve(__dirname, '../..');
 const FPS = 30;
 (async () => {
-  const ids = process.argv.slice(2).length ? process.argv.slice(2) : ['A1-plaza-es', 'B1-palabras-en'];
+  const ids = process.argv.slice(2).length ? process.argv.slice(2) : ['A1-plaza-es', 'B1-palabras-en', 'A2-roots-en', 'B2-words-en'];
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   p.on('request', r => { if (!r.url().startsWith('file://')) throw new Error('petición externa: ' + r.url()); });

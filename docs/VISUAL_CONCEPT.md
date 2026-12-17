@@ -4,24 +4,22 @@
 
 **Estado:** concepto y prototipo. Todo el arte es **original**: vectores escritos en código por el equipo. Es **provisional**: no es arte final ni pasó revisión cultural o pedagógica. Cada mockup lleva una etiqueta visible «CONCEPTO · PROTOTIPO».
 
-## Milo (protagonista)
+## Milo (protagonista) — diseño oficial aprobado (Art Pack 1.0, 2026-12-17)
 
-- **Archivo:** `content/art/characters/milo.svg` (viewBox 200×220).
-- **Especie:** ajolote rosa (*Ambystoma mexicanum*, especie endémica de Xochimilco).
-- **Silueta:** cabeza ancha y redonda con 3 pares de branquias externas a cada lado, con puntas redondeadas de color rosa mexicano. Ojos grandes con dos brillos y sonrisa abierta. Pañoleta turquesa como seña de identidad y cola con aleta suave.
-- **Paleta:**
-  - cuerpo: #F7A1C4 → #E83E8C;
-  - branquias: #E83E8C;
-  - pañoleta: #19B5B0;
-  - línea: #3A2A3E.
-- **Proporciones:** la cabeza ocupa ~55% de la altura (lectura «bebé» a 3–5 años).
-- **Reglas de consistencia (iniciales):**
-  - siempre lleva la pañoleta turquesa;
-  - siempre muestra 3 branquias por lado;
-  - no lleva ropa estereotipada (sombrero de charro, sarape) como chiste;
-  - tiene expresiones amables;
-  - nunca da miedo ni muestra sarcasmo.
-- **Pendiente:** Character Bible completa (vistas, expresiones, poses y voz) en la Fase 1.
+- **Archivo vigente:** `asset_id` `character.milo.main` → `content/art/final/characters/character.milo.main.png`. Lo aprobó el fundador; se generó con ChatGPT (variante B con el poncho de la variante D).
+- **Especie:** ajolote rosa (*Ambystoma mexicanum*, endémico de Xochimilco).
+- **Rasgos que no cambian:**
+  - piel rosa melocotón con motas rosa mexicano;
+  - branquias externas color coral, ramificadas, 3 por lado;
+  - ojos grandes cafés con brillo;
+  - cola moteada;
+  - **poncho turquesa** con rombo naranja y amarillo y broche dorado.
+- **Estilo:** 3D suave de apariencia textil (fieltro), iluminación cálida.
+- **Reglas de consistencia:**
+  - en toda imagen nueva se usa la hoja de referencia de Milo, que vive fuera del repositorio;
+  - no lleva ropa estereotipada como chiste;
+  - tiene expresiones amables y nunca da miedo.
+- **Placeholder anterior:** `content/art/characters/milo.svg` (pañoleta turquesa) se conserva solo como respaldo.
 
 ## Mapa — «Mi pueblito mágico» (`content/art/mockups/map.svg`)
 

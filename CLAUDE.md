@@ -46,7 +46,7 @@ business/            investigación, segmentos, plan, validación, campaña, Fin
   analytics/         experiment_metrics.csv (SOLO REAL) + analyze.py
   finops/            escenarios de compra única + rentabilidad por mundo
   lead_magnet/       lotería de Milo (HTML → PDF; borrador)
-content/art/         arte PLACEHOLDER + asset_manifest.json (slots por asset_id, D-022); final/ = Art Pack integrado
+content/art/         asset_manifest.json (slots por asset_id, D-022); final/ = Art Pack integrado (v1.0: 8 slots); el resto es PLACEHOLDER
 content/video/       videos de concepto para anuncios (generados; sin voz)
 content/ads/         imágenes fijas 1080×1080 para anuncios (generadas)
 deploy/              site.config.json (datos del responsable para publicar; vacío en el repo)
@@ -73,7 +73,7 @@ python3 business/analytics/analyze.py [--synthetic]
 python3 business/finops/scenarios.py && python3 business/finops/world_profitability.py
 python3 business/prioritization/prioritize.py [--write]
 python3 business/muse/validate.py <archivos>
-node tools/video/render.js                     # videos de concepto A1/B1 → content/video/ (Playwright + ffmpeg)
+node tools/video/render.js                     # los 4 videos de concepto (A1, B1, A2, B2) → content/video/ (Playwright + ffmpeg)
 node tools/art/build_ad_stills.js              # imágenes fijas de anuncios → content/ads/ y og.png
 python3 tools/deploy/build_netlify.py [--preview]  # carpeta publicable dist/netlify/ (requiere deploy/site.config.json; guía docs/LAUNCH_GUIDE.md)
 python3 tools/muse/build_kit.py                # dist/MUSE_CAMPAIGN_KIT.zip (+ business/muse/MUSE_NEXT_PROMPT.md)

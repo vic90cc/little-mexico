@@ -59,15 +59,33 @@ def repo_copy(tmp):
 
 # ---------- estado del repositorio ----------
 
-def test_manifest_is_consistent_and_everything_is_placeholder():
+def test_manifest_is_consistent_and_final_art_comes_from_a_registered_pack():
     assert assets.check() == []
+    packs = {p["pack_version"]: p for p in M["art_packs"]}
     for s in M["slots"]:
         assert assets.ID_RE.match(s["id"]) and s["group"] and s["description"]["es"] and s["description"]["en"]
         assert set(s["spec"]["formats"]) <= set(assets.FORMATS)
         if s["required"]:
             assert s["file"] and (ROOT / s["file"]).is_file()
-        assert s["status"] in ("placeholder", "missing"), "hasta el Art Pack todo es placeholder"
-    assert M["art_packs"] == []
+        assert s["status"] in ("placeholder", "missing", "final")
+        if s["status"] == "final":
+            # Arte del Little México Art Pack: vive en final/, cumple su spec y conserva el placeholder
+            assert s["file"] == f"content/art/final/{s['group']}/{s['id']}.{s['file'].rsplit('.', 1)[-1]}"
+            assert s["id"] in packs[s["pack_version"]]["slots"]
+            assert assets.check_file(s, s["file"], (ROOT / s["file"]).read_bytes()) == []
+            if s.get("placeholder_file"):
+                assert (ROOT / s["placeholder_file"]).is_file()
+        else:
+            assert "/final/" not in (s.get("file") or "")
+
+
+def test_art_pack_v1_partial_integration():
+    """Art Pack 1.0 (2026-12-17): 8 slots finales; el resto conserva su placeholder."""
+    final = {s["id"] for s in M["slots"] if s["status"] == "final"}
+    assert final >= {"character.milo.main", "brand.favicon", "screen.map", "screen.color_houses", "screen.build_house",
+                     "screen.count_pots", "world.magical_village.icon", "world.mexican_kitchen.icon"}
+    assert REG["vocab.sol"]["status"] == "placeholder" and REG["vocab.sol"]["file"] == "content/art/vocab/sol.svg"
+    assert any(p["pack_version"] == "1.0" and len(p["slots"]) == 8 for p in M["art_packs"])
 
 
 def test_every_catalog_world_has_an_icon_slot():
