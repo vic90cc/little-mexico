@@ -1,6 +1,6 @@
 # Backlog priorizado (modelo v2 — compras únicas)
 
-**Actualizado:** 2026-12-17 (preparación de lanzamiento) · **Fase:** 0 (validación comercial).
+**Actualizado:** 2026-12-17 (Recovery V3.1) · **Fase:** 0 (validación comercial).
 
 **Prioridad:**
 
@@ -18,6 +18,23 @@
 
 Presupuesto de tiempo del fundador: 4 h/semana. Gasto acumulado: $0 de $5,000 MXN.
 
+## Commercial Readiness Sprint V3.0 — estado verificado en Recovery V3.1
+
+| # | Entregable | Estado | Dónde |
+|---|---|---|---|
+| 1 | Landing lista para publicar | ✅ código y pruebas; ⛔ faltan tus 3 datos y A1/A2 | `tools/deploy/build_netlify.py`, `deploy/site.config.json` |
+| 2 | Comparación y recomendación de hosting | ✅ Netlify Drop + Netlify Forms (D-016) | `docs/HOSTING_AND_FORMS.md` |
+| 3 | Formulario real de captación de adultos | ✅ implementado (Netlify Forms, 18+, consentimiento, sin datos de menores); ⛔ se activa al publicar (A2) | `apps/landing/app.js`, `tests/landing/live.test.js` |
+| 4 | Medición de campañas con UTM | ✅ `msg`, `offer`, `lang` y `utm_campaign` llegan con cada registro; sin píxel (las visitas = clics de Meta) | `03_URLS.csv`, D-019 |
+| 5 | Mecanismo de validación comercial | 🟡 registro con mundo favorito y preferencia de pago, listo; reserva de US$5 solo en modo prueba local; ⛔ cobro real (A5) | `tools/test_server/`, VALIDATION_PLAN §4 |
+| 6 | Recursos gráficos publicitarios | 🟡 7 imágenes 1080×1080 + og.png; falta tu revisión | `content/ads/` |
+| 7 | Videos conceptuales | 🟡 4 sin voz (A1-ES, B1-EN 20 s, **A2-roots-en** y **B2-words-en** para la primera tanda); falta tu revisión | `content/video/` |
+| 8 | MUSE_CAMPAIGN_KIT.zip | ✅ con la revisión y la respuesta a Muse | `dist/` (se rearma con `tools/muse/build_kit.py`) |
+| 9 | MUSE_NEXT_PROMPT.md | ✅ (Muse ya respondió) | `business/muse/` |
+| 10 | Checklist de lanzamiento | ✅ | `docs/LAUNCH_GUIDE.md`, CAMPAIGN_PLAN §5, `FOUNDER_ACTIONS.md` |
+| 11 | Pruebas y evidencias | ✅ 102 / 33 / 35 | `docs/evidence/test-runs/` |
+| 12–13 | PROJECT_STATUS y BACKLOG | ✅ | este archivo |
+
 ## P0 — Llegar a la primera señal de pago
 
 | # | Tarea | Resp. | Min F | Criterio de aceptación | Estado |
@@ -30,7 +47,7 @@ Presupuesto de tiempo del fundador: 4 h/semana. Gasto acumulado: $0 de $5,000 MX
 | 6 | Conectar el formulario real y publicar la landing | C + F | 20 | Pruebas en verde; correo real de prueba recibido; publicación aprobada | 🟡 parte C ✅: modo live + build `tools/deploy/build_netlify.py` + 7 E2E en verde; parte F: `docs/LAUNCH_GUIDE.md` |
 | 7 | Producir los videos de concepto A1 (raíces) y B1 (español) desde los SVG | C | — | MP4 de 15 y 20 s, rótulo «concepto», sin niños identificables | 🟡 hechos sin voz; falta tu revisión |
 | 8 | Brief para Muse: mensajes C y D, ofertas A y B (`business/muse/input/`) | C | — | Brief validado; copy sin urgencia ni promesas | ✅ `dist/MUSE_CAMPAIGN_KIT.zip` + `business/muse/MUSE_NEXT_PROMPT.md` + 7 imágenes en `content/ads/`; tú se lo entregas a Muse |
-| 9 | Aprobar **A3** y lanzar T1 en Meta (≤ $600 MXN, LA) | F | 60 | Checklist de CAMPAIGN_PLAN completo | ⛔ A3 |
+| 9 | Aprobar **A3** y lanzar T1 en Meta (≤ $600 MXN, LA): A2-roots-en + B2-words-en, $300 cada uno (D-019) | F | 60 | Checklist de CAMPAIGN_PLAN completo; Muse devolvió el copy final | ⛔ A3 |
 | 10 | Decidir **A5**: reserva reembolsable de US$5 (Stripe) | F | 30 | Payment Link probado en test; términos revisados | ⛔ A5 |
 
 ## P1 — Mejorar la calidad de la señal

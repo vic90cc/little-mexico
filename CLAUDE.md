@@ -7,6 +7,16 @@ Little México (nombre de trabajo; marca pendiente) es un parque cultural mexica
 
 **Modelo comercial (v2, D-011):** un mundo gratis + mundos y paquetes de **pago único**; sin suscripción obligatoria, anuncios ni monedas virtuales. Regla: `.claude/rules/monetization.md`.
 
+**Contexto estratégico vigente (Recovery V3.1, 2026-12-17):**
+- **Público:** niños de 2 a 6 años, inicialmente de 3 a 5. El personaje principal es Milo, un ajolote rosa.
+- **Mercados:** EUA es el principal, con piloto aprobado en Los Ángeles; México es el secundario.
+- **Mundos:** *Mi pueblito mágico* es el mundo gratuito. *La cocina de la abuela* es el primer candidato premium, sujeto a validación.
+- **Precios EUA (hipótesis, en `catalog.json`):** 1 mundo US$4.99 · 2 por US$8.99 · 3 por US$12.99 · 6 por US$22.99 · 12 por US$39.99.
+- **Compras:** todas dentro del área parental, sin anuncios ni presión a menores, offline-first. Sin suscripción en el MVP.
+- **Presupuesto:** $5,000 MXN para toda la validación, de los cuales $2,000 MXN como máximo van a publicidad. La primera tanda cuesta ≤ $600 MXN: A Raíces + B Español, $300 cada una, en inglés, con oferta US$4.99 y aviso «en desarrollo» (D-019).
+- **Roles:** Claude Code desarrolla. Muse (Meta) se encarga de investigación comercial, contenido, campañas y análisis, mediante archivos (`business/muse/`).
+- **Fuera de alcance:** **Etsy** y los imprimibles son otro proyecto independiente (D-020). No incorporar sus métricas, presupuesto ni tareas.
+
 **Principio rector:** encontrar adultos que paguen por una experiencia infantil mexicana original y segura, operable con 4 horas por semana y $5,000 MXN. No se trata de hacer un juego enorme.
 
 ## Fase actual: **0 — Validación comercial** (ver PROJECT_STATUS.md)
@@ -89,4 +99,4 @@ Un entregable está terminado cuando:
 Lo que requiere aprobación queda «listo para aprobar», no «hecho».
 
 ## Al continuar una sesión
-Lee PROJECT_STATUS.md, NEXT_ACTIONS.md, BACKLOG.md y DECISIONS.md, y verifica con `bash scripts/check.sh`. Continúa solo con la fase autorizada. Termina con el formato del brief §22 y exactamente 3 siguientes acciones.
+**Primero lee `SESSION_CHECKPOINT.md`** (D-021) y actualízalo después de cada incremento relevante: fase, último checkpoint, tarea en curso, archivos, bloqueos, autorizaciones y siguiente acción exacta. Después lee PROJECT_STATUS.md, NEXT_ACTIONS.md, BACKLOG.md y DECISIONS.md, y verifica con `bash scripts/check.sh`. Continúa solo con la fase autorizada. Termina con el formato del brief §22 y exactamente 3 siguientes acciones.

@@ -1,3 +1,5 @@
+> **ALCANCE (D-020):** las secciones de Print / Etsy (§1 columna Print, §3–§7, §9 Print, §10 Print y pendientes de Etsy) **no aplican a Little México**: Etsy es un proyecto independiente. Se conserva el archivo solo como registro de lo que Muse entregó.
+>
 > **Origen:** respuesta de Muse recibida el 2026-12-17 (copia sin nombres personales). Es **entrada externa**: sus cifras de Etsy y de la competencia no fueron verificadas por Claude Code. Revisión: `2026-12-17_revision_claude_code.md`.
 
 # Little México — Plan dual: Play + Print

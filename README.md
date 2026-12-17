@@ -5,6 +5,7 @@ Un parque cultural mexicano digital para peques de 3 a 5 años: un mundo gratis 
 Este repositorio contiene lo necesario para decidir si vale la pena construir el juego:
 
 - **Landing bilingüe local:** `apps/landing/index.html`. Funciona sin servidor y sin red; el formulario está en modo demo.
+- **Al retomar el proyecto:** lee primero `SESSION_CHECKPOINT.md`.
 - **Lanzamiento:** `FOUNDER_ACTIONS.md` (qué hace el fundador) y `docs/LAUNCH_GUIDE.md` (publicar en Netlify con `python3 tools/deploy/build_netlify.py`). Kit de campaña: `python3 tools/muse/build_kit.py` → `dist/MUSE_CAMPAIGN_KIT.zip`.
   - `?lang=es|en` cambia el idioma.
   - `?msg=roots|spanish|edu|nofee` cambia el mensaje y `?offer=single|bundle3|subopt` la oferta destacada (experimentos A–E; `?v=a|b` sigue funcionando).

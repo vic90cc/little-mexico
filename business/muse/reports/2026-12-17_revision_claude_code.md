@@ -1,4 +1,4 @@
-# Revisión de la respuesta de Muse — Plan dual Play + Print
+# Revisión de la respuesta de Muse — primera tanda de anuncios (Little México)
 
 Fecha: 2026-12-17 · Revisó: Claude Code. Revisé contra `catalog.json`, `experiments.json`, las reglas de `.claude/rules/`, VALIDATION_PLAN.md y lo que la landing realmente mide.
 Entrada: `2026-12-17_muse_plan_dual_play_print.md`.
@@ -6,7 +6,7 @@ Entrada: `2026-12-17_muse_plan_dual_play_print.md`.
 **Veredicto: aprobable con 7 correcciones.** Ninguna requiere cambios técnicos a la landing. Nada se activó, publicó ni gastó.
 
 ## Lo que se acepta tal cual
-- Separar las líneas **Play** (principal) y **Print** (complementaria), cada una con su presupuesto, su embudo y sus criterios propios. Una venta de un PDF **no valida** Play. → D-018.
+- La app es la única línea de Little México. Lo que Muse incluyó sobre Etsy pertenece a otro proyecto independiente y queda fuera de esta revisión (D-020).
 - T1 de $600 MXN repartido $300 + $300 entre «Raíces» y «Español»: coincide con A3 y con EXP-C.
 - Segmento de LA: adultos de 25 a 44 años, intereses de crianza, educación preescolar e idiomas, **sin segmentar por origen étnico**. Cumple la regla.
 - $4.99 por módulo de pago único: coincide con el catálogo (`single`).
@@ -46,10 +46,5 @@ Entrada: `2026-12-17_muse_plan_dual_play_print.md`.
 
 El umbral de CPC de Muse (US$2.50) es más laxo que el del plan; se mantiene US$1.50, pero se evalúa a mitad del tramo.
 
-## Print (Etsy): fuera de este repositorio, con 4 alertas
-1. **Lotería gratis vs. de pago:** la landing regala la «Lotería de Milo» de 16 palabras. Si en Etsy se vende «Mi Primera Lotería», hay que diferenciarlas: la gratuita sería una muestra y la de pago el pack de 22 páginas. Si no, el regalo canibaliza la venta. **F:** decide.
-2. **Marca y personaje:** publicar a Milo en Etsy es una publicación pública de la propiedad intelectual. Conviene hacerlo **después** de la búsqueda de marca (A8) y de la revisión cultural de la lotería (A6).
-3. **Uso de IA:** el arte de Milo y del vocabulario se generó con código escrito por Claude. Si Etsy pregunta, declararlo.
-4. **Cifras de comisiones, retenciones y competidores:** las aportó Muse y no las verifiqué. Confírmalas en Etsy y con tu contador al abrir la tienda. Lo mismo vale para los datos de Ad Library (Lingokids/Disney, etc.).
-
-El pack de Etsy, su archivo `PUBLICAR-EN-ETSY-copia-y-pega.md` y la tienda no están en este repositorio. Claude Code no los revisó.
+## Fuera de alcance
+Las secciones de Etsy e imprimibles de la respuesta de Muse pertenecen a un proyecto independiente (D-020) y no se revisaron aquí. Little México no usa sus métricas, presupuesto ni criterios.

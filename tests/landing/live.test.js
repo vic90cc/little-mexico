@@ -96,6 +96,40 @@ test('live: registro real llega a Netlify (urlencoded, form-name, mundos), sin r
   await ctx.close();
 });
 
+// URLs exactas de la primera tanda (D-019), tal como salen de 03_URLS.csv del kit de Muse
+const T1_FINAL = [
+  ['A2-roots-en', 'roots', 'lm_play_LA_A_raices'],
+  ['B2-words-en', 'spanish', 'lm_play_LA_B_espanol'],
+];
+for (const [cid, msg, camp] of T1_FINAL) {
+  test(`live: URL de T1 ${cid} muestra mensaje, US$4.99 destacado, «en desarrollo» y guarda la campaña`, async () => {
+    posts = [];
+    const q = `?msg=${msg}&offer=single&lang=en&utm_source=meta&utm_medium=paid_social&utm_campaign=${camp}&utm_content=${cid}`;
+    const { ctx, page, external, errors } = await open(q, { width: 390, height: 844 });
+    assert.match(await page.getAttribute('html', 'lang'), /^en/);
+    const featured = page.locator('#plans .plan.featured');
+    assert.equal(await featured.count(), 1);
+    assert.equal(await featured.getAttribute('data-tier'), 'single');
+    assert.match(await featured.textContent(), /\$4\.99/);
+    const body = await page.textContent('body');
+    assert.match(body, /in development/i);
+    assert.match(body, /not available yet/i);
+    assert.doesNotMatch(body, /subscription, ever/i);
+    await page.fill('#email', 'familia@example.com');
+    await page.check('input[name=interest][value=both]');
+    await page.check('input[name=worlds][value=mexican_kitchen]');
+    await page.check('input[name=pay_pref][value=singles]');
+    await page.check('#adult'); await page.check('#privacy');
+    await page.click('#submit');
+    await page.waitForSelector('#success:not([hidden])');
+    const p = Object.fromEntries(new URLSearchParams(posts[0].body));
+    assert.equal(p.msg, msg); assert.equal(p.offer, 'single'); assert.equal(p.lang, 'en');
+    assert.equal(p.utm_campaign, camp);
+    assert.deepEqual(external, []); assert.deepEqual(errors, []);
+    await ctx.close();
+  });
+}
+
 test('live: el aviso de privacidad muestra responsable, contacto y proveedor', async () => {
   const { ctx, page } = await open('?lang=es');
   const priv = await page.textContent('#privacidad');

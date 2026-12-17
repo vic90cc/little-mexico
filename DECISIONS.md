@@ -89,7 +89,7 @@ Formato: ID · fecha · decisión · alternativas · razón · evidencia · apro
 - **Decisión:** `apps/landing/config.js` sigue en `demo`. `tools/deploy/build_netlify.py` genera `dist/netlify/` con `mode: "live"` y exige responsable, correo de contacto y URL. Si faltan, el sitio muestra «Configuración incompleta» y bloquea el formulario. Incluye trampa anti-spam, cabeceras de seguridad (`_headers`) y etiquetas para compartir.
 - **Razón:** que nada se capte por accidente desde el repo y que publicar sea un acto explícito del fundador.
 
-## D-018 · 2026-12-17 · Dos líneas: Little México Play (principal) y Print (complementaria)
+## D-018 · 2026-12-17 · ~~Dos líneas: Little México Play (principal) y Print (complementaria)~~ — SUSTITUIDA por D-020
 - **Decisión (del fundador, comunicada mediante el plan de Muse):**
   - Play, la app, es la prioridad de validación.
   - Print, imprimibles en Etsy, es una línea aparte, con $0 de pauta, criterios propios y operada con Muse.
@@ -116,3 +116,15 @@ Formato: ID · fecha · decisión · alternativas · razón · evidencia · apro
   - la honestidad sobre el estado de la app;
   - la regla de no rastrear.
 - **Detalle:** `business/muse/reports/2026-12-17_revision_claude_code.md`.
+
+## D-020 · 2026-12-17 · Etsy es un proyecto independiente; no forma parte de Little México
+- **Decisión (del fundador, Recovery V3.1):** sustituye a D-018. Etsy y los imprimibles pertenecen a otro proyecto completamente independiente. Little México **no** incorpora Etsy, tiendas de imprimibles, sus métricas ni su presupuesto.
+- **Se conserva de la revisión de Muse:** solo lo que corresponde a la app (D-019: primera tanda A Raíces / B Español en inglés, US$4.99, $300 + $300 MXN, «en desarrollo», reglas de paro).
+- **Qué cambió en el repositorio:**
+  - FOUNDER_ACTIONS, la respuesta a Muse y la revisión ya no contienen tareas ni alertas de Etsy;
+  - la copia de la respuesta de Muse se conserva como registro histórico, con una nota de alcance;
+  - la lotería gratuita de la landing sigue siendo el regalo de Little México (sin cambios).
+
+## D-021 · 2026-12-17 · Checkpoint de continuidad obligatorio
+- **Decisión:** `SESSION_CHECKPOINT.md` registra fase, último checkpoint funcional, tarea en curso, archivos modificados, bloqueos, decisiones, presupuesto, autorizaciones y siguiente acción exacta. Se lee al iniciar cada sesión (CLAUDE.md) y se actualiza después de cada incremento relevante.
+- **Razón:** se perdió contexto entre sesiones; el repositorio debe bastar para continuar.
