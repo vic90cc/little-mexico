@@ -8,7 +8,7 @@
 **Fase 0 — Validación comercial.** El gate GO **no** se ha superado: no hay pagos ni datos reales. El juego Flutter sigue pausado (`apps/mobile/PAUSED.md`). No se desarrollan mundos nuevos.
 
 ## Último checkpoint funcional
-- **Commit:** el último de `git log` (Recovery V3.1); el anterior, `f461382`, contiene la revisión de Muse y los videos A2/B2.
+- **Commit:** `bedfdf5` (Recovery V3.1); el anterior, `f461382`, contiene la revisión de Muse y los videos A2/B2.
 - **Árbol:** limpio después del commit.
 - **Verificación:** `bash scripts/check.sh` con exit 0.
   - pytest: 102 passed;
