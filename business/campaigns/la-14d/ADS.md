@@ -3,7 +3,13 @@
 > GENERADO por `tools/campaign/build_campaign.py` desde `campaign.json`. No editar a mano.
 > **Estado:** LISTO PARA APROBAR. Nada está publicado ni configurado en Meta. Gasto: $0 MXN. Cualquier publicación, pauta o gasto requiere aprobación del fundador (A1–A3).
 
-Cada anuncio es bilingüe: usa la opción de idiomas de Ads Manager (una versión ES y otra EN) si está disponible; si no, pega el texto ES y debajo el EN en el mismo anuncio. La URL no fija el idioma: la landing usa el del navegador.
+## Idiomas
+
+- **Recomendado:** Un anuncio por creativo con la opción «Agregar idiomas / multiple languages» de Ads Manager (VERIFICAR disponibilidad): idioma predeterminado EN (texto y creativo en inglés) + traducción ES (texto y creativo en español). Meta muestra a cada persona la versión de su idioma de Facebook/Instagram.
+- **Alternativa:** Si la opción de idiomas no está disponible para la cuenta o la ubicación: usar el texto bilingüe (ES arriba, EN abajo) con el creativo bilingüe.
+- **Sin conjuntos extra:** No se crean conjuntos por idioma: con $172 MXN por ángulo, dividir en ES/EN dejaría ~$86 por conjunto y resultados sin lectura. Los 3 conjuntos, los 6 anuncios y el presupuesto de $516 MXN (+ IVA) no cambian.
+- **Medición:** El idioma de cada registro se mide con el campo `lang` del formulario (idioma del navegador o el que elija la persona); el desglose por idioma es secundario y direccional.
+- La URL no fija el idioma: la landing usa el del navegador.
 
 ## Ángulo A · Identidad y raíces mexicanas
 
@@ -11,7 +17,7 @@ Cada anuncio es bilingüe: usa la opción de idiomas de Ads Manager (una versió
 
 ### LA14-A-reel — Reel 9:16 · 15 s
 
-- **Creativo:** `content/video/LA14-A-reel.mp4` · ubicaciones: Reels, Stories, Feed
+- **Creativos:** solo ES `content/video/LA14-A-reel-es.mp4` · solo EN `content/video/LA14-A-reel-en.mp4` · bilingüe `content/video/LA14-A-reel.mp4` · ubicaciones: Reels, Stories, Feed
 - **Conjunto:** LA14-A · CTA: `LEARN_MORE`
 - **URL:** `https://{DOMINIO}/?msg=roots&offer=single&utm_source=meta&utm_medium=paid_social&utm_campaign=lm_la14_A_raices&utm_content=LA14-A-reel`
 
@@ -23,7 +29,7 @@ Cada anuncio es bilingüe: usa la opción de idiomas de Ads Manager (una versió
 
 ### LA14-A-static — Imagen 4:5 · 1080×1350
 
-- **Creativo:** `content/ads/LA14-A-static-1080x1350.png` · ubicaciones: Feed
+- **Creativos:** solo ES `content/ads/LA14-A-static-es-1080x1350.png` · solo EN `content/ads/LA14-A-static-en-1080x1350.png` · bilingüe `content/ads/LA14-A-static-1080x1350.png` · ubicaciones: Feed
 - **Conjunto:** LA14-A · CTA: `LEARN_MORE`
 - **URL:** `https://{DOMINIO}/?msg=roots&offer=single&utm_source=meta&utm_medium=paid_social&utm_campaign=lm_la14_A_raices&utm_content=LA14-A-static`
 
@@ -39,7 +45,7 @@ Cada anuncio es bilingüe: usa la opción de idiomas de Ads Manager (una versió
 
 ### LA14-B-reel — Reel 9:16 · 15 s
 
-- **Creativo:** `content/video/LA14-B-reel.mp4` · ubicaciones: Reels, Stories, Feed
+- **Creativos:** solo ES `content/video/LA14-B-reel-es.mp4` · solo EN `content/video/LA14-B-reel-en.mp4` · bilingüe `content/video/LA14-B-reel.mp4` · ubicaciones: Reels, Stories, Feed
 - **Conjunto:** LA14-B · CTA: `SIGN_UP`
 - **URL:** `https://{DOMINIO}/?msg=spanish&offer=single&utm_source=meta&utm_medium=paid_social&utm_campaign=lm_la14_B_espanol&utm_content=LA14-B-reel`
 
@@ -51,7 +57,7 @@ Cada anuncio es bilingüe: usa la opción de idiomas de Ads Manager (una versió
 
 ### LA14-B-static — Imagen 4:5 · 1080×1350
 
-- **Creativo:** `content/ads/LA14-B-static-1080x1350.png` · ubicaciones: Feed
+- **Creativos:** solo ES `content/ads/LA14-B-static-es-1080x1350.png` · solo EN `content/ads/LA14-B-static-en-1080x1350.png` · bilingüe `content/ads/LA14-B-static-1080x1350.png` · ubicaciones: Feed
 - **Conjunto:** LA14-B · CTA: `SIGN_UP`
 - **URL:** `https://{DOMINIO}/?msg=spanish&offer=single&utm_source=meta&utm_medium=paid_social&utm_campaign=lm_la14_B_espanol&utm_content=LA14-B-static`
 
@@ -67,7 +73,7 @@ Cada anuncio es bilingüe: usa la opción de idiomas de Ads Manager (una versió
 
 ### LA14-C-reel — Reel 9:16 · 15 s
 
-- **Creativo:** `content/video/LA14-C-reel.mp4` · ubicaciones: Reels, Stories, Feed
+- **Creativos:** solo ES `content/video/LA14-C-reel-es.mp4` · solo EN `content/video/LA14-C-reel-en.mp4` · bilingüe `content/video/LA14-C-reel.mp4` · ubicaciones: Reels, Stories, Feed
 - **Conjunto:** LA14-C · CTA: `LEARN_MORE`
 - **URL:** `https://{DOMINIO}/?msg=nofee&offer=single&utm_source=meta&utm_medium=paid_social&utm_campaign=lm_la14_C_pago_unico&utm_content=LA14-C-reel`
 
@@ -79,7 +85,7 @@ Cada anuncio es bilingüe: usa la opción de idiomas de Ads Manager (una versió
 
 ### LA14-C-static — Imagen 4:5 · 1080×1350
 
-- **Creativo:** `content/ads/LA14-C-static-1080x1350.png` · ubicaciones: Feed
+- **Creativos:** solo ES `content/ads/LA14-C-static-es-1080x1350.png` · solo EN `content/ads/LA14-C-static-en-1080x1350.png` · bilingüe `content/ads/LA14-C-static-1080x1350.png` · ubicaciones: Feed
 - **Conjunto:** LA14-C · CTA: `LEARN_MORE`
 - **URL:** `https://{DOMINIO}/?msg=nofee&offer=single&utm_source=meta&utm_medium=paid_social&utm_campaign=lm_la14_C_pago_unico&utm_content=LA14-C-static`
 

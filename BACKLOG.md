@@ -1,6 +1,6 @@
 # Backlog priorizado (modelo v2 — compras únicas)
 
-**Actualizado:** 2026-12-17 (Recovery V3.1) · **Fase:** 0 (validación comercial).
+**Actualizado:** 2026-12-17 (sprint Prelaunch Readiness) · **Fase:** 0 (validación comercial).
 
 **Prioridad:**
 
@@ -40,8 +40,8 @@ Presupuesto de tiempo del fundador: 4 h/semana. Gasto acumulado: $0 de $5,000 MX
 | # | Tarea | Resp. | Estado |
 |---|---|---|---|
 | ART-1 | Manifiesto de recursos por asset_id, importador con validación y especificación para ChatGPT | C | ✅ `docs/ART_PACK_SPEC.md` |
-| ART-2 | Producir el Little México Art Pack (35 slots requeridos; entregas parciales aceptadas) | F (ChatGPT) | ✅ v1.0–4.0: 35 de 35 + logotipo. ⏳ `brand.app_icon` (opcional) rechazado por peso: pedir PNG ≤ 1500 KB |
-| ART-3 | Integrar el paquete: validar, `--apply`, regenerar anuncios, videos y lotería, pruebas, capturas | C | ✅ v1.0–4.0 (`docs/evidence/art-pack-v1/`, `…-v2/`, `…-v3-v4/`); repetir con cada entrega |
+| ART-2 | Producir el Little México Art Pack (35 slots requeridos; entregas parciales aceptadas) | F (ChatGPT) | ✅ v1.0–4.1: 35 de 35 + logotipo + `brand.app_icon` (4.1, D-032) |
+| ART-3 | Integrar el paquete: validar, `--apply`, regenerar anuncios, videos y lotería, pruebas, capturas | C | ✅ v1.0–4.1 (`docs/evidence/art-pack-v1/`, `…-v2/`, `…-v3-v4/`, `…-v4_1/`); repetir con cada entrega |
 | ART-4 | Revisión visual, cultural y de derechos del arte integrado (A6) | F | ⏳ aprobados: Milo, mariposa, pez, piñata, taco, casa, dalia, nopal y pirámide. Faltan: pantallas, 13 íconos de mundo, logotipo, sol, luna, estrella, corazón, maceta, ajolote, aguacate y tortuga |
 | ART-5 | Íconos de mundo (Art Pack 3.0) | F (ChatGPT) | ✅ integrados (D-026) |
 | ART-6 | Rendimiento: variantes web ligeras del arte generadas al sincronizar (D-024) | C | ✅ arte descargado 7.5 MB → 0.8 MB; presupuesto vigilado por pruebas (`docs/evidence/art-6-web-variants/`) |
@@ -60,7 +60,24 @@ Presupuesto de tiempo del fundador: 4 h/semana. Gasto acumulado: $0 de $5,000 MX
 | 8 | Brief para Muse: mensajes C y D, ofertas A y B (`business/muse/input/`) | C | — | Brief validado; copy sin urgencia ni promesas | ✅ `dist/MUSE_CAMPAIGN_KIT.zip` + `business/muse/MUSE_NEXT_PROMPT.md` + 7 imágenes en `content/ads/`; tú se lo entregas a Muse |
 | 9 | Aprobar **A3** y lanzar **LA14** (D-025): 3 conjuntos × $172 MXN, días 3–9, 6 anuncios | F | 60 | Checklist de `business/campaigns/la-14d/PLAN.md` §9 completo | ⛔ A3 · todo preparado (anuncios, Reels, calendario, CSV para Ads Manager) |
 | 9b | Corregir la incongruencia de edades entre anuncios y landing | F → C | 5 | Decisión del fundador | ✅ 3 a 6 años (D-027) |
-| 10 | Decidir **A5**: reserva reembolsable de US$5 (Stripe) | F | 30 | Payment Link probado en test; términos revisados | ⛔ A5 |
+| 10 | Decidir **A5**: reserva reembolsable de US$5 (Stripe) | F | 30 | Payment Link probado en test; términos revisados | ⛔ A5 · parte C ✅ (D-028): confirmación por evento firmado, 10/10 flujos, cobros reales bloqueados en el build |
+| 10b | Correr Stripe **real en modo test** con tu cuenta (`docs/STRIPE_TEST_MODE.md` §3) y exportar los eventos para `stripe_ledger.py` | F | 30 | Pagado, fallido, cancelado y reembolsado vistos en el panel de Stripe y conciliados | ⏳ |
+| 10c | Revisión legal y fiscal de la reserva y de los términos bilingües (`docs/RESERVATION_TERMS.md`, BORRADOR) | F | — | Términos aprobados por escrito | ⏳ (posible costo: pedir aprobación) |
+
+## Sprint Prelaunch Readiness (2026-12-17) — hecho por C
+
+| # | Entregable | Estado |
+|---|---|---|
+| PR-1 | Art Pack 4.1: solo `brand.app_icon` | ✅ D-032 |
+| PR-2 | Edad 3 a 6 en landing, documentación, anuncios, videos y campañas (el fundador ratificó D-027) | ✅ |
+| PR-3 | CRO de la landing móvil | ✅ D-029 · `cro.test.js` |
+| PR-4 | Versiones ES / EN / bilingüe de los 3 ángulos, sin más conjuntos ni presupuesto | ✅ D-030 |
+| PR-5 | Netlify + formulario listos; solo faltan 3 datos del fundador | ✅ código · ⛔ A1/A2 |
+| PR-6/7 | Stripe en modo test (simulación firmada) y cobros reales deshabilitados | ✅ D-028 · ⏳ 10b y 10c |
+| PR-8 | Escalera de evidencia y gates (vertical slice, INCONCLUSO ≠ STOP) | ✅ D-031 |
+| PR-10 | Auditoría: privacidad, a11y, derechos, formulario, bilingüe y transparencia | ✅ `docs/review/AUDITORIA_PRELAUNCH.md` · `audit.test.js` |
+| PR-11 | Pruebas y evidencia reproducible | ✅ check.sh exit 0 |
+| PR-12 | Checklist de lanzamiento, acciones del fundador y ZIP de revisión v2 | ✅ |
 
 ## P1 — Mejorar la calidad de la señal
 

@@ -13,7 +13,7 @@ Qué cambia respecto al modo demo:
 - Aparece una banda oscura con «MODO PRUEBA LOCAL».
 - El formulario **sí envía** los datos, pero solo al servidor local (`/api/lead`), y este solo acepta correos de dominios de prueba: `@example.com`, `@example.org`, `@example.net`, `*.test`. Un correo real recibe un error, a propósito, para que no se guarden datos reales por accidente.
 - El servidor imprime en la consola el enlace de confirmación. Así se simula el doble opt-in: en producción, ese enlace llegaría por correo.
-- Aparece la sección **Reserva de Familia Fundadora**, con los términos, una casilla obligatoria y el botón «Probar reserva · US$5 (simulación, sin cobro)». El botón lleva a un **checkout simulado** que no pide tarjeta y permite simular un pago exitoso o una cancelación.
+- Aparece la sección **Reserva de Familia Fundadora**, con los términos, una casilla obligatoria y el botón «Probar reserva · US$5 (simulación, sin cobro)». El botón lleva a un **checkout simulado** que no pide tarjeta y permite elegir una tarjeta simulada (4242 = éxito, 0002 = rechazo) o cancelar. La confirmación llega como evento firmado al webhook local (D-028), no por la URL.
 
 Los datos de prueba se guardan en `private/` (carpeta ignorada por git):
 
@@ -28,7 +28,8 @@ Endpoints para probar a mano (por ejemplo, con curl):
 |---|---|
 | Resumen sin correos | `GET /api/test-summary` |
 | Borrar un registro (derecho de supresión) | `POST /api/lead/delete` con `{"email": "..."}` |
-| Reembolso simulado | `POST /api/reservation/refund` con `{"id": "res_..."}` |
+| Reembolso simulado | `POST /api/reservation/refund` con `{"session_id": "cs_test_..."}` |
+| Estado confirmado por el procesador | `GET /api/reservation/status?session_id=cs_test_...` |
 
 Controles del servidor:
 
@@ -40,26 +41,9 @@ Controles del servidor:
 - los registros duplicados no se repiten;
 - no guarda en los logs los cuerpos de las peticiones ni los correos.
 
-## 2. (Opcional) Reserva con Stripe en MODO TEST
+## 2. Reserva con Stripe en MODO TEST
 
-Requiere que **tú** crees una cuenta de Stripe. Crear la cuenta es gratis, pero es una cuenta externa a tu nombre y es decisión tuya (A5).
-
-1. En el panel de Stripe, activa *Test mode* y crea un producto: «Reserva de Familia Fundadora (beta)», US$5, pago único.
-2. Crea un *Payment Link*.
-   - Después del pago, configúralo para que redirija a `http://127.0.0.1:8787/?reserva=ok#reserva`.
-   - Si el panel no deja redirigir a 127.0.0.1, prueba sin redirección.
-3. Levanta el servidor con el enlace:
-   ```bash
-   python3 tools/test_server/server.py --reservation-url https://buy.stripe.com/test_XXXX
-   ```
-   El servidor **rechaza** cualquier enlace que no empiece con `https://buy.stripe.com/test_`, para que no se pueda usar uno real por error.
-4. Paga con la tarjeta de prueba que indica la documentación de Stripe y luego reembolsa desde el panel en modo test.
-5. Lo que debes comprobar:
-   - que la descripción del recibo diga «Reserva reembolsable»;
-   - que el reembolso funcione;
-   - las comisiones mostradas, y anotarlas en FINOPS.md.
-
-Así no hace falta ninguna clave secreta en el repositorio: un Payment Link es una URL pública.
+Movido y ampliado en **docs/STRIPE_TEST_MODE.md** (D-028). Ahí están los flujos de éxito, rechazo, cancelación, duplicado y reembolso; la confirmación por eventos del procesador y no por la URL; y la conciliación con `tools/reservations/stripe_ledger.py`.
 
 ## 3. Qué falta para «live» (no implementado a propósito)
 

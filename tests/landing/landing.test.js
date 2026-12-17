@@ -186,9 +186,11 @@ test('privacidad infantil: ningún campo sobre menores; sin trackers en el códi
   await ctx.close();
   const src = ['index.html', 'app.js', 'styles.css', 'catalog.js'].map((f) => fs.readFileSync(path.join(ROOT, 'apps/landing', f), 'utf8')).join('\n');
   assert.doesNotMatch(src, /gtag|googletagmanager|google-analytics|fbq|connect\.facebook|tiktok|hotjar|segment\.io|mixpanel|XMLHttpRequest|sendBeacon|localStorage\.setItem|document\.cookie\s*=/);
-  // Única llamada de red permitida: el envío del formulario en modo test, al endpoint configurado.
+  // Llamadas de red permitidas, ambas al mismo origen: el envío del formulario al endpoint configurado
+  // y (D-028, solo en modo TEST) la consulta del estado de la reserva confirmado por el procesador.
   const fetches = src.match(/fetch\([^,]*/g) || [];
-  assert.deepEqual(fetches, ['fetch(CFG.leadEndpoint']);
+  assert.deepEqual(fetches, ['fetch(CFG.leadEndpoint', 'fetch("/api/reservation/status?session_id=" + encodeURIComponent(sid)']);
+  assert.match(src, /if \(TEST && \/\^cs_test_/, 'la consulta de estado solo existe en modo TEST');
   const cfg = fs.readFileSync(path.join(ROOT, 'apps/landing/config.js'), 'utf8');
   assert.match(cfg, /mode: "demo", leadEndpoint: null, reservationUrl: null/, 'el repo debe quedar en modo demo');
   assert.doesNotMatch(src, /https?:\/\//, 'sin URLs externas');

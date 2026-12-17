@@ -80,3 +80,27 @@ def test_synthetic_rows_are_labelled():
         assert "SINTETICO" in r["attribution_notes"].upper()
 
 
+
+
+# ---------- Escalera de evidencia y decisión (D-031) ----------
+def test_evidence_ladder_clicks_and_leads_are_not_payment():
+    assert analyze.evidence_level(500, 0, 0) == "interes_clics"
+    assert analyze.evidence_level(500, 40, 0) == "intencion_registro"
+    assert analyze.evidence_level(500, 40, 1) == "pago_o_reserva_verificada"
+
+
+def test_insufficient_traffic_is_inconclusive_never_stop():
+    d = analyze.decide([{"clicks": 30, "leads": 0, "verified_households": 0}, {"clicks": 40, "leads": 0, "verified_households": 0}])
+    assert d["decision"] == "INCONCLUSO"
+
+
+def test_five_households_only_allow_a_vertical_slice():
+    d = analyze.decide([{"clicks": 300, "leads": 25, "verified_households": 5}])
+    assert d["decision"] == "GO_VERTICAL_SLICE" and "13 mundos" in d["alcance"]
+
+
+def test_pivot_and_stop():
+    assert analyze.decide([{"clicks": 150, "leads": 30, "verified_households": 2}])["decision"] == "PIVOT"
+    assert analyze.decide([{"clicks": 150, "leads": 3, "verified_households": 0}])["decision"] == "PIVOT"  # una sola prueba
+    two = [{"clicks": 150, "leads": 3, "verified_households": 0}, {"clicks": 200, "leads": 5, "verified_households": 0}]
+    assert analyze.decide(two)["decision"] == "STOP_O_PAUSA"

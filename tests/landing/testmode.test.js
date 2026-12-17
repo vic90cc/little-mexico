@@ -41,7 +41,7 @@ async function open(query, vp = { width: 1280, height: 800 }) {
   return { ctx, page, foreign, errors };
 }
 const leads = () => { const f = path.join(privDir, 'test_leads.jsonl'); return fs.existsSync(f) ? fs.readFileSync(f, 'utf8').trim().split('\n').map(JSON.parse) : []; };
-const reservations = () => { const f = path.join(privDir, 'test_reservations.jsonl'); return fs.existsSync(f) ? fs.readFileSync(f, 'utf8').trim().split('\n').map(JSON.parse) : []; };
+const events = () => { const f = path.join(privDir, 'test_stripe_events.jsonl'); return fs.existsSync(f) ? fs.readFileSync(f, 'utf8').trim().split('\n').map(JSON.parse) : []; };
 
 async function fill(page, email) {
   await page.fill('#email', email);
@@ -88,34 +88,60 @@ test('registro real en modo prueba: correo no de prueba rechazado; correo de pru
   await ctx.close();
 });
 
-test('reserva: exige aceptar términos; pago simulado regresa con confirmación', async () => {
-  const { ctx, page, foreign } = await open('?lang=es&v=a', { width: 390, height: 844 });
+async function checkout(page, card, result = 'pay', email = 'otra.familia@example.com') {
+  await page.check('#res-accept');
+  await Promise.all([page.waitForURL(/checkout\/test/), page.click('#res-btn')]);
+  await page.fill('input[name=email]', email);
+  await page.check(`input[name=card][value="${card}"]`);
+  await Promise.all([page.waitForURL(/reserva=return&session_id=cs_test_/), page.click(result === 'pay' ? 'button.pay' : 'button.cancel')]);
+  await page.waitForFunction(() => ['res-ok', 'res-dup', 'res-failed', 'res-cancel', 'res-pending'].some((id) => !document.getElementById(id).hidden));
+}
+const shown = (page) => page.evaluate(() => ['res-ok', 'res-dup', 'res-failed', 'res-cancel', 'res-pending'].filter((id) => !document.getElementById(id).hidden));
+
+test('reserva: exige aceptar términos; el pago exitoso lo confirma el procesador, no la URL', async () => {
+  const { ctx, page, foreign } = await open('?lang=es&v=a&utm_content=LA14-A-reel', { width: 390, height: 844 });
   await page.click('#res-btn');
   assert.equal(await page.isVisible('#res-err'), true);
   assert.match(page.url(), /\/\?lang=es&v=a/);
   await page.check('#res-accept');
-  await Promise.all([page.waitForURL(/checkout\/test/), page.click('#res-btn')]);
-  assert.match(await page.textContent('.warn'), /SIMULACIÓN/);
+  await Promise.all([page.waitForURL(/checkout\/test.*utm_content=LA14-A-reel/), page.click('#res-btn')]);
+  assert.match(await page.textContent('.warn'), /SIMULACIÓN DEL PROCESADOR/);
   await page.screenshot({ path: path.join(EVIDENCE, 'test-checkout-mobile.png') });
-  await Promise.all([page.waitForURL(/reserva=ok/), page.click('button.pay')]);
-  assert.equal(await page.isVisible('#res-ok'), true);
+  await Promise.all([page.waitForURL(/reserva=return/), page.click('button.pay')]);
+  await page.waitForSelector('#res-ok', { state: 'visible' });
+  assert.match(await page.textContent('#res-ok'), /procesador de pagos confirmó/);
   await page.locator('#reserva').screenshot({ path: path.join(EVIDENCE, 'test-reserva-ok-mobile.png') });
-  const [r] = reservations();
-  assert.equal(r.status, 'paid_test');
-  assert.equal(r.msg, 'roots');
-  assert.equal(r.offer, 'none');
+  const ev = events().find((e) => e.type === 'checkout.session.completed');
+  assert.equal(ev.livemode, false);
+  assert.equal(ev.data.object.metadata.utm_content, 'LA14-A-reel');
   assert.deepEqual(foreign, []);
   await ctx.close();
 });
 
-test('reserva cancelada: mensaje sin cargo', async () => {
+test('reserva: URL falsificada (?reserva=ok o session_id inventado) no confirma nada', async () => {
+  for (const q of ['?lang=es&reserva=ok#reserva', '?lang=es&reserva=return&session_id=cs_test_inventado99#reserva']) {
+    const { ctx, page } = await open(q);
+    await page.waitForTimeout(300);
+    assert.equal(await page.isVisible('#res-ok'), false, q);
+    if (q.includes('return')) { await page.waitForSelector('#res-pending', { state: 'visible' }); assert.match(await page.textContent('#res-pending'), /no confirma pagos/); }
+    await ctx.close();
+  }
+});
+
+test('reserva: tarjeta rechazada, cancelación y pago duplicado', async () => {
   const { ctx, page } = await open('?lang=en&v=b');
-  await page.check('#res-accept');
-  await Promise.all([page.waitForURL(/checkout\/test/), page.click('#res-btn')]);
-  await Promise.all([page.waitForURL(/reserva=cancel/), page.click('button.cancel')]);
-  assert.equal(await page.isVisible('#res-cancel'), true);
-  assert.equal(await page.isVisible('#res-ok'), false);
-  assert.ok(reservations().some((r) => r.status === 'cancelled_test'));
+  await checkout(page, '0002');
+  assert.deepEqual(await shown(page), ['res-failed']);
+  assert.match(await page.textContent('#res-failed'), /declined/);
+  await page.goto(page.url().split('?')[0] + '?lang=en&v=b');
+  await checkout(page, '4242', 'cancel');
+  assert.deepEqual(await shown(page), ['res-cancel']);
   await page.screenshot({ path: path.join(EVIDENCE, 'test-mode-en-desktop.png'), fullPage: true });
+  for (const expected of ['res-ok', 'res-dup']) {           // mismo correo de prueba dos veces
+    await page.goto(page.url().split('?')[0] + '?lang=en&v=b');
+    await checkout(page, '4242');
+    assert.deepEqual(await shown(page), [expected]);
+  }
+  await page.locator('#reserva').screenshot({ path: path.join(EVIDENCE, 'test-reserva-duplicada-en.png') });
   await ctx.close();
 });

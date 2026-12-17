@@ -265,7 +265,8 @@ def test_apply_integrates_pack_and_updates_derived_files(tmp_path):
     reg = assets.slots(m)
     assert reg["vocab.sol"]["file"] == "content/art/final/vocab/vocab.sol.png"
     assert reg["vocab.sol"]["status"] == "final" and reg["vocab.sol"]["placeholder_file"] == "content/art/vocab/sol.svg"
-    assert reg["brand.app_icon"]["status"] == "missing", "un slot no incluido en el paquete no cambia"
+    before = assets.slots(assets.load(ROOT / "content/art/asset_manifest.json"))["brand.app_icon"]
+    assert reg["brand.app_icon"] == before, "un slot no incluido en el paquete no cambia"
     assert (repo / "content/art/vocab/sol.svg").is_file(), "el placeholder se conserva"
     data = (repo / "content/art/final/vocab/vocab.sol.png").read_bytes()
     assert assets.png_info(data)["metadata"] == [] and b"someone" not in data

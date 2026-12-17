@@ -7,8 +7,10 @@
   y SOLO correos de dominios de prueba (example.com/.org/.net, *.test, *.example).
 - GET  /api/confirm?token=...: simula el doble opt-in (el enlace se imprime en consola).
 - POST /api/lead/delete: derecho de supresión (borra el registro).
-- GET  /checkout/test: checkout SIMULADO de la reserva (no cobra, no pide tarjeta).
-- POST /api/reservation/refund: reembolso simulado.
+- GET  /checkout/test: checkout SIMULADO de la reserva (no cobra; tarjetas de prueba de Stripe simuladas).
+- POST /api/stripe/webhook: eventos firmados al estilo Stripe (se rechaza firma inválida, vencida o livemode).
+- GET  /api/reservation/status?session_id=…: estado según los EVENTOS del procesador, nunca según la URL (D-028).
+- POST /api/reservation/refund: reembolso simulado (emite charge.refunded firmado).
 - GET  /api/test-summary: conteos agregados, sin correos.
 - Datos en private/ (ignorado por git) o en LM_PRIVATE_DIR.
 
@@ -32,6 +34,8 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools" / "reservations"))
+import stripe_ledger  # noqa: E402
 LANDING = ROOT / "apps/landing"
 CATALOG = json.loads((ROOT / "business/catalog/catalog.json").read_text(encoding="utf-8"))
 EXPERIMENTS = json.loads((ROOT / "business/experiments/experiments.json").read_text(encoding="utf-8"))
@@ -47,6 +51,11 @@ EMAIL_RE = re.compile(r"^[^\s@]{1,64}@([A-Za-z0-9-]+\.)+[A-Za-z]{2,}$")
 TEST_DOMAIN_RE = re.compile(r"@(?:[A-Za-z0-9-]+\.)*(example\.(com|org|net)|[A-Za-z0-9-]+\.(test|example))$", re.I)
 UTM_RE = re.compile(r"^[A-Za-z0-9_-]{0,80}$")
 STRIPE_TEST_LINK_RE = re.compile(r"^https://buy\.stripe\.com/test_[A-Za-z0-9]+$")
+SESSION_RE = re.compile(r"^cs_test_[A-Za-z0-9]{6,40}$")
+TEST_CARDS = {  # tarjetas de prueba documentadas por Stripe, simuladas aquí (no se procesan datos de tarjeta)
+    "4242": ("4242 4242 4242 4242 · pago exitoso", "4242 4242 4242 4242 · successful payment"),
+    "0002": ("4000 0000 0000 0002 · tarjeta rechazada", "4000 0000 0000 0002 · card declined"),
+}
 MAX_BODY = 2048
 RATE_LIMIT = 30  # peticiones POST por minuto por IP
 
@@ -57,8 +66,26 @@ class Store:
     def __init__(self, directory: pathlib.Path):
         directory.mkdir(parents=True, exist_ok=True)
         self.leads = directory / "test_leads.jsonl"
-        self.reservations = directory / "test_reservations.jsonl"
+        self.reservations = directory / "test_stripe_events.jsonl"  # eventos simulados del procesador
         self.lock = threading.Lock()
+        self.webhook_secret = "whsec_test_" + secrets.token_hex(16)  # por ejecución; nunca se versiona
+        self.ledger = stripe_ledger.Ledger()
+        for e in self._read(self.reservations):
+            self.ledger.apply(e)
+
+    def emit(self, event: dict) -> str:
+        """Firma el evento como Stripe y lo entrega al mismo manejador que /api/stripe/webhook."""
+        payload = json.dumps(event).encode()
+        return self.receive(payload, stripe_ledger.sign(payload, self.webhook_secret))
+
+    def receive(self, payload: bytes, signature: str) -> str:
+        event = stripe_ledger.verify_signature(payload, signature, self.webhook_secret)
+        with self.lock:
+            result = self.ledger.apply(event)
+            if result == "applied":
+                with self.reservations.open("a", encoding="utf-8") as f:
+                    f.write(json.dumps(event, ensure_ascii=False) + "\n")
+            return result
 
     @staticmethod
     def _read(path):
@@ -221,7 +248,7 @@ def make_handler(store: Store, reservation_url: str, quiet: bool = False):
                 self._html(200 if ok else 404, "<p>Correo confirmado (PRUEBA).</p>" if ok else "<p>Enlace inválido.</p>")
                 return
             if u.path == "/api/test-summary":
-                leads, res = store.read("leads"), store.read("reservations")
+                leads = store.read("leads")
                 by = lambda rows, k: {v: sum(1 for r in rows if r.get(k) == v) for v in sorted({r.get(k) for r in rows})}
                 picks: dict[str, int] = {}
                 for lead in leads:
@@ -230,7 +257,13 @@ def make_handler(store: Store, reservation_url: str, quiet: bool = False):
                 self._json(200, {"env": "test", "leads": len(leads), "confirmed": sum(r["confirmed"] for r in leads),
                                  "leads_by_msg": by(leads, "msg"), "leads_by_offer": by(leads, "offer"),
                                  "pay_pref": by(leads, "pay_pref"), "world_selections": dict(sorted(picks.items())),
-                                 "reservations_by_status": by(res, "status")})
+                                 "reservations": store.ledger.summary()})
+                return
+            if u.path == "/api/reservation/status":
+                sid = (q.get("session_id") or [""])[0]
+                self._json(200, {"session_id": sid if SESSION_RE.match(sid) else "",
+                                 "status": store.ledger.status(sid) if SESSION_RE.match(sid) else "unknown",
+                                 "source": "processor_events"})
                 return
             if u.path == "/checkout/test":
                 lang = (q.get("lang") or ["es"])[0]
@@ -239,21 +272,28 @@ def make_handler(store: Store, reservation_url: str, quiet: bool = False):
                 msg = msg if msg in MESSAGES else "roots"
                 offer = (q.get("offer") or ["none"])[0]
                 offer = offer if offer in OFFERS else "none"
+                utm = (q.get("utm_content") or [""])[0]
+                utm = utm if UTM_RE.match(utm) else ""
                 amt = CATALOG["reservation"]["amount_usd"]
                 es = lang == "es"
+                cards = "".join(f'<label><input type="radio" name="card" value="{k}"{" checked" if k == "4242" else ""}> {html.escape(v[0 if es else 1])}</label><br>'
+                                for k, v in TEST_CARDS.items())
                 self._html(200, f"""<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>Checkout de PRUEBA</title>
 <style>body{{font-family:system-ui,sans-serif;background:#FFF4DC;color:#3A2A3E;display:grid;place-items:center;min-height:100vh;margin:0}}
-main{{background:#fff;padding:28px;border-radius:20px;max-width:440px;margin:16px;box-shadow:0 10px 30px #0002}}
+main{{background:#fff;padding:28px;border-radius:20px;max-width:460px;margin:16px;box-shadow:0 10px 30px #0002}}
 .warn{{background:#3A2A3E;color:#FFE7A3;padding:10px;border-radius:10px;font-weight:800}}
+input[type=email]{{font:inherit;padding:10px;border-radius:10px;border:2px solid #CDBFAE;width:100%;box-sizing:border-box}}
 button{{font:700 1rem system-ui;padding:12px 18px;border-radius:99px;border:0;margin:6px 4px;cursor:pointer;min-height:48px}}
 .pay{{background:#0E7C78;color:#fff}} .cancel{{background:#eee}}</style></head><body><main>
-<p class="warn">{"SIMULACIÓN · no es un cobro real · no se piden datos de tarjeta" if es else "SIMULATION · not a real charge · no card data requested"}</p>
+<p class="warn">{"SIMULACIÓN DEL PROCESADOR · modo test · no es un cobro real · no se piden datos de tarjeta" if es else "PROCESSOR SIMULATION · test mode · not a real charge · no card data requested"}</p>
 <h1>{"Reserva de Familia Fundadora" if es else "Founding Family reservation"}</h1>
 <p>{"Monto" if es else "Amount"}: <strong>US${html.escape(str(amt))}</strong> · {"reembolsable" if es else "refundable"}</p>
 <form method="post" action="/checkout/test/complete">
-<input type="hidden" name="lang" value="{lang}"><input type="hidden" name="msg" value="{msg}"><input type="hidden" name="offer" value="{offer}">
-<button class="pay" name="result" value="paid">{"Simular pago exitoso" if es else "Simulate successful payment"}</button>
+<input type="hidden" name="lang" value="{lang}"><input type="hidden" name="msg" value="{msg}"><input type="hidden" name="offer" value="{offer}"><input type="hidden" name="utm_content" value="{html.escape(utm)}">
+<p><label>{"Correo del adulto (solo dominios de prueba)" if es else "Adult email (test domains only)"}<br><input type="email" name="email" value="padre@example.com" required></label></p>
+<fieldset><legend>{"Tarjeta de prueba simulada" if es else "Simulated test card"}</legend>{cards}</fieldset>
+<button class="pay" name="result" value="pay">{"Pagar (simulación)" if es else "Pay (simulation)"}</button>
 <button class="cancel" name="result" value="cancel">{"Cancelar" if es else "Cancel"}</button>
 </form></main></body></html>""")
                 return
@@ -308,37 +348,63 @@ button{{font:700 1rem system-ui;padding:12px 18px;border-radius:99px;border:0;ma
                 if err:
                     self._json(err[0], {"error": err[1]})
                     return
-                result = (form.get("result") or [""])[0]
-                lang = (form.get("lang") or ["es"])[0]
-                msg = (form.get("msg") or ["roots"])[0]
-                offer = (form.get("offer") or ["none"])[0]
-                if result not in ("paid", "cancel") or lang not in ("es", "en") or msg not in MESSAGES or offer not in OFFERS:
+                f1 = lambda k, d="": (form.get(k) or [d])[0]
+                result, lang, msg, offer = f1("result"), f1("lang", "es"), f1("msg", "roots"), f1("offer", "none")
+                card, email, utm = f1("card", "4242"), f1("email").strip().lower(), f1("utm_content")
+                if result not in ("pay", "cancel") or lang not in ("es", "en") or msg not in MESSAGES or offer not in OFFERS \
+                        or card not in TEST_CARDS or not UTM_RE.match(utm):
                     self._json(400, {"error": "parámetros inválidos"})
                     return
-                rec = {"id": "res_" + secrets.token_hex(6), "env": "test", "created_at": now(),
-                       "amount_usd": CATALOG["reservation"]["amount_usd"],
-                       "status": "paid_test" if result == "paid" else "cancelled_test", "lang": lang, "msg": msg, "offer": offer}
-                store.update("reservations", lambda rows: (None, rows + [rec]))
+                if result == "pay" and (not EMAIL_RE.match(email) or not TEST_DOMAIN_RE.search(email)):
+                    self._json(422, {"error": "modo prueba: solo correos de dominios de prueba (example.com, .test)"})
+                    return
+                sid, pi = "cs_test_" + secrets.token_hex(8), "pi_test_" + secrets.token_hex(8)
+                base = {"object": "checkout.session", "id": sid, "payment_intent": pi, "amount_total": stripe_ledger.AMOUNT_CENTS,
+                        "currency": "usd", "client_reference_id": utm or None, "metadata": {"utm_content": utm, "msg": msg}}
+                ev = lambda typ, obj: {"id": "evt_test_" + secrets.token_hex(8), "type": typ, "livemode": False,
+                                       "created": int(time.time()), "data": {"object": obj}}
+                if result == "cancel":
+                    store.emit(ev("checkout.session.expired", {**base, "payment_status": "unpaid", "status": "expired"}))
+                elif card == "4242":
+                    store.emit(ev("checkout.session.completed", {**base, "payment_status": "paid", "status": "complete",
+                                                                  "customer_details": {"email": email}}))
+                else:
+                    store.emit(ev("payment_intent.payment_failed", {"object": "payment_intent", "id": pi,
+                                                                     "last_payment_error": {"code": "card_declined"}}))
+                    store.emit(ev("checkout.session.expired", {**base, "payment_status": "unpaid", "status": "expired"}))
                 self.send_response(303)
-                self.send_header("Location", f"/?lang={lang}&msg={msg}&offer={offer}&reserva={'ok' if result == 'paid' else 'cancel'}#reserva")
+                # La URL de regreso NO dice si se pagó: la landing pregunta el estado al procesador (D-028).
+                self.send_header("Location", f"/?lang={lang}&msg={msg}&offer={offer}&reserva=return&session_id={sid}#reserva")
                 self.send_header("Content-Length", "0")
                 self.end_headers()
+                return
+            if u.path == "/api/stripe/webhook":
+                n = int(self.headers.get("Content-Length") or 0)
+                if n > MAX_BODY * 4:
+                    self._json(413, {"error": "cuerpo demasiado grande"})
+                    return
+                try:
+                    result = store.receive(self.rfile.read(n), self.headers.get("Stripe-Signature", ""))
+                except (stripe_ledger.SignatureError, ValueError) as e:
+                    self._json(400, {"error": f"webhook rechazado: {e}"})
+                    return
+                self._json(200 if result != "rejected_live" else 400, {"result": result})
                 return
             if u.path == "/api/reservation/refund":
                 data, err = self._body()
                 if err:
                     self._json(err[0], {"error": err[1]})
                     return
-                rid = str((data or {}).get("id", ""))
-
-                def refund(rows):
-                    for r in rows:
-                        if r["id"] == rid and r["status"] == "paid_test":
-                            r["status"], r["refunded_at"] = "refunded_test", now()
-                            return True, rows
-                    return False, rows
-                ok = store.update("reservations", refund)
-                self._json(200 if ok else 404, {"refunded": ok})
+                sid = str((data or {}).get("session_id", ""))
+                rec = store.ledger.sessions.get(sid)
+                if not SESSION_RE.match(sid) or not rec or rec["status"] != "paid":
+                    self._json(404, {"refunded": False})
+                    return
+                store.emit({"id": "evt_test_" + secrets.token_hex(8), "type": "charge.refunded", "livemode": False,
+                            "created": int(time.time()), "data": {"object": {"object": "charge", "id": "ch_test_" + secrets.token_hex(8),
+                                                                             "payment_intent": rec["payment_intent"],
+                                                                             "amount_refunded": rec["amount"], "refunded": True}}})
+                self._json(200, {"refunded": True})
                 return
             self._json(404, {"error": "no encontrado"})
 
@@ -354,7 +420,10 @@ def build_server(port: int, reservation_url: str | None, private_dir: pathlib.Pa
     if reservation_url and not STRIPE_TEST_LINK_RE.match(reservation_url):
         raise SystemExit("Solo se aceptan Payment Links de Stripe en MODO TEST (https://buy.stripe.com/test_...).")
     url = reservation_url or "/checkout/test"
-    return ThreadingHTTPServer(("127.0.0.1", port), make_handler(Store(private_dir), url, quiet))
+    store = Store(private_dir)
+    srv = ThreadingHTTPServer(("127.0.0.1", port), make_handler(store, url, quiet))
+    srv.store = store  # para pruebas y evidencia locales
+    return srv
 
 
 def main():

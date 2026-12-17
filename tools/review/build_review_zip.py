@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Arma dist/Little_Mexico_Prelaunch_Review.zip para una auditoría externa.
+"""Arma dist/Little_Mexico_Prelaunch_Review_v2.zip para una auditoría externa.
 
 Solo empaqueta archivos existentes (no publica nada). Excluye secretos y datos personales:
 - nunca incluye .env*, *.pem, *.key, private/, deploy/site.config.json ni exportaciones de leads;
@@ -17,8 +17,8 @@ import sys
 import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-OUT = ROOT / "dist" / "Little_Mexico_Prelaunch_Review.zip"
-TOP = "Little_Mexico_Prelaunch_Review"
+OUT = ROOT / "dist" / "Little_Mexico_Prelaunch_Review_v2.zip"
+TOP = "Little_Mexico_Prelaunch_Review_v2"
 
 # (origen relativo a ROOT, destino dentro del ZIP). Los directorios se copian completos.
 ITEMS = [
@@ -34,6 +34,7 @@ ITEMS = [
     ("docs/evidence/art-pack-v1", "05_art_packs/v1"),
     ("docs/evidence/art-pack-v2", "05_art_packs/v2"),
     ("docs/evidence/art-pack-v3-v4", "05_art_packs/v3-v4"),
+    ("docs/evidence/art-pack-v4_1", "05_art_packs/v4_1"),
     ("docs/evidence/art-6-web-variants", "05_art_packs/variantes-web"),
     ("content/art/asset_manifest.json", "05_art_packs/asset_manifest.json"),
     ("docs/ART_PACK_SPEC.md", "05_art_packs/ART_PACK_SPEC.md"),
@@ -53,6 +54,12 @@ ITEMS = [
     ("docs/TEST_MODE.md", "09_formulario_y_reserva/TEST_MODE.md"),
     ("docs/LAUNCH_GUIDE.md", "09_formulario_y_reserva/LAUNCH_GUIDE.md"),
     ("docs/HOSTING_AND_FORMS.md", "09_formulario_y_reserva/HOSTING_AND_FORMS.md"),
+    ("docs/STRIPE_TEST_MODE.md", "09_formulario_y_reserva/STRIPE_TEST_MODE.md"),
+    ("docs/RESERVATION_TERMS.md", "09_formulario_y_reserva/RESERVATION_TERMS_BORRADOR.md"),
+    ("docs/evidence/stripe-test", "09_formulario_y_reserva/evidencia_checkout_modo_test"),
+    ("docs/LAUNCH_CHECKLIST.md", "10_bloqueos_y_aprobaciones/LAUNCH_CHECKLIST.md"),
+    ("docs/evidence/cro-movil", "12_cro_movil"),
+    ("docs/review/AUDITORIA_PRELAUNCH.md", "13_auditoria/AUDITORIA_PRELAUNCH.md"),
     ("docs/review/BLOQUEOS_Y_APROBACIONES.md", "10_bloqueos_y_aprobaciones/BLOQUEOS_Y_APROBACIONES.md"),
     ("FOUNDER_ACTIONS.md", "10_bloqueos_y_aprobaciones/FOUNDER_ACTIONS.md"),
     ("docs/evidence/prelaunch/check.log", "11_pruebas/check_completo.log"),

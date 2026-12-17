@@ -96,8 +96,8 @@
     "es": "Ícono de la app para tiendas (sin transparencia, sin texto)",
     "en": "App store icon (opaque, no text)"
    },
-   "file": null,
-   "status": "missing",
+   "file": "content/art/final/brand/brand.app_icon.png",
+   "status": "final",
    "required": false,
    "spec": {
     "formats": [
@@ -113,7 +113,8 @@
    },
    "consumers": [
     "futuro: App Store / Google Play"
-   ]
+   ],
+   "pack_version": "4.1"
   },
   {
    "id": "character.milo.celebrate",
@@ -1397,6 +1398,15 @@
    "rights_note": "Arte generado para Little México, sin intención de imitar marcas ni personajes de terceros; los diseños y disponibilidad de la marca Little México están sujetos a aprobación del fundador y revisión de derechos antes de publicar.",
    "slots": [
     "brand.logo.horizontal"
+   ]
+  },
+  {
+   "pack_version": "4.1",
+   "created": "2026-12-17",
+   "tool": "ChatGPT (generación de imágenes y preparación técnica de PNG)",
+   "rights_note": "Arte generado para Little México, sin intención de imitar marcas ni personajes de terceros; los diseños y disponibilidad de la marca Little México están sujetos a aprobación del fundador y revisión de derechos antes de publicar.",
+   "slots": [
+    "brand.app_icon"
    ]
   }
  ]

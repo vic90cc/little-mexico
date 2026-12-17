@@ -1,0 +1,373 @@
+manifiesto de recursos OK
+catalog.js generado (13 mundos, 17 productos)
+campaña OK
+OK · 10/10 flujos · docs/evidence/stripe-test/flujos.json
+........................................................................ [ 42%]
+........................................................................ [ 85%]
+.........................                                                [100%]
+169 passed in 27.76s
+TAP version 13
+# Subtest: art pack es/movil: arte final visible, pantallas marcadas como concepto ilustrado
+ok 1 - art pack es/movil: arte final visible, pantallas marcadas como concepto ilustrado
+  ---
+  duration_ms: 1201.002848
+  type: 'test'
+  ...
+# Subtest: art pack es/escritorio: arte final visible, pantallas marcadas como concepto ilustrado
+ok 2 - art pack es/escritorio: arte final visible, pantallas marcadas como concepto ilustrado
+  ---
+  duration_ms: 1066.942553
+  type: 'test'
+  ...
+# Subtest: art pack en/movil: arte final visible, pantallas marcadas como concepto ilustrado
+ok 3 - art pack en/movil: arte final visible, pantallas marcadas como concepto ilustrado
+  ---
+  duration_ms: 924.764006
+  type: 'test'
+  ...
+# Subtest: art pack en/escritorio: arte final visible, pantallas marcadas como concepto ilustrado
+ok 4 - art pack en/escritorio: arte final visible, pantallas marcadas como concepto ilustrado
+  ---
+  duration_ms: 1053.84712
+  type: 'test'
+  ...
+# Subtest: bilingüe: las claves de texto ES y EN coinciden y ninguna está vacía
+ok 5 - bilingüe: las claves de texto ES y EN coinciden y ninguna está vacía
+  ---
+  duration_ms: 50.021949
+  type: 'test'
+  ...
+# Subtest: accesibilidad básica y privacidad (es, móvil)
+ok 6 - accesibilidad básica y privacidad (es, móvil)
+  ---
+  duration_ms: 251.556231
+  type: 'test'
+  ...
+# Subtest: accesibilidad básica y privacidad (en, móvil)
+ok 7 - accesibilidad básica y privacidad (en, móvil)
+  ---
+  duration_ms: 267.277932
+  type: 'test'
+  ...
+# Subtest: CRO móvil es: primera pantalla, orden de secciones y CTA fijo
+ok 8 - CRO móvil es: primera pantalla, orden de secciones y CTA fijo
+  ---
+  duration_ms: 385.344574
+  type: 'test'
+  ...
+# Subtest: CRO móvil en: primera pantalla, orden de secciones y CTA fijo
+ok 9 - CRO móvil en: primera pantalla, orden de secciones y CTA fijo
+  ---
+  duration_ms: 277.096775
+  type: 'test'
+  ...
+# Subtest: CRO escritorio: sin CTA fijo
+ok 10 - CRO escritorio: sin CTA fijo
+  ---
+  duration_ms: 253.332997
+  type: 'test'
+  ...
+# Subtest: render es/desktop: sin red, sin errores, sin desbordamiento, evidencia
+ok 11 - render es/desktop: sin red, sin errores, sin desbordamiento, evidencia
+  ---
+  duration_ms: 867.389321
+  type: 'test'
+  ...
+# Subtest: render es/mobile: sin red, sin errores, sin desbordamiento, evidencia
+ok 12 - render es/mobile: sin red, sin errores, sin desbordamiento, evidencia
+  ---
+  duration_ms: 338.626763
+  type: 'test'
+  ...
+# Subtest: render en/desktop: sin red, sin errores, sin desbordamiento, evidencia
+ok 13 - render en/desktop: sin red, sin errores, sin desbordamiento, evidencia
+  ---
+  duration_ms: 595.696589
+  type: 'test'
+  ...
+# Subtest: render en/mobile: sin red, sin errores, sin desbordamiento, evidencia
+ok 14 - render en/mobile: sin red, sin errores, sin desbordamiento, evidencia
+  ---
+  duration_ms: 360.364391
+  type: 'test'
+  ...
+# Subtest: i18n: EN no deja textos en español en elementos traducibles clave
+ok 15 - i18n: EN no deja textos en español en elementos traducibles clave
+  ---
+  duration_ms: 217.900091
+  type: 'test'
+  ...
+# Subtest: mensajes (EXP-C/D): v=a|b y msg=edu|nofee cambian solo titular y bajada; mismos precios
+ok 16 - mensajes (EXP-C/D): v=a|b y msg=edu|nofee cambian solo titular y bajada; mismos precios
+  ---
+  duration_ms: 1179.046947
+  type: 'test'
+  ...
+# Subtest: precios mostrados = business/catalog/catalog.json (pago único, USD y MXN)
+ok 17 - precios mostrados = business/catalog/catalog.json (pago único, USD y MXN)
+  ---
+  duration_ms: 290.667828
+  type: 'test'
+  ...
+# Subtest: mundos: 1 gratuito + 12 propuestos desde el catálogo, sin botones de compra
+ok 18 - mundos: 1 gratuito + 12 propuestos desde el catálogo, sin botones de compra
+  ---
+  duration_ms: 243.378347
+  type: 'test'
+  ...
+# Subtest: ofertas (EXP-A/B/E): resaltado de precio y suscripción solo como idea etiquetada
+ok 19 - ofertas (EXP-A/B/E): resaltado de precio y suscripción solo como idea etiquetada
+  ---
+  duration_ms: 692.504671
+  type: 'test'
+  ...
+# Subtest: i18n: todos los textos traducibles cambian entre ES y EN
+ok 20 - i18n: todos los textos traducibles cambian entre ES y EN
+  ---
+  duration_ms: 363.380321
+  type: 'test'
+  ...
+# Subtest: formulario: estados de validación y modo demo sin red ni almacenamiento
+ok 21 - formulario: estados de validación y modo demo sin red ni almacenamiento
+  ---
+  duration_ms: 2345.301324
+  type: 'test'
+  ...
+# Subtest: privacidad infantil: ningún campo sobre menores; sin trackers en el código
+ok 22 - privacidad infantil: ningún campo sobre menores; sin trackers en el código
+  ---
+  duration_ms: 174.365078
+  type: 'test'
+  ...
+# Subtest: accesibilidad básica: un h1, jerarquía, alt, etiquetas, foco y objetivos táctiles
+ok 23 - accesibilidad básica: un h1, jerarquía, alt, etiquetas, foco y objetivos táctiles
+  ---
+  duration_ms: 151.587247
+  type: 'test'
+  ...
+# Subtest: modo demo (repo): sin banner de prueba ni sección de reserva
+ok 24 - modo demo (repo): sin banner de prueba ni sección de reserva
+  ---
+  duration_ms: 169.980651
+  type: 'test'
+  ...
+# Subtest: honestidad: la página declara concepto, sin fecha, sin cobro; el PDF existe
+ok 25 - honestidad: la página declara concepto, sin fecha, sin cobro; el PDF existe
+  ---
+  duration_ms: 353.776218
+  type: 'test'
+  ...
+# Subtest: build: formulario estático para Netlify con todos los campos que envía app.js; cabeceras de seguridad
+ok 26 - build: formulario estático para Netlify con todos los campos que envía app.js; cabeceras de seguridad
+  ---
+  duration_ms: 111.551012
+  type: 'test'
+  ...
+# Subtest: live: registro real llega a Netlify (urlencoded, form-name, mundos), sin red externa ni errores
+ok 27 - live: registro real llega a Netlify (urlencoded, form-name, mundos), sin red externa ni errores
+  ---
+  duration_ms: 3045.412228
+  type: 'test'
+  ...
+# Subtest: live: URL de T1 A2-roots-en muestra mensaje, US$4.99 destacado, «en desarrollo» y guarda la campaña
+ok 28 - live: URL de T1 A2-roots-en muestra mensaje, US$4.99 destacado, «en desarrollo» y guarda la campaña
+  ---
+  duration_ms: 2856.122579
+  type: 'test'
+  ...
+# Subtest: live: URL de T1 B2-words-en muestra mensaje, US$4.99 destacado, «en desarrollo» y guarda la campaña
+ok 29 - live: URL de T1 B2-words-en muestra mensaje, US$4.99 destacado, «en desarrollo» y guarda la campaña
+  ---
+  duration_ms: 2759.808455
+  type: 'test'
+  ...
+# Subtest: live: el aviso de privacidad muestra responsable, contacto y proveedor
+ok 30 - live: el aviso de privacidad muestra responsable, contacto y proveedor
+  ---
+  duration_ms: 239.969005
+  type: 'test'
+  ...
+# Subtest: live: la trampa anti-spam llena no envía nada
+ok 31 - live: la trampa anti-spam llena no envía nada
+  ---
+  duration_ms: 325.446275
+  type: 'test'
+  ...
+# Subtest: live: error del servidor muestra mensaje y no confirma
+ok 32 - live: error del servidor muestra mensaje y no confirma
+  ---
+  duration_ms: 2818.786891
+  type: 'test'
+  ...
+# Subtest: live: configuración incompleta bloquea el formulario y muestra aviso
+ok 33 - live: configuración incompleta bloquea el formulario y muestra aviso
+  ---
+  duration_ms: 195.901061
+  type: 'test'
+  ...
+# Subtest: live: evidencia visual en móvil y escritorio, sin desbordamiento
+ok 34 - live: evidencia visual en móvil y escritorio, sin desbordamiento
+  ---
+  duration_ms: 907.436516
+  type: 'test'
+  ...
+# Subtest: campaña LA14: LA14-A-reel (es-MX) → mensaje del ángulo A, US$4.99, «en desarrollo» y atribución
+ok 35 - campaña LA14: LA14-A-reel (es-MX) → mensaje del ángulo A, US$4.99, «en desarrollo» y atribución
+  ---
+  duration_ms: 2741.330062
+  type: 'test'
+  ...
+# Subtest: campaña LA14: LA14-A-reel (en-US) → mensaje del ángulo A, US$4.99, «en desarrollo» y atribución
+ok 36 - campaña LA14: LA14-A-reel (en-US) → mensaje del ángulo A, US$4.99, «en desarrollo» y atribución
+  ---
+  duration_ms: 382.815785
+  type: 'test'
+  ...
+# Subtest: campaña LA14: LA14-A-static (es-MX) → mensaje del ángulo A, US$4.99, «en desarrollo» y atribución
+ok 37 - campaña LA14: LA14-A-static (es-MX) → mensaje del ángulo A, US$4.99, «en desarrollo» y atribución
+  ---
+  duration_ms: 384.777147
+  type: 'test'
+  ...
+# Subtest: campaña LA14: LA14-A-static (en-US) → mensaje del ángulo A, US$4.99, «en desarrollo» y atribución
+ok 38 - campaña LA14: LA14-A-static (en-US) → mensaje del ángulo A, US$4.99, «en desarrollo» y atribución
+  ---
+  duration_ms: 2684.316198
+  type: 'test'
+  ...
+# Subtest: campaña LA14: LA14-B-reel (es-MX) → mensaje del ángulo B, US$4.99, «en desarrollo» y atribución
+ok 39 - campaña LA14: LA14-B-reel (es-MX) → mensaje del ángulo B, US$4.99, «en desarrollo» y atribución
+  ---
+  duration_ms: 2691.214631
+  type: 'test'
+  ...
+# Subtest: campaña LA14: LA14-B-reel (en-US) → mensaje del ángulo B, US$4.99, «en desarrollo» y atribución
+ok 40 - campaña LA14: LA14-B-reel (en-US) → mensaje del ángulo B, US$4.99, «en desarrollo» y atribución
+  ---
+  duration_ms: 2685.363356
+  type: 'test'
+  ...
+# Subtest: campaña LA14: LA14-B-static (es-MX) → mensaje del ángulo B, US$4.99, «en desarrollo» y atribución
+ok 41 - campaña LA14: LA14-B-static (es-MX) → mensaje del ángulo B, US$4.99, «en desarrollo» y atribución
+  ---
+  duration_ms: 383.544
+  type: 'test'
+  ...
+# Subtest: campaña LA14: LA14-B-static (en-US) → mensaje del ángulo B, US$4.99, «en desarrollo» y atribución
+ok 42 - campaña LA14: LA14-B-static (en-US) → mensaje del ángulo B, US$4.99, «en desarrollo» y atribución
+  ---
+  duration_ms: 2670.529089
+  type: 'test'
+  ...
+# Subtest: campaña LA14: LA14-C-reel (es-MX) → mensaje del ángulo C, US$4.99, «en desarrollo» y atribución
+ok 43 - campaña LA14: LA14-C-reel (es-MX) → mensaje del ángulo C, US$4.99, «en desarrollo» y atribución
+  ---
+  duration_ms: 2683.654171
+  type: 'test'
+  ...
+# Subtest: campaña LA14: LA14-C-reel (en-US) → mensaje del ángulo C, US$4.99, «en desarrollo» y atribución
+ok 44 - campaña LA14: LA14-C-reel (en-US) → mensaje del ángulo C, US$4.99, «en desarrollo» y atribución
+  ---
+  duration_ms: 384.163523
+  type: 'test'
+  ...
+# Subtest: campaña LA14: LA14-C-static (es-MX) → mensaje del ángulo C, US$4.99, «en desarrollo» y atribución
+ok 45 - campaña LA14: LA14-C-static (es-MX) → mensaje del ángulo C, US$4.99, «en desarrollo» y atribución
+  ---
+  duration_ms: 439.299768
+  type: 'test'
+  ...
+# Subtest: campaña LA14: LA14-C-static (en-US) → mensaje del ángulo C, US$4.99, «en desarrollo» y atribución
+ok 46 - campaña LA14: LA14-C-static (en-US) → mensaje del ángulo C, US$4.99, «en desarrollo» y atribución
+  ---
+  duration_ms: 2729.348728
+  type: 'test'
+  ...
+# Subtest: puerta parental: respuesta incorrecta no entra; correcta sí
+ok 47 - puerta parental: respuesta incorrecta no entra; correcta sí
+  ---
+  duration_ms: 389.645969
+  type: 'test'
+  ...
+# Subtest: catálogo real: hoy todo es «Próximamente» y no hay botón de compra
+ok 48 - catálogo real: hoy todo es «Próximamente» y no hay botón de compra
+  ---
+  duration_ms: 229.777282
+  type: 'test'
+  ...
+# Subtest: paquete con un mundo ya adquirido: muestra lo nuevo, exige confirmación y recomienda individuales
+ok 49 - paquete con un mundo ya adquirido: muestra lo nuevo, exige confirmación y recomienda individuales
+  ---
+  duration_ms: 524.736259
+  type: 'test'
+  ...
+# Subtest: paquetes sin contenido nuevo se ocultan; restaurar es idempotente
+ok 50 - paquetes sin contenido nuevo se ocultan; restaurar es idempotente
+  ---
+  duration_ms: 513.237494
+  type: 'test'
+  ...
+# Subtest: sin datos guardados ni contenido infantil comercial; móvil sin desbordamiento
+ok 51 - sin datos guardados ni contenido infantil comercial; móvil sin desbordamiento
+  ---
+  duration_ms: 295.458243
+  type: 'test'
+  ...
+# Subtest: banner de prueba visible y reserva visible con términos y monto del catálogo
+ok 52 - banner de prueba visible y reserva visible con términos y monto del catálogo
+  ---
+  duration_ms: 407.294474
+  type: 'test'
+  ...
+# Subtest: registro real en modo prueba: correo no de prueba rechazado; correo de prueba guardado
+ok 53 - registro real en modo prueba: correo no de prueba rechazado; correo de prueba guardado
+  ---
+  duration_ms: 2080.912409
+  type: 'test'
+  ...
+# Subtest: reserva: exige aceptar términos; el pago exitoso lo confirma el procesador, no la URL
+ok 54 - reserva: exige aceptar términos; el pago exitoso lo confirma el procesador, no la URL
+  ---
+  duration_ms: 2140.624829
+  type: 'test'
+  ...
+# Subtest: reserva: URL falsificada (?reserva=ok o session_id inventado) no confirma nada
+ok 55 - reserva: URL falsificada (?reserva=ok o session_id inventado) no confirma nada
+  ---
+  duration_ms: 960.255714
+  type: 'test'
+  ...
+# Subtest: reserva: tarjeta rechazada, cancelación y pago duplicado
+ok 56 - reserva: tarjeta rechazada, cancelación y pago duplicado
+  ---
+  duration_ms: 3732.883575
+  type: 'test'
+  ...
+1..56
+# tests 56
+# suites 0
+# pass 56
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 35710.988172
+# Embudo de validación — DATOS REALES
+
+Sin filas. No hay datos reales todavía: ninguna campaña se ha lanzado.
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+Analyzing little_commerce...
+No issues found!
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
++35: All tests passed!
+MUSE_CAMPAIGN_KIT armado en dist/

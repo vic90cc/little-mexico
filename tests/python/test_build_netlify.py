@@ -43,3 +43,16 @@ def test_static_form_fields_match_app_payload():
     payload = app[app.index("var payload = {"):app.index("};", app.index("var payload = {"))]
     keys = {line.split(":")[0].strip() for line in payload.splitlines()[1:] if ":" in line}
     assert keys <= set(bn.FIELDS), keys - set(bn.FIELDS)
+
+
+@pytest.mark.parametrize("field", ["reservation_url", "stripe_payment_link", "stripe_secret_key", "api_token"])
+def test_payment_links_and_secrets_are_refused_d028(tmp_path, field):
+    with pytest.raises(SystemExit) as e:
+        bn.load_config(write(tmp_path, **{field: "https://buy.stripe.com/test_abc"}), preview=False)
+    assert "D-028" in str(e.value)
+
+
+def test_live_build_has_no_reservation(tmp_path):
+    out = bn.build(bn.load_config(write(tmp_path), preview=False), preview=False, out=tmp_path / "site")
+    assert "reservationUrl: null" in (out / "config.js").read_text(encoding="utf-8")
+    assert json.loads((ROOT / "business/catalog/catalog.json").read_text(encoding="utf-8"))["reservation"]["enabled"] is False

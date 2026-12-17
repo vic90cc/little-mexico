@@ -1,5 +1,6 @@
 // GENERADO por tools/art/assets.py desde asset_manifest.json. No editar a mano.
 window.ASSET_PATHS = {
+ "brand.app_icon": "content/art/final/brand/brand.app_icon.png",
  "brand.favicon": "content/art/final/brand/brand.favicon.png",
  "brand.logo.horizontal": "content/art/final/brand/brand.logo.horizontal.png",
  "character.milo.main": "content/art/final/characters/character.milo.main.png",

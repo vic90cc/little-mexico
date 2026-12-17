@@ -21,12 +21,19 @@ specs.push({ id: 'B2-colores-es-1080x1080', layout: 'houses', h: 'Sus primeras p
 const CAT = JSON.parse(fs.readFileSync(path.join(ROOT, 'business/catalog/catalog.json'), 'utf8'));
 const PRICE = 'US$' + CAT.price_tiers.single.USD;
 const P45 = { w: 1080, hh: 1350 };
-specs.push({ id: 'LA14-A-static-1080x1350', layout: 'la14_roots', es: 'Un pedacito de México<br>para jugar.', en: 'A little piece of Mexico to play with.', ...P45 });
-specs.push({ id: 'LA14-B-static-1080x1350', layout: 'la14_spanish', es: 'Primeras palabras<br>en español, jugando.', en: 'First Spanish words, through play.',
-  words: [['nopal', 'el nopal', 'prickly pear'], ['piramide', 'la pirámide', 'the pyramid'], ['pinata', 'la piñata', 'the piñata'],
-          ['sol', 'el sol', 'the sun'], ['mariposa', 'la mariposa', 'the butterfly'], ['taco', 'el taco', 'the taco']], ...P45 });
-specs.push({ id: 'LA14-C-static-1080x1350', layout: 'la14_nofee', es: 'Sin mensualidades.<br>13 mundos planeados.', en: 'No monthly fees. 13 worlds planned.',
-  worlds: CAT.worlds, price: PRICE, ...P45 });
+const LA14 = [
+  { k: 'A', layout: 'la14_roots', es: 'Un pedacito de México<br>para jugar.', en: 'A little piece of Mexico to play with.', en_h: 'A little piece of Mexico<br>to play with.' },
+  { k: 'B', layout: 'la14_spanish', es: 'Primeras palabras<br>en español, jugando.', en: 'First Spanish words, through play.', en_h: 'First Spanish words,<br>through play.',
+    words: [['nopal', 'el nopal', 'prickly pear'], ['piramide', 'la pirámide', 'the pyramid'], ['pinata', 'la piñata', 'the piñata'],
+            ['sol', 'el sol', 'the sun'], ['mariposa', 'la mariposa', 'the butterfly'], ['taco', 'el taco', 'the taco']] },
+  { k: 'C', layout: 'la14_nofee', es: 'Sin mensualidades.<br>13 mundos planeados.', en: 'No monthly fees. 13 worlds planned.', en_h: 'No monthly fees.<br>13 worlds planned.',
+    worlds: CAT.worlds, price: PRICE },
+];
+// Bilingüe (LA14-X-static-1080x1350) y de un solo idioma (LA14-X-static-es/en-1080x1350); mismas imágenes y precio del catálogo.
+for (const a of LA14) {
+  specs.push({ ...a, id: `LA14-${a.k}-static-1080x1350`, ...P45 });
+  for (const lang of ['es', 'en']) specs.push({ ...a, lang, id: `LA14-${a.k}-static-${lang}-1080x1350`, ...P45 });
+}
 const og = { id: 'og', layout: 'og', h: EXP.roots.es.headline, l: 'Concepto en desarrollo · un mundo gratis, sin anuncios · aventuras de pago único', ...T.es, w: 1200, hh: 630 };
 (async () => {
   const b = await chromium.launch();

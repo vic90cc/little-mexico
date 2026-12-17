@@ -1,5 +1,5 @@
 # Siguientes acciones (exactamente 3)
 
-1. **Fundador (≈ 30 min): revisar y aprobar el experimento LA14.** Revisa `business/campaigns/la-14d/PLAN.md`, `ADS.md` y `ORGANIC_CALENDAR.md`. Aprueba los 6 anuncios y el gasto ≤ $600 MXN con IVA (A3). Después, entrega `dist/MUSE_CAMPAIGN_KIT.zip` a Muse con `MUSE_NEXT_PROMPT.md`.
-2. **Fundador (≈ 45 min; A8 + A2 + A1):** búsqueda de marca, responsable y correo del aviso de privacidad, y cuenta de Netlify. Con esos datos, Claude genera el sitio publicable y sustituye `{DOMINIO}` en las URL de la campaña. Sin landing publicada, LA14 no puede empezar.
-3. **Fundador (día 1 → 14):** cuando A1–A3 estén aprobados, configura Ads Manager con `ads_manager_setup.csv`, aplica las reglas de paro cada día y registra los resultados en `business/analytics/experiment_metrics.csv`. Claude analiza el día 14 con `analyze.py` y la regla de ganador.
+1. **Fundador (≈ 25 min; A8 + A2):** haz la búsqueda de marca «Little México» (USPTO, IMPI, tiendas y redes) y mándame **3 datos**: el nombre del responsable, el correo de contacto del proyecto y el subdominio `<nombre>.netlify.app`. Con eso, Claude genera `dist/netlify/` listo para publicar.
+2. **Fundador (≈ 30 min; A1):** publica en Netlify Drop, activa Forms y los avisos por correo, y prueba con tu correo (`docs/LAUNCH_GUIDE.md`). En paralelo, revisa y aprueba el arte y los anuncios ES/EN/bilingüe (A6).
+3. **Fundador (≈ 60 min; A3):** configura LA14 en Ads Manager con `ads_manager_setup.csv` y aprueba ≤ $600 MXN con IVA. La reserva de US$5 sigue apagada hasta Stripe en modo test, la revisión legal y fiscal y A5 (`docs/STRIPE_TEST_MODE.md`).

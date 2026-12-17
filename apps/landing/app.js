@@ -24,6 +24,8 @@
       badge: "Concepto · en desarrollo",
       eyebrow: "Para familias con peques de 3 a 6 años",
       cta_worlds: "Ver los mundos",
+      sticky_note: "App en desarrollo · nada a la venta",
+      swipe_hint: "Desliza para ver los demás mundos →",
       honest: "La app todavía no está disponible y ningún mundo está a la venta. Lo que ves aquí es un concepto: buscamos familias que quieran probar la primera versión.",
       milo_alt: "Milo, un ajolote rosa con poncho turquesa, saluda",
       status_h: "Qué existe hoy y qué no",
@@ -125,8 +127,11 @@
       res_btn: "Reservar mi lugar · {p} reembolsables",
       res_btn_test: "Probar reserva · {p} (simulación, sin cobro)",
       res_ok_h: "¡Reserva recibida!",
-      res_ok_p: "Gracias por apoyar a Little México desde el inicio. Recibirás tu recibo del procesador de pagos.",
+      res_ok_p: "El procesador de pagos confirmó tu reserva. Recibirás su recibo por correo. Gracias por apoyar a Little México desde el inicio.",
       res_cancel: "No se realizó ningún cargo. Puedes reservar cuando quieras.",
+      res_failed: "El pago no se completó (tarjeta rechazada). No se hizo ningún cargo.",
+      res_dup: "Ya tenías una reserva con este correo: te reembolsaremos este segundo pago completo.",
+      res_pending: "Esta página no confirma pagos. Si completaste el pago, el recibo de Stripe en tu correo es la confirmación. Si pagaste por error o dos veces, escríbenos y te reembolsamos todo.",
       faq_h: "Preguntas frecuentes",
       q1: "¿Cuándo estará lista?",
       a1: "No hay fecha confirmada. Primero queremos saber si a las familias les interesa; con esa respuesta decidiremos si construir la primera versión.",
@@ -154,6 +159,8 @@
       badge: "Concept · in development",
       eyebrow: "For families with kids ages 3 to 6",
       cta_worlds: "See the worlds",
+      sticky_note: "App in development · nothing for sale",
+      swipe_hint: "Swipe to see the other worlds →",
       honest: "The app is not available yet and no world is on sale. What you see here is a concept: we are looking for families who want to try the first version.",
       milo_alt: "Milo, a pink axolotl with a turquoise poncho, waving",
       status_h: "What exists today and what doesn't",
@@ -255,8 +262,11 @@
       res_btn: "Reserve my spot · {p} refundable",
       res_btn_test: "Test reservation · {p} (simulation, no charge)",
       res_ok_h: "Reservation received!",
-      res_ok_p: "Thank you for supporting Little México from the start. You'll get a receipt from the payment processor.",
+      res_ok_p: "The payment processor confirmed your reservation. You'll get its receipt by email. Thank you for supporting Little México from the start.",
       res_cancel: "No charge was made. You can reserve any time.",
+      res_failed: "The payment didn't go through (card declined). No charge was made.",
+      res_dup: "You already had a reservation with this email: we'll fully refund this second payment.",
+      res_pending: "This page does not confirm payments. If you completed the payment, the Stripe receipt in your email is the confirmation. If you paid by mistake or twice, write to us and we'll refund everything.",
       faq_h: "FAQ",
       q1: "When will it be ready?",
       a1: "There is no confirmed date. First we want to learn whether families are interested; that answer decides whether we build the first version.",
@@ -419,6 +429,7 @@
     });
     var cta = l === "es" ? CAT.beta.cta_es : CAT.beta.cta_en;
     document.getElementById("cta-hero").textContent = cta;
+    document.getElementById("cta-sticky").textContent = cta;
     document.getElementById("submit").textContent = cta;
     renderWorlds(l);
     renderPlans(l);
@@ -548,11 +559,29 @@
       if (!ok) { document.getElementById("res-accept").focus(); return; }
       var sep = CFG.reservationUrl.indexOf("?") === -1 ? "?" : "&";
       var local = CFG.reservationUrl.charAt(0) === "/";
-      window.location.href = CFG.reservationUrl + (local ? sep + "lang=" + lang + "&msg=" + msg + "&offer=" + offer : "");
+      var utmc = (params.get("utm_content") || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 80);
+      window.location.href = CFG.reservationUrl + (local
+        ? sep + "lang=" + lang + "&msg=" + msg + "&offer=" + offer + "&utm_content=" + utmc
+        : (utmc ? sep + "client_reference_id=" + utmc : ""));
     });
-    var res = params.get("reserva");
-    if (res === "ok") document.getElementById("res-ok").hidden = false;
-    if (res === "cancel") document.getElementById("res-cancel").hidden = false;
+    // Regreso del checkout (D-028): la URL NUNCA confirma un pago. En modo prueba se pregunta el estado
+    // al servidor, que lo deriva de eventos firmados del procesador. Sin ese servicio (sitio estático),
+    // se muestra un aviso neutral: la confirmación es el recibo de Stripe.
+    if (params.get("reserva") === "return") {
+      var sid = params.get("session_id") || "";
+      var show = function (id) { document.getElementById(id).hidden = false; };
+      if (TEST && /^cs_test_[A-Za-z0-9]{6,40}$/.test(sid)) {
+        fetch("/api/reservation/status?session_id=" + encodeURIComponent(sid), { headers: { Accept: "application/json" } })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            var map = { paid: "res-ok", duplicate: "res-dup", failed: "res-failed", cancelled: "res-cancel" };
+            show(map[j.status] || "res-pending");
+          })
+          .catch(function () { show("res-pending"); });
+      } else {
+        show("res-pending");
+      }
+    }
   }
   if (TEST) document.getElementById("mode-banner").hidden = false;
   if (LIVE) {
@@ -560,6 +589,23 @@
     document.getElementById("news").closest("label").hidden = true;
     if (!LIVE_READY) { document.getElementById("mode-banner").hidden = false; submitBtn.disabled = true; }
   }
+
+  // CTA fijo en móvil (CRO, D-029): aparece cuando el CTA del inicio ya no se ve y se oculta
+  // al llegar al formulario. Sin urgencia ni precios; repite el aviso «en desarrollo».
+  (function stickyCta() {
+    var bar = document.getElementById("sticky-cta");
+    if (!bar || !window.matchMedia) return;
+    var mq = window.matchMedia("(max-width: 860px)");
+    var hero = document.getElementById("cta-hero"), beta = document.getElementById("beta");
+    var update = function () {
+      var pastHero = hero.getBoundingClientRect().bottom < 0;
+      var atForm = beta.getBoundingClientRect().top < window.innerHeight * 0.85;
+      bar.hidden = !mq.matches || !pastHero || atForm;
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  })();
 
   apply(lang);
 })();

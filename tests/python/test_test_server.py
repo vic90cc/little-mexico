@@ -7,9 +7,11 @@ import urllib.error
 import urllib.request
 
 import pytest
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location("server", ROOT / "tools/test_server/server.py")
+sys.path.insert(0, str(ROOT / "tools/reservations"))
 server = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(server)
 
@@ -137,27 +139,102 @@ def test_landing_served_in_test_mode(srv):
     assert '"mode": "test"' in cfg and '"/checkout/test"' in cfg
 
 
-def test_reservation_simulated_paid_then_refunded(srv):
-    base, tmp = srv
-    _, page, _ = req(base, "/checkout/test?lang=en&msg=spanish&offer=bundle3")
-    assert "SIMULATION" in page and "US$5" in page and "card" in page
-    code, _, h = req(base, "/checkout/test/complete", b"result=paid&lang=en&msg=spanish&offer=bundle3", ctype="application/x-www-form-urlencoded")
-    assert code == 303 and h["Location"] == "/?lang=en&msg=spanish&offer=bundle3&reserva=ok#reserva"
-    [r] = [json.loads(x) for x in (tmp / "test_reservations.jsonl").read_text().splitlines()]
-    assert r["status"] == "paid_test" and r["amount_usd"] == 5 and "email" not in r
-    assert req(base, "/api/reservation/refund", {"id": r["id"]})[0] == 200
-    assert req(base, "/api/reservation/refund", {"id": r["id"]})[0] == 404  # no doble reembolso
-    assert "refunded_test" in (tmp / "test_reservations.jsonl").read_text()
+FORM = "application/x-www-form-urlencoded"
 
 
-def test_reservation_cancel_and_bad_params(srv):
+def pay(base, card="4242", email="padre@example.com", result="pay", utm="LA14-A-reel"):
+    body = f"result={result}&lang=es&msg=roots&offer=single&card={card}&email={email}&utm_content={utm}".encode()
+    code, _, h = req(base, "/checkout/test/complete", body, ctype=FORM)
+    assert code == 303, code
+    loc = h["Location"]
+    assert "reserva=return&session_id=cs_test_" in loc and "reserva=ok" not in loc  # la URL no confirma nada
+    return loc.split("session_id=")[1].split("#")[0]
+
+
+def status(base, sid):
+    return json.loads(req(base, f"/api/reservation/status?session_id={sid}")[1])["status"]
+
+
+def summary(base):
+    return json.loads(req(base, "/api/test-summary")[1])["reservations"]
+
+
+def test_checkout_page_is_a_labeled_simulation(srv):
     base, _ = srv
-    code, _, h = req(base, "/checkout/test/complete", b"result=cancel&lang=es&msg=roots&offer=none", ctype="application/x-www-form-urlencoded")
-    assert code == 303 and "reserva=cancel" in h["Location"]
-    assert req(base, "/checkout/test/complete", b"result=paid&lang=xx&msg=roots&offer=none", ctype="application/x-www-form-urlencoded")[0] == 400
-    assert req(base, "/checkout/test/complete", b"result=paid&lang=es&msg=<b>&offer=none", ctype="application/x-www-form-urlencoded")[0] == 400
-    _, page, _ = req(base, "/checkout/test?lang=<script>&msg=<script>&offer=zz")
-    assert "<script>" not in page
+    _, page, _ = req(base, "/checkout/test?lang=en&msg=spanish&offer=bundle3&utm_content=LA14-B-reel")
+    assert "PROCESSOR SIMULATION" in page and "US$5" in page and "4000 0000 0000 0002" in page
+
+
+def test_success_is_confirmed_by_processor_event_not_url(srv):
+    base, tmp = srv
+    sid = pay(base)
+    assert status(base, sid) == "paid"
+    assert status(base, "cs_test_inventado123") == "unknown"  # URL falsificada: no confirma nada
+    events = (tmp / "test_stripe_events.jsonl").read_text()
+    assert "checkout.session.completed" in events and '"livemode": false' in events
+    s = summary(base)
+    assert s["hogares_con_reserva_vigente"] == 1 and s["ingreso_reconocido_usd"] == 0.0 and s["por_anuncio"] == {"LA14-A-reel": 1}
+    assert "padre@example.com" not in json.dumps(s)
+
+
+def test_declined_card_fails_without_charge(srv):
+    base, _ = srv
+    sid = pay(base, card="0002")
+    assert status(base, sid) == "failed"
+    s = summary(base)
+    assert s["fallidos"] == 1 and s["hogares_con_reserva_vigente"] == 0 and s["cobrado_test_usd"] == 0
+
+
+def test_cancelled_checkout(srv):
+    base, _ = srv
+    sid = pay(base, result="cancel")
+    assert status(base, sid) == "cancelled"
+    assert summary(base)["cancelados_o_vencidos"] == 1
+
+
+def test_duplicate_payment_same_household_counts_once(srv):
+    base, _ = srv
+    first, second = pay(base), pay(base, email="PADRE@example.com")
+    assert status(base, first) == "paid" and status(base, second) == "duplicate"
+    s = summary(base)
+    assert s["hogares_con_reserva_vigente"] == 1 and s["pagos_duplicados_mismo_hogar"] == 1
+    assert req(base, "/api/reservation/refund", {"session_id": second})[0] == 200  # se reembolsa el duplicado
+    s = summary(base)
+    assert s["pagos_duplicados_mismo_hogar"] == 0 and s["reembolsados"] == 1 and s["hogares_con_reserva_vigente"] == 1
+
+
+def test_refund_removes_household_and_cannot_repeat(srv):
+    base, _ = srv
+    sid = pay(base)
+    assert req(base, "/api/reservation/refund", {"session_id": sid})[0] == 200
+    assert req(base, "/api/reservation/refund", {"session_id": sid})[0] == 404  # no doble reembolso
+    assert status(base, sid) == "refunded"
+    s = summary(base)
+    assert s["hogares_con_reserva_vigente"] == 0 and s["reembolsado_test_usd"] == 5.0
+
+
+def test_webhook_rejects_bad_signature_and_livemode(srv):
+    import stripe_ledger
+    base, _ = srv
+    evt = {"id": "evt_x1", "type": "checkout.session.completed", "livemode": False, "created": 1,
+           "data": {"object": {"id": "cs_test_forged01", "payment_status": "paid", "amount_total": 500}}}
+    body = json.dumps(evt).encode()
+    r = urllib.request.Request(base + "/api/stripe/webhook", data=body, headers={"Content-Type": "application/json",
+                               "Stripe-Signature": stripe_ledger.sign(body, "whsec_otro_secreto")})
+    with pytest.raises(urllib.error.HTTPError) as e:
+        urllib.request.urlopen(r)
+    assert e.value.code == 400
+    assert status(base, "cs_test_forged01") == "unknown"
+
+
+def test_reservation_bad_params_and_non_test_emails(srv):
+    base, _ = srv
+    assert req(base, "/checkout/test/complete", b"result=pay&lang=xx&msg=roots&offer=none&card=4242&email=a@example.com", ctype=FORM)[0] == 400
+    assert req(base, "/checkout/test/complete", b"result=pay&lang=es&msg=<b>&offer=none&card=4242&email=a@example.com", ctype=FORM)[0] == 400
+    assert req(base, "/checkout/test/complete", b"result=pay&lang=es&msg=roots&offer=none&card=9999&email=a@example.com", ctype=FORM)[0] == 400
+    assert req(base, "/checkout/test/complete", b"result=pay&lang=es&msg=roots&offer=none&card=4242&email=real@gmail.com", ctype=FORM)[0] == 422
+    _, page, _ = req(base, "/checkout/test?lang=<script>&msg=<script>&offer=zz&utm_content=<x>")
+    assert "<script>" not in page and "<x>" not in page
 
 
 def test_only_stripe_test_links_accepted(tmp_path):

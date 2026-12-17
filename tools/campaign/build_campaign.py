@@ -163,6 +163,12 @@ def validate(c: dict, root: pathlib.Path = ROOT) -> list[str]:
             errs.append(f"{a['id']}: título de más de 40 caracteres")
         if not (root / a["creative"]).is_file():
             errs.append(f"{a['id']}: no existe el creativo {a['creative']}")
+        cbl = a.get("creative_by_lang", {})
+        if set(cbl) != {"bilingual", "es", "en"} or cbl.get("bilingual") != a["creative"]:
+            errs.append(f"{a['id']}: creative_by_lang debe tener bilingual (= creative), es y en")
+        for lang_k, f in cbl.items():
+            if not (root / f).is_file():
+                errs.append(f"{a['id']}: no existe el creativo {lang_k} {f}")
         if a["cta"] not in {"LEARN_MORE", "SIGN_UP"}:
             errs.append(f"{a['id']}: CTA no permitido (solo «Más información» o «Registrarte»)")
 
@@ -224,14 +230,19 @@ def render(c: dict) -> dict[str, str]:
     md = [f"# Anuncios y Reels — {c['name']}", "",
           "> GENERADO por `tools/campaign/build_campaign.py` desde `campaign.json`. No editar a mano.",
           f"> **Estado:** {c['_status']}", "",
-          "Cada anuncio es bilingüe: usa la opción de idiomas de Ads Manager (una versión ES y otra EN) si está disponible; "
-          "si no, pega el texto ES y debajo el EN en el mismo anuncio. La URL no fija el idioma: la landing usa el del navegador.", ""]
+          "## Idiomas", "",
+          f"- **Recomendado:** {c['language_strategy']['recommended']}",
+          f"- **Alternativa:** {c['language_strategy']['fallback']}",
+          f"- **Sin conjuntos extra:** {c['language_strategy']['why_not_more_ad_sets']}",
+          f"- **Medición:** {c['language_strategy']['language_measurement']}",
+          "- La URL no fija el idioma: la landing usa el del navegador.", ""]
     for k in ANGLES:
         ang = c["angles"][k]
         md += [f"## Ángulo {k} · {ang['name']}", "", f"*{ang['hypothesis']}*", ""]
         for a in [x for x in c["ads"] if x["angle"] == k]:
             md += [f"### {a['id']} — {a['format']}", "",
-                   f"- **Creativo:** `{a['creative']}` · ubicaciones: {', '.join(a['placements'])}",
+                   f"- **Creativos:** solo ES `{a['creative_by_lang']['es']}` · solo EN `{a['creative_by_lang']['en']}` · "
+                   f"bilingüe `{a['creative']}` · ubicaciones: {', '.join(a['placements'])}",
                    f"- **Conjunto:** {a['ad_set']} · CTA: `{a['cta']}`",
                    f"- **URL:** `{ad_url(c, a)}`", "",
                    "| | Español | English |", "|---|---|---|",
@@ -252,10 +263,12 @@ def render(c: dict) -> dict[str, str]:
         rows.append({"campaign": c["campaign_id"], "objective": c["objective"]["meta_objective"],
                      "ad_set": a["ad_set"], "ad_set_lifetime_budget_mxn": s["budget_mxn"],
                      "paid_days": f"{s['paid_days'][0]}-{s['paid_days'][1]}",
-                     "ad_name": a["id"], "creative_file": a["creative"], "placements": "; ".join(a["placements"]),
+                     "ad_name": a["id"], "creative_file_en": a["creative_by_lang"]["en"], "creative_file_es": a["creative_by_lang"]["es"],
+                     "creative_file_bilingual": a["creative"], "placements": "; ".join(a["placements"]),
                      "primary_text_es": a["primary_text"]["es"], "primary_text_en": a["primary_text"]["en"],
                      "headline_es": a["headline"]["es"], "headline_en": a["headline"]["en"],
                      "description_es": a["description"]["es"], "description_en": a["description"]["en"],
+                     "primary_text_bilingual": a["primary_text"]["es"] + "\n\n" + a["primary_text"]["en"],
                      "cta": a["cta"], "url": ad_url(c, a)})
     out["ads_manager_setup.csv"] = _csv(rows)
 

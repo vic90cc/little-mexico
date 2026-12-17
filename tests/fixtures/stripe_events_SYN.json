@@ -1,0 +1,168 @@
+{
+ "_nota": "SINTÉTICO (SYN-): eventos al estilo Stripe para probar la conciliación. Correos de example.com.",
+ "data": [
+  {
+   "id": "evt_SYN_01",
+   "type": "checkout.session.completed",
+   "livemode": false,
+   "created": 1,
+   "data": {
+    "object": {
+     "object": "checkout.session",
+     "id": "cs_test_SYNA1",
+     "payment_intent": "pi_SYN_A1",
+     "amount_total": 500,
+     "currency": "usd",
+     "client_reference_id": "LA14-A-reel",
+     "payment_status": "paid",
+     "customer_details": {
+      "email": "familia.a@example.com"
+     }
+    }
+   }
+  },
+  {
+   "id": "evt_SYN_01",
+   "type": "checkout.session.completed",
+   "livemode": false,
+   "created": 1,
+   "data": {
+    "object": {
+     "object": "checkout.session",
+     "id": "cs_test_SYNA1",
+     "payment_intent": "pi_SYN_A1",
+     "amount_total": 500,
+     "currency": "usd",
+     "client_reference_id": "LA14-A-reel",
+     "payment_status": "paid",
+     "customer_details": {
+      "email": "familia.a@example.com"
+     }
+    }
+   }
+  },
+  {
+   "id": "evt_SYN_02",
+   "type": "checkout.session.completed",
+   "livemode": false,
+   "created": 2,
+   "data": {
+    "object": {
+     "object": "checkout.session",
+     "id": "cs_test_SYNA2",
+     "payment_intent": "pi_SYN_A2",
+     "amount_total": 500,
+     "currency": "usd",
+     "client_reference_id": "LA14-A-reel",
+     "payment_status": "paid",
+     "customer_details": {
+      "email": "Familia.A@example.com"
+     }
+    }
+   }
+  },
+  {
+   "id": "evt_SYN_03",
+   "type": "checkout.session.completed",
+   "livemode": false,
+   "created": 3,
+   "data": {
+    "object": {
+     "object": "checkout.session",
+     "id": "cs_test_SYNB1",
+     "payment_intent": "pi_SYN_B1",
+     "amount_total": 500,
+     "currency": "usd",
+     "client_reference_id": "LA14-B-static",
+     "payment_status": "paid",
+     "customer_details": {
+      "email": "familia.b@example.com"
+     }
+    }
+   }
+  },
+  {
+   "id": "evt_SYN_04",
+   "type": "checkout.session.completed",
+   "livemode": false,
+   "created": 4,
+   "data": {
+    "object": {
+     "object": "checkout.session",
+     "id": "cs_test_SYNC1",
+     "payment_intent": "pi_SYN_C1",
+     "amount_total": 500,
+     "currency": "usd",
+     "client_reference_id": "LA14-C-reel",
+     "payment_status": "paid",
+     "customer_details": {
+      "email": "familia.c@example.com"
+     }
+    }
+   }
+  },
+  {
+   "id": "evt_SYN_05",
+   "type": "charge.refunded",
+   "livemode": false,
+   "created": 5,
+   "data": {
+    "object": {
+     "object": "charge",
+     "id": "ch_SYN_C1",
+     "payment_intent": "pi_SYN_C1",
+     "amount_refunded": 500
+    }
+   }
+  },
+  {
+   "id": "evt_SYN_06",
+   "type": "payment_intent.payment_failed",
+   "livemode": false,
+   "created": 6,
+   "data": {
+    "object": {
+     "object": "payment_intent",
+     "id": "pi_SYN_D1"
+    }
+   }
+  },
+  {
+   "id": "evt_SYN_07",
+   "type": "checkout.session.expired",
+   "livemode": false,
+   "created": 7,
+   "data": {
+    "object": {
+     "object": "checkout.session",
+     "id": "cs_test_SYNE1",
+     "payment_intent": "pi_SYN_E1",
+     "amount_total": 500,
+     "currency": "usd",
+     "client_reference_id": "LA14-A-reel",
+     "payment_status": "unpaid"
+    }
+   }
+  },
+  {
+   "id": "evt_SYN_08",
+   "type": "checkout.session.completed",
+   "livemode": true,
+   "created": 8,
+   "data": {
+    "object": {
+     "object": "checkout.session",
+     "id": "cs_live_SYNF1",
+     "payment_intent": "pi_SYN_F1",
+     "amount_total": 500,
+     "currency": "usd",
+     "client_reference_id": "LA14-A-reel",
+     "payment_status": "paid",
+     "customer_details": {
+      "email": "familia.f@example.com"
+     }
+    }
+   }
+  }
+ ]
+}

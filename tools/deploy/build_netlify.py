@@ -23,6 +23,7 @@ EMAIL_RE = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]{2,}$")
 PREVIEW = {"controller": "EJEMPLO — nombre del responsable", "contact_email": "contacto@example.com",
            "site_url": "https://ejemplo.netlify.app"}
 # Campos que Netlify debe conocer (formulario estático oculto). Deben coincidir con lo que envía app.js.
+CATALOG = pathlib.Path(__file__).resolve().parents[2] / "business/catalog/catalog.json"
 FIELDS = ["email", "interest", "worlds", "pay_pref", "adult", "privacy", "news", "msg", "offer", "utm_campaign", "utm_content", "lang", "privacy_version"]
 CSP = ("default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; "
        "connect-src 'self'; form-action 'self'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'")
@@ -41,6 +42,13 @@ def load_config(path: pathlib.Path, preview: bool) -> dict:
         errs.append("site_url inválido (p. ej. https://littlemexico.netlify.app o tu dominio, sin / al final)")
     if not re.match(r"^[a-z0-9-]+$", cfg.get("form_name", "")):
         errs.append("form_name inválido")
+    # Cobros reales deshabilitados (D-028): el sitio publicable nunca lleva enlace de pago ni claves.
+    # Activarlos requiere A5, revisión legal y fiscal, términos bilingües, política de reembolso y pruebas en modo test.
+    forbidden = [k for k in cfg if any(w in k.lower() for w in ("reserv", "stripe", "payment", "checkout", "secret", "key", "token"))]
+    if forbidden:
+        errs.append(f"campos no permitidos en el sitio publicable: {', '.join(forbidden)} (cobros reales deshabilitados, D-028)")
+    if json.loads(CATALOG.read_text(encoding="utf-8"))["reservation"].get("enabled"):
+        errs.append("catalog.json → reservation.enabled es true: el sitio publicable no activa cobros sin la aprobación A5 (D-028)")
     if errs:
         raise SystemExit("deploy/site.config.json incompleto:\n  - " + "\n  - ".join(errs))
     return cfg

@@ -1,0 +1,87 @@
+{
+  "_nota": "Evidencia generada por tools/reservations/evidence_test_mode.py. Simulación local del procesador; no es Stripe real. La prueba con Stripe en modo test la hace el fundador (docs/STRIPE_TEST_MODE.md).",
+  "fecha_utc": "2026-12-17T19:52:16+00:00",
+  "todos_ok": true,
+  "flujos": [
+    {
+      "flujo": "1. pago exitoso (tarjeta 4242)",
+      "esperado": "paid",
+      "obtenido": "paid",
+      "ok": true,
+      "redireccion_sin_confirmacion_en_url": true
+    },
+    {
+      "flujo": "2. tarjeta rechazada (4000…0002)",
+      "esperado": "failed",
+      "obtenido": "failed",
+      "ok": true
+    },
+    {
+      "flujo": "3. checkout cancelado",
+      "esperado": "cancelled",
+      "obtenido": "cancelled",
+      "ok": true
+    },
+    {
+      "flujo": "4. pago duplicado del mismo hogar",
+      "esperado": "duplicate",
+      "obtenido": "duplicate",
+      "ok": true
+    },
+    {
+      "flujo": "5a. reembolso del duplicado",
+      "esperado": 200,
+      "obtenido": 200,
+      "ok": true
+    },
+    {
+      "flujo": "5b. estado después del reembolso",
+      "esperado": "refunded",
+      "obtenido": "refunded",
+      "ok": true
+    },
+    {
+      "flujo": "5c. segundo reembolso del mismo pago",
+      "esperado": 404,
+      "obtenido": 404,
+      "ok": true
+    },
+    {
+      "flujo": "6. URL falsificada (session_id inventado)",
+      "esperado": "unknown",
+      "obtenido": "unknown",
+      "ok": true
+    },
+    {
+      "flujo": "7. webhook con firma inválida",
+      "esperado": 400,
+      "obtenido": 400,
+      "ok": true
+    },
+    {
+      "flujo": "8. evento livemode=true (cobro real) rechazado",
+      "esperado": 400,
+      "obtenido": 400,
+      "ok": true
+    }
+  ],
+  "resumen_del_registro": {
+    "fuente": "eventos del procesador (Stripe), verificados; no parámetros de URL",
+    "hogares_con_reserva_vigente": 1,
+    "pagos_vigentes": 1,
+    "pagos_duplicados_mismo_hogar": 0,
+    "reembolsados": 1,
+    "fallidos": 1,
+    "cancelados_o_vencidos": 1,
+    "pendientes": 0,
+    "cobrado_test_usd": 10.0,
+    "reembolsado_test_usd": 5.0,
+    "ingreso_reconocido_usd": 0.0,
+    "nota_ingreso": "Las reservas son reembolsables: se registran como depósitos, no como ingresos.",
+    "por_anuncio": {
+      "LA14-A-reel": 1
+    },
+    "eventos_rechazados": 1,
+    "gate_vertical_slice_5_hogares": false
+  }
+}

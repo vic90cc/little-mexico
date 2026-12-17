@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Actualizado:** 2026-12-17 (experimento LA14 listo para aprobar, D-025; Art Packs 3.0 y 4.0 integrados, D-026; ver SESSION_CHECKPOINT.md) · **Fase:** 0 (validación comercial) · **Gate:** pendiente. Sin pagos ni datos reales, **no hay validación**.
+**Actualizado:** 2026-12-17 (sprint **Prelaunch Readiness**: D-028 a D-032; ver SESSION_CHECKPOINT.md) · **Fase:** 0 (validación comercial) · **Gate:** pendiente. Sin pagos ni datos reales, **no hay validación**.
 
 **Aprobado por el fundador:** ciudad piloto LA (D-003), formulario y reserva en modo prueba (D-010) y el **cambio a compras únicas por mundo y paquetes** (D-011, que reemplaza los precios de suscripción de D-009). Los precios v2 son hipótesis.
 
@@ -8,6 +8,15 @@
 
 | Área | Estado | Evidencia |
 |---|---|---|
+| **Sprint Prelaunch Readiness (D-028–D-032)** | ✅ hecho y probado localmente; ⛔ publicación, gasto y cobros | ver filas siguientes |
+| Art Pack 4.1: `brand.app_icon` (único slot cambiado) | ✅ validado (0 errores) e integrado | `docs/evidence/art-pack-v4_1/` |
+| **CRO de la landing móvil (D-029):** encabezado compacto, beneficios en 2×2, carruseles, CTA fijo con aviso «en desarrollo» | ✅ alto total 11 740 → 7 185 px; el formulario sube de 8 994 a 4 499 px; el aviso queda en la primera pantalla | `docs/evidence/cro-movil/`, `tests/landing/cro.test.js` |
+| **Versiones ES / EN / bilingüe de los 3 ángulos (D-030)** | ✅ 9 estáticos 4:5 y 9 Reels (13 videos en total); sin nuevos conjuntos ni más presupuesto | `campaign.json` → `creative_by_lang`, `ADS.md` |
+| **Reserva US$5, confirmación del procesador (D-028)** | ✅ simulación local estilo Stripe (firma, idempotencia, pagado / fallido / cancelado / duplicado / reembolso): 10/10 flujos; ⛔ **cobros reales deshabilitados** (A5, legal y fiscal, términos); Stripe real en modo test pendiente del fundador | `tools/reservations/`, `docs/STRIPE_TEST_MODE.md`, `docs/RESERVATION_TERMS.md` (BORRADOR), `docs/evidence/stripe-test/` |
+| **Escalera de evidencia y gates (D-031)** | ✅ `decide()`: GO a vertical slice / INCONCLUSO / PIVOT / STOP; reservas ≠ ingreso | `business/analytics/analyze.py`, VALIDATION_PLAN §0 y §4 |
+| **Auditoría de prelanzamiento** (privacidad infantil, a11y, derechos del arte, seguridad del formulario, paridad ES/EN, transparencia) | ✅ automatizada (`audit.test.js`) + informe; se corrigió el contraste de la etiqueta «gratis» (3.25:1 → AA) | `docs/review/AUDITORIA_PRELAUNCH.md` |
+| **Checklist de lanzamiento** | ✅ | `docs/LAUNCH_CHECKLIST.md`, `FOUNDER_ACTIONS.md` |
+| **ZIP de revisión v2** | ✅ | `dist/Little_Mexico_Prelaunch_Review_v2.zip` (`tools/review/build_review_zip.py`) |
 | Catálogo comercial v2 (13 mundos, 12 individuales, 5 paquetes) | ✅ implementado (datos) | `business/catalog/catalog.json`; nada está a la venta |
 | Lógica de compras (entitlements, paquetes, asesor de solapamiento, restauración, reembolso, revocación, offline) | ✅ implementado y probado **con proveedor simulado** | `packages/little_commerce` |
 | Compras reales (StoreKit / Play Billing / RevenueCat) | 📐 solo diseñado | docs/MONETIZATION.md §5; requiere A5 |
@@ -22,7 +31,7 @@
 | **Art Pack 1.0 integrado (parcial):** Milo oficial (aprobado por el fundador), favicon, 4 pantallas de concepto, íconos de *Mi pueblito mágico* y *La cocina de la abuela* | ✅ validado (0 errores), integrado, con landing, anuncios, 4 videos y lotería regenerados; ⏳ faltan 27 slots requeridos (placeholders) y la revisión cultural (A6) | `content/art/final/`, `docs/evidence/art-pack-v1/` | `content/art/asset_manifest.json`, `tools/art/assets.py`, `docs/ART_PACK_SPEC.md` (D-022) |
 | **Art Pack 2.0 integrado:** las 16 ilustraciones de la lotería; vocabulario D-023 (nopal, pirámide, flor = dalia, casa colonial; cempasúchil reservado para Día de Muertos) | ✅ validado (0 errores) e integrado; lotería, landing, anuncios y 4 videos regenerados. Faltan 11 íconos de mundo y la revisión cultural de 8 ilustraciones | `docs/evidence/art-pack-v2/` |
 | **Experimento LA14 (D-025):** 3 ángulos (Raíces, Español, Pago único), 6 anuncios bilingües, 3 Reels de 15 s, 14 días orgánicos, segmentación solo de adultos, $516 MXN + IVA ≈ $599, reglas de paro y de ganador, embudo hasta la reserva (A5) | ✅ preparado y validado por `tools/campaign/build_campaign.py` + 20 pruebas; las 6 URL probadas E2E en ES/EN con `utm_content`; ⛔ publicación y gasto (A1–A3) | `business/campaigns/la-14d/`, `docs/evidence/la14/` |
-| **Paquete de auditoría externa** `Little_Mexico_Prelaunch_Review.zip` (estado, catálogo, landing ejecutable, capturas, Art Packs, anuncios y videos, lotería, plan, formulario y reserva, bloqueos y pruebas) | ✅ 190 archivos, 67 MB; sin secretos ni correos reales (escaneo automático); la landing extraída abre offline con 0 imágenes rotas | `tools/review/build_review_zip.py`, `docs/review/`, `docs/evidence/prelaunch/` |
+| **Paquete de auditoría externa** `Little_Mexico_Prelaunch_Review.zip` v1 (estado, catálogo, landing ejecutable, capturas, Art Packs, anuncios y videos, lotería, plan, formulario y reserva, bloqueos y pruebas) | ✅ 190 archivos, 67 MB; sin secretos ni correos reales (escaneo automático); la landing extraída abre offline con 0 imágenes rotas | `tools/review/build_review_zip.py`, `docs/review/`, `docs/evidence/prelaunch/` |
 | **Art Packs 3.0 y 4.0 (D-026):** 11 íconos de mundo y logotipo horizontal | ✅ los 35 slots requeridos son finales; el logotipo aparece en la landing, los anuncios y los videos; ⏳ `brand.app_icon` rechazado (1575 KB > 1500 KB) | `docs/evidence/art-pack-v3-v4/` |
 | **Arte web ligero (ART-6, D-024):** la landing sirve variantes WebP generadas al sincronizar | ✅ arte descargado 7534 → 825 KB; carga inicial 1952 → 114 KB; sin pérdida visible; presupuesto vigilado por pruebas | `docs/evidence/art-6-web-variants/` |
 | Respuesta de Muse revisada; T1 final propuesto (D-019). Etsy fuera de alcance (D-020) | ✅ revisión; ⛔ A3 | `business/muse/reports/`, videos `A2-roots-en.mp4` y `B2-words-en.mp4` |
@@ -43,6 +52,7 @@ Salidas completas: `docs/evidence/test-runs/2026-12-17/` (índice en su README.m
 
 | Comando | Resultado |
 |---|---|
+| **`bash scripts/check.sh` (Prelaunch Readiness)** | exit 0: **pytest 169 passed**, **E2E 56/56**, reservas modo test **10/10 flujos**, `dart analyze` sin hallazgos, **dart 35 passed**. Salida: `docs/evidence/prelaunch-readiness/check_2026-12-17.log` |
 | `bash scripts/check.sh` (tras LA14) | exit 0: **pytest 149 passed**, **E2E 49/49**, `dart analyze` sin hallazgos, **dart 35 passed**. Salida: `docs/evidence/la14/check_2026-12-17.log` |
 | `python3 -m pytest -v tests/python` | **149 passed** (+20 de campaña, +1 de `utm_content`) |
 | `node --test tests/landing/*.test.js` | **49 pass, 0 fail** (+12: las 6 URL de LA14 en es-MX y en-US). Antes, 37: 15 demo + 4 modo prueba + 9 modo live/Netlify + 5 tienda parental + **4 Art Pack** (arte final, vocabulario final y «Concepto ilustrado» visibles en ES/EN, móvil y escritorio) |
@@ -54,7 +64,7 @@ Salidas completas: `docs/evidence/test-runs/2026-12-17/` (índice en su README.m
 
 **Defectos encontrados y corregidos en v2:** import sin uso en Dart; manifiesto del pueblito con `product_id: null`; títulos inconsistentes entre catálogo y manifiestos; la prueba de precios detectaba «/month» de la tarjeta de suscripción oculta; imágenes diferidas (lazy) se marcaban como rotas en la prueba móvil.
 
-**No probado:** Netlify real, DNS/HTTPS del dominio, entrega de correos de notificación; sandbox de Apple/Google y Family Sharing reales; la app Flutter; dispositivos reales; lectores de pantalla; el CI (no hay push); Stripe en modo test; el servidor en tu Mac.
+**No probado:** Netlify real, DNS/HTTPS del dominio, entrega de correos de notificación; sandbox de Apple/Google y Family Sharing reales; la app Flutter; dispositivos reales; lectores de pantalla; Stripe real en modo test (sin cuenta ni red hacia Stripe; se probó la simulación firmada); el servidor en tu Mac.
 
 ## Presupuesto
 

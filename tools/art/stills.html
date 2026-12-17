@@ -52,23 +52,29 @@ const LAYOUTS={
    <div style="position:absolute;left:60px;top:130px;width:700px"><p class="h" style="font-size:64px">${s.h}</p><p class="l" style="font-size:30px">${s.l}</p></div>
    <div class="foot">${brand()}<span class="note">${s.note}</span></div>`,
 };
-const DEV=`<b>App en desarrollo · aún no disponible</b><br>In development · not available yet`;
+// s.lang: undefined = bilingüe (ES + EN); 'es' o 'en' = versión de un solo idioma (sprint Prelaunch Readiness)
+const BI=(s,es,en,sep)=>s.lang==='es'?es:s.lang==='en'?en:es+sep+en;
+const TAG=(s)=>BI(s,'CONCEPTO','CONCEPT',' · ');
+const HEAD=(s)=>s.lang?`<p class="h">${s.lang==='en'?s.en_h:s.es}</p>`:`<p class="h">${s.es}</p><p class="en">${s.en}</p>`;
+const DEV=(s)=>BI(s,'<b>App en desarrollo · aún no disponible</b>','<b>In development · not available yet</b>','<br>');
 Object.assign(LAYOUTS,{
- // Experimento LA de 14 días (D-025): 1080×1350, bilingüe ES/EN, un ángulo por imagen
- la14_roots:(s)=>`${pic()}<div class="tag">CONCEPTO · CONCEPT</div>
-   <div class="bil"><p class="h">${s.es}</p><p class="en">${s.en}</p></div>
+ // Experimento LA de 14 días (D-025): 1080×1350, un ángulo por imagen; bilingüe o de un solo idioma
+ la14_roots:(s)=>`${pic()}<div class="tag">${TAG(s)}</div>
+   <div class="bil">${HEAD(s)}</div>
    <img class="mock" src="${R('screen.map')}" style="position:absolute;left:120px;width:840px;top:410px">
    <div class="worlds" style="position:absolute;left:60px;right:60px;top:920px">${['day_of_the_dead','grandparents_games','magical_posadas'].map(x=>`<div class="world"><img src="${R('world.'+x+'.icon')}" alt=""></div>`).join('')}</div>
-   <div class="dev">${DEV}</div><div class="foot">${brand()}</div>`,
- la14_spanish:(s)=>`${pic()}<div class="tag">CONCEPTO · CONCEPT</div>
-   <div class="bil"><p class="h">${s.es}</p><p class="en">${s.en}</p></div>
+   <div class="dev">${DEV(s)}</div><div class="foot">${brand()}</div>`,
+ la14_spanish:(s)=>`${pic()}<div class="tag">${TAG(s)}</div>
+   <div class="bil">${HEAD(s)}</div>
    <div class="words" style="position:absolute;left:60px;right:60px;top:480px">${s.words.map(([id,es,en])=>`<div class="w"><img src="${R('vocab.'+id)}" alt=""><b>${es}</b><span>${en}</span></div>`).join('')}</div>
-   <div class="dev">${DEV}</div><div class="foot">${brand()}</div>`,
- la14_nofee:(s)=>`${pic()}<div class="tag">CONCEPTO · CONCEPT</div>
-   <div class="bil"><p class="h">${s.es}</p><p class="en">${s.en}</p></div>
-   <div class="wg" style="position:absolute;left:60px;right:60px;top:400px">${s.worlds.map(w=>`<div class="world ${w.tier==='free'?'free':''}"><img src="${R(w.art_id)}" alt="">${w.tier==='free'?'<span class="free-tag">GRATIS · FREE</span>':''}</div>`).join('')}</div>
-   <div style="position:absolute;left:60px;right:60px;top:930px;text-align:center;font:800 44px/1.2 Baloo">1 mundo gratis · los demás ${s.price} c/u<br>pago único · sin anuncios<br><span style="font:700 32px Nunito;color:#2589BD">1 free world · others ${s.price} each, one-time · no ads</span></div>
-   <div class="dev"><b>App en desarrollo · precios experimentales · nada a la venta aún</b><br>In development · experimental prices · nothing for sale yet</div><div class="foot">${brand()}</div>`,
+   <div class="dev">${DEV(s)}</div><div class="foot">${brand()}</div>`,
+ la14_nofee:(s)=>`${pic()}<div class="tag">${TAG(s)}</div>
+   <div class="bil">${HEAD(s)}</div>
+   <div class="wg" style="position:absolute;left:60px;right:60px;top:400px">${s.worlds.map(w=>`<div class="world ${w.tier==='free'?'free':''}"><img src="${R(w.art_id)}" alt="">${w.tier==='free'?`<span class="free-tag">${BI(s,'GRATIS','FREE',' · ')}</span>`:''}</div>`).join('')}</div>
+   <div style="position:absolute;left:60px;right:60px;top:930px;text-align:center;font:800 44px/1.2 Baloo">${s.lang==='en'
+     ?`1 free world · others ${s.price} each<br>one-time purchase · no ads`
+     :`1 mundo gratis · los demás ${s.price} c/u<br>pago único · sin anuncios`}${s.lang?'':`<br><span style="font:700 32px Nunito;color:#2589BD">1 free world · others ${s.price} each, one-time · no ads</span>`}</div>
+   <div class="dev">${BI(s,'<b>App en desarrollo · precios experimentales · nada a la venta aún</b>','<b>In development · experimental prices · nothing for sale yet</b>','<br>')}</div><div class="foot">${brand()}</div>`,
 });
 window.draw=(s)=>{const c=document.getElementById('c');c.style.width=s.w+'px';c.style.height=s.hh+'px';c.innerHTML=LAYOUTS[s.layout](s);
   return Promise.all([...c.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));};

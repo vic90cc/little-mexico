@@ -137,7 +137,7 @@ footer { text-align: center; padding: 28px 16px 40px; font-size: .88rem; color: 
 .st-concept { color: #8A4A1C; }
 .free-world { margin-bottom: 18px; }
 .world-card.is-free { border: 4px solid var(--jade); padding-top: 26px; }
-.tag-free { position: absolute; top: -12px; left: 16px; background: var(--jade); color: #fff; font-weight: 800; font-size: .8rem; padding: 3px 12px; border-radius: 99px; }
+.tag-free { position: absolute; top: -12px; left: 16px; background: #276749; color: #fff; font-weight: 800; font-size: .8rem; padding: 3px 12px; border-radius: 99px; }
 .plans { grid-template-columns: repeat(5, 1fr); }
 .plan .ex { font-style: italic; }
 .sub-exp { margin: 20px auto 0; max-width: 720px; border: 3px dashed var(--morado); border-radius: var(--r); padding: 16px 20px; background: #fff; }
@@ -153,3 +153,55 @@ footer { text-align: center; padding: 28px 16px 40px; font-size: .88rem; color: 
 /* Aclaración visible: las pantallas son conceptos ilustrados, no capturas (D-022) */
 .gallery figure{position:relative}
 .concept-tag{position:absolute;top:10px;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:1;background:#3A2540;color:#fff;font:700 .78rem/1.2 Nunito,system-ui,sans-serif;padding:5px 10px;border-radius:999px;letter-spacing:.02em;box-shadow:0 2px 6px #0003;pointer-events:none}
+
+/* ---------- CRO móvil (D-029): encabezado y Milo más compactos; propuesta, beneficios,
+   actividades y CTA primero. La identidad (logo, Milo, colores, papel picado) no cambia. ---------- */
+.swipe-hint { display: none; text-align: center; font-size: .85rem; color: var(--tinta-2); margin: 8px 0 0; }
+.sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; align-items: center; gap: 12px;
+  justify-content: center; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(255, 244, 220, .97);
+  box-shadow: 0 -6px 20px rgba(90, 50, 30, .15); font-size: .82rem; font-weight: 700; color: var(--tinta-2); }
+.sticky-cta .btn { min-height: 46px; padding: 8px 20px; font-size: 1rem; box-shadow: 0 4px 0 #861a4e; flex: none; }
+.sticky-cta span { max-width: 150px; line-height: 1.25; }
+@media (max-width: 640px) {
+  .papel { height: 18px; }
+  .top { padding: 8px 14px; gap: 6px 8px; }
+  .brand .logo { width: 136px; }
+  .lang { padding: 3px; }
+  .lang button { min-height: 44px; min-width: 44px; padding: 6px 10px; font-size: .9rem; }
+  .badge { font-size: .72rem; padding: 3px 10px; }
+  main > section { padding: 28px 16px; }
+  .hero { gap: 6px; }
+  .hero-art img { width: 112px; }
+  .sun { width: 128px; }
+  .hero h1 { font-size: 1.9rem; margin: .2em 0; }
+  .lead { font-size: 1.04rem; margin: .4em 0; }
+  .cta-row { margin: 14px 0 12px; gap: 10px; }
+  .cta-row .btn.primary { flex: 1 1 100%; }
+  .cta-row .btn.ghost { min-height: 44px; padding: 8px 20px; font-size: 1rem; }
+  .honest { font-size: .86rem; padding: 8px 12px; text-align: left; }
+  .sub { margin-bottom: 18px; font-size: .96rem; }
+  .grid4 { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .benefits .card { padding: 14px 12px; }
+  .benefits h3 { font-size: 1.05rem; }
+  .benefits p { font-size: .88rem; margin: 0; line-height: 1.4; }
+  .gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 8px; margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
+  .gallery figure { flex: 0 0 84%; scroll-snap-align: center; }
+  .gallery figcaption { padding: 10px 12px; font-size: .92rem; }
+  .card { padding: 16px; }
+  .grid2 { gap: 12px; }
+  .world-card { padding: 12px; grid-template-columns: 52px 1fr; gap: 10px; }
+  .world-card img { width: 52px; height: 52px; }
+  .world-card .chips { display: none; }
+  .wc-desc { font-size: .88rem; }
+  .plans { grid-template-columns: 1fr 1fr; gap: 14px 10px; align-items: start; }
+  .world-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -16px; padding: 4px 16px 10px; }
+  .world-grid .world-card { flex: 0 0 80%; scroll-snap-align: center; }
+  .swipe-hint { display: block; }
+  .plan { padding: 18px 10px 12px; }
+  .plan .price { font-size: 1.6rem; }
+  .friends p { font-size: .92rem; }
+  .faq details { padding: 12px 14px; }
+  body { padding-bottom: 76px; }
+}
+@media (max-width: 360px) { .plans { grid-template-columns: 1fr; } }
+

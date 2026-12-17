@@ -1,0 +1,11 @@
+## dry-run 2026-12-17T19:30:26Z
+1 archivos reconocidos; 0 errores
+Validación OK (sin cambios). Repite con --apply para integrarlo.
+
+## comparación con el app_icon rechazado del 4.0
+nuevo: (1024, 1024) RGB
+original 4.0: v4fix/brand.app_icon.png · diferencia máxima por canal: 1
+
+## --apply
+1 archivos reconocidos; 0 errores
+Integrados 1 recursos. Siguiente: python3 tools/landing/build_catalog_js.py && python3 tools/lead_magnet/build_loteria.py && node tools/lead_magnet/print_pdf.js && node tools/art/build_ad_stills.js && node tools/video/render.js && bash scripts/check.sh

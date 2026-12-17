@@ -1,12 +1,13 @@
 // Renderiza los anuncios de concepto a MP4 (1080x1920, 30 fps, sin audio).
-// Uso: node tools/video/render.js [id …] (sin argumentos: los 7; LA14-* = experimento LA de 14 días, D-025)  → content/video/<id>.mp4
+// Uso: node tools/video/render.js [id …] (sin argumentos: los 13; -es/-en = versiones de un solo idioma; LA14-* = experimento LA de 14 días, D-025)  → content/video/<id>.mp4
 const { chromium } = require('playwright');
 const { execFileSync } = require('child_process');
 const fs = require('fs'), os = require('os'), path = require('path');
 const ROOT = path.resolve(__dirname, '../..');
 const FPS = 30;
 (async () => {
-  const ids = process.argv.slice(2).length ? process.argv.slice(2) : ['A1-plaza-es', 'B1-palabras-en', 'A2-roots-en', 'B2-words-en', 'LA14-A-reel', 'LA14-B-reel', 'LA14-C-reel'];
+  const ids = process.argv.slice(2).length ? process.argv.slice(2) : ['A1-plaza-es', 'B1-palabras-en', 'A2-roots-en', 'B2-words-en', 'LA14-A-reel', 'LA14-B-reel', 'LA14-C-reel',
+    'LA14-A-reel-es', 'LA14-A-reel-en', 'LA14-B-reel-es', 'LA14-B-reel-en', 'LA14-C-reel-es', 'LA14-C-reel-en'];
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   p.on('request', r => { if (!r.url().startsWith('file://')) throw new Error('petición externa: ' + r.url()); });

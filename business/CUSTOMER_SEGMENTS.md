@@ -17,7 +17,7 @@ Se eligió LA por tamaño y por un perfil generacional que encaja con el segment
 
 ## Oferta A — Raíces (50% del esfuerzo)
 
-- **Para:** madres, padres y familiares adultos con peques de 3–5 años que crecen en EUA; en casa se habla sobre todo inglés o se alternan los dos idiomas.
+- **Para:** madres, padres y familiares adultos con peques de 3 a 6 años que crecen en EUA; en casa se habla sobre todo inglés o se alternan los dos idiomas.
 - **Promesa (futuro, concepto):** «Un pedacito de México, dondequiera que crezcan tus hijos» / *"A little piece of Mexico, wherever your kids grow up."*
 - **Prueba de valor:** el pueblito (casas de colores, plaza, piñata) y la lotería imprimible para jugar en familia.
 - **Landing:** `?msg=roots` (alias antiguo `?v=a`).

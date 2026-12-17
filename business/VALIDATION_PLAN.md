@@ -4,11 +4,30 @@
 
 Las tareas día a día, con responsable, minutos y gate, están en [BACKLOG.md](../BACKLOG.md).
 
+## 0. Escalera de evidencia (Prelaunch Readiness, D-031)
+
+| Nivel | Qué es | ¿Valida pago? | Fuente |
+|---|---|---|---|
+| 1. Interés | Impresiones, clics, CTR, comentarios | **No** | Meta |
+| 2. Intención | Registros en la beta, mundos elegidos, `pay_pref` (individual / paquete) | **No**: es intención de compra declarada | Formulario |
+| 3. Reserva verificada | Reserva de US$5 **confirmada por el procesador**: vigente, no reembolsada, un hogar por correo, sin familiares ni conocidos | **Sí, exploratoria**. Es un **depósito reembolsable, no un ingreso** | `tools/reservations/stripe_ledger.py` (eventos de Stripe) |
+| 4. Compra | Compra real de un mundo o paquete en la tienda | Sí | Tiendas (después del GO) |
+
+**Métricas que se reportan siempre:**
+- hogares pagadores independientes (nivel 3 o 4);
+- CAC por hogar (gasto en anuncios ÷ hogares);
+- conversión clic → registro → reserva;
+- tasa de reembolso;
+- duplicados;
+- intención por módulo (mundos elegidos) y por paquete (`pay_pref = bundle`).
+
+`ingreso_reconocido_usd` es 0 mientras solo haya reservas.
+
 ## 1. Hipótesis
 
 | ID | Hipótesis | Métrica | Umbral exploratorio |
 |---|---|---|---|
-| H1 | Adultos de LA con peques de 3–5 años hacen clic en un anuncio cultural | CTR | ≥ 0.8% (referencia propia; no es benchmark) |
+| H1 | Adultos de LA con peques de 3 a 6 años hacen clic en un anuncio cultural | CTR | ≥ 0.8% (referencia propia; no es benchmark) |
 | H2 | La landing convierte visitas en registros de adultos | visita→lead | ≥ 8% |
 | H3 | Una de las dos propuestas (A raíces o B español) atrae más | CPL por variante | diferencia ≥ 30% *y* ≥ 15 leads por variante; si no se cumple, el resultado es inconcluso |
 | H4 | Hay voluntad de pago | hogares independientes que pagan o reservan | ≥ 5 (gate GO) |
@@ -48,16 +67,23 @@ T1 no alcanza para los cinco: se sugiere C en T1 (dos creativos) y A/B en T2. Lo
 
 **Para LA14 aplican las reglas adaptadas de `campaigns/la-14d/PLAN.md` §6.** Reglas generales para los tramos siguientes. **Pausa automática (manual por ahora):** detener un creativo si (a) el gasto llega al 90% del tramo, (b) se gastan $100 MXN sin clics en el enlace, (c) el CTR es < 0.5% después de 2,000 impresiones, (d) el CPC > US$1.50 después de $150 MXN gastados, o (e) recibe un reporte de contenido engañoso. Las «visitas» se miden con los clics en el enlace de Meta: el sitio no tiene píxel ni analítica (D-019).
 
-## 4. Gates (brief §6)
+## 4. Gates (brief §6, refinados en D-031)
 
-- **GO a vertical slice:** ≥5 hogares independientes pagan o reservan por una vía aprobada, con evidencia verificable (recibos del procesador), términos claros e interés claro en al menos una propuesta. Además, el **fundador aprueba**. Es una señal exploratoria, no una prueba de escala.
-- **PIVOT:** hay clics o registros pero pocos pagos, o surge una objeción de precio, una demanda centrada en el español o los imprimibles, o preferencia por el pago único. Se cambia **una** hipótesis y se itera.
-- **STOP/PAUSA:** después de dos pruebas razonables no hay pagos ni señales convincentes, o aparece un bloqueo legal. **Cero pagos con poco tráfico es un resultado inconcluso**, no prueba de que no exista el mercado.
-- Si no se activa ningún cobro legítimo, el resultado se etiqueta como **«interés, no validación pagada»** y no se desbloquea la construcción completa.
+Implementados en `business/analytics/analyze.py` → `decide()`, con pruebas en `tests/python/test_analyze.py`.
+
+- **GO a vertical slice:**
+  - ≥ **5 hogares independientes** con reserva verificada por el procesador o con compra, sin reembolsar y sin duplicados;
+  - además, el **fundador aprueba**.
+  - **Solo permite considerar un vertical slice** (el mundo gratis y un mundo premium, con compras simuladas → sandbox). **No** autoriza los 13 mundos ni el gasto de las fases siguientes.
+- **INCONCLUSO:** ninguna prueba alcanzó un tráfico razonable (≥ 100 clics en el enlace por prueba; HIPÓTESIS). **Nunca se clasifica como STOP por falta de tráfico.** Hay que decidir si se libera otro tramo (A4) o se cambia de canal.
+- **PIVOT:** hubo tráfico razonable, pero menos de 5 hogares. Se cambia **una** hipótesis y se repite: mensaje, oferta, precio, paquete o segmento.
+- **STOP o PAUSA:** **dos o más pruebas razonables** sin ningún hogar verificado y sin registros convincentes (< 20 por prueba), o aparece un bloqueo legal.
+- **Lo que no cuenta para el gate:** clics, registros, reservas sin confirmar por el procesador, reservas reembolsadas, pagos duplicados, pagos de familiares o conocidos y pagos de prueba (modo test).
+- **Sin cobro activo,** el resultado se etiqueta «interés, no validación pagada».
 
 ## 5. Diseño de la reserva reembolsable (NO ACTIVADA)
 
-**Estado:** implementada en **modo prueba local** (checkout simulado y reembolso; ver docs/TEST_MODE.md). En `business/catalog/catalog.json` figura `reservation.enabled: false` para el modo real, que requiere las aprobaciones de la §6.
+**Estado:** implementada en **modo prueba local**, con confirmación por eventos firmados del procesador, duplicados y reembolsos (D-028; ver docs/STRIPE_TEST_MODE.md). Términos bilingües en borrador: docs/RESERVATION_TERMS.md. En `business/catalog/catalog.json` figura `reservation.enabled: false` para el modo real, que requiere las aprobaciones de la §6.
 
 | Elemento | Propuesta |
 |---|---|

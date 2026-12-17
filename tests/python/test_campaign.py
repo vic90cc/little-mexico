@@ -113,3 +113,17 @@ def test_ad_age_range_matches_landing_d027():
     texts = json.dumps(C["ads"], ensure_ascii=False)
     assert "3–5" not in texts and "3 a 5" not in texts
     assert "3–6" in texts or "3 a 6" in texts
+
+
+def test_language_versions_without_more_ad_sets_or_budget():
+    """Prelaunch Readiness: versiones ES y EN independientes + bilingüe, mismos 3 conjuntos y presupuesto."""
+    assert len(C["budget"]["ad_sets"]) == 3 and {s["budget_mxn"] for s in C["budget"]["ad_sets"]} == {172}
+    assert len(C["ads"]) == 6
+    for a in C["ads"]:
+        cbl = a["creative_by_lang"]
+        assert cbl["bilingual"] == a["creative"] and cbl["es"] != cbl["en"]
+        for f in cbl.values():
+            assert (ROOT / f).is_file(), f
+    assert "multiple languages" in C["language_strategy"]["recommended"]
+    assert any("creativo es" in e or "creative_by_lang" in e for e in errors_with(
+        lambda c: c["ads"][0]["creative_by_lang"].update(es="content/ads/no-existe.png")))

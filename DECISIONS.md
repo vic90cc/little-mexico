@@ -191,3 +191,58 @@ Formato: ID · fecha · decisión · alternativas · razón · evidencia · apro
   - ficha de producto del kit de Muse;
   - prueba `test_ad_age_range_matches_landing_d027`.
 - **Sin cambios:** `catalog.json` (`age_range: "3-5"` es la edad de **diseño** de las actividades, no se muestra al público y el fundador pidió no tocar el catálogo), precios y compras. La edad de diseño sigue siendo «inicialmente 3 a 5» dentro del público de 2 a 6 años.
+
+## D-028 · 2026-12-17 · Reserva US$5: confirmación del procesador (Stripe en modo test); cobros reales deshabilitados
+- **Principio:** una reserva cuenta solo si la confirma el procesador mediante un evento firmado (`checkout.session.completed` con `payment_status=paid`). Los parámetros de URL **nunca** confirman: la landing muestra «pendiente» o «esta página no confirma pagos».
+- **Implementado:**
+  - `tools/reservations/stripe_ledger.py`: firma `Stripe-Signature` (HMAC-SHA256, tolerancia de 300 s), idempotencia por `event.id`, rechazo de `livemode` y deduplicación de hogares por hash del correo;
+  - estados que distingue: pagado, fallido, cancelado o vencido, duplicado y reembolsado;
+  - `ingreso_reconocido_usd` siempre es 0;
+  - el servidor de prueba local emite eventos firmados, con webhook y estado en `/api/reservation/status`;
+  - `build_netlify.py` falla si `reservation.enabled=true` o si la configuración trae claves de pago.
+- **Evidencia:** `tools/reservations/evidence_test_mode.py` produce **10/10 flujos** (`docs/evidence/stripe-test/flujos.json`), más los E2E de `testmode.test.js`.
+- **Pendiente del fundador:** correr Stripe en modo test real con su cuenta (`docs/STRIPE_TEST_MODE.md` §3).
+- **Cobros reales:** se habilitan solo con aprobación A5, revisión legal y fiscal, términos bilingües aprobados (`docs/RESERVATION_TERMS.md`, BORRADOR) y una prueba satisfactoria.
+
+## D-029 · 2026-12-17 · CRO de la landing móvil
+- **Orden de secciones:** hero → beneficios → vistazo a las actividades → estado «en desarrollo» → mundos → precios → lotería → formulario.
+- **Encabezado y personaje más compactos;** misma identidad visual.
+- **Móvil:**
+  - galería y mundos en carrusel;
+  - CTA fijo con «App en desarrollo · nada a la venta», que aparece solo a mitad de página y nunca sobre el formulario;
+  - objetivos táctiles ≥ 44 px.
+- **Medido en ES (390 px):**
+  - alto total de 11 740 a 7 185 px;
+  - encabezado de 142 a 114 px;
+  - el formulario sube de 8 994 a 4 499 px;
+  - el aviso «en desarrollo» ya entra en la primera pantalla.
+- **Evidencia:** `docs/evidence/cro-movil/`.
+- **Pruebas:** `tests/landing/cro.test.js` y `audit.test.js`.
+- **Sin cambios:** precios, catálogo y modelo de compra única.
+
+## D-030 · 2026-12-17 · Versiones ES, EN y bilingüe de los 3 ángulos sin más conjuntos
+- **Creativos:** cada anuncio de LA14 tiene una versión bilingüe, otra en español y otra en inglés (Reels de 15 s y estáticos 4:5), declaradas en `creative_by_lang` de `campaign.json`.
+- **Recomendado:**
+  - un solo anuncio por ángulo con la opción de varios idiomas de Meta (EN por defecto y traducción ES; VERIFICAR en Ads Manager);
+  - alternativa: la versión bilingüe.
+- **No se multiplican conjuntos:** con $516 MXN, separarlos por idioma dejaría unos $86 por conjunto, sin lectura posible.
+- **Medición del idioma:** con el campo `lang` del formulario.
+- **Presupuesto:** sin cambios.
+
+## D-031 · 2026-12-17 · Escalera de evidencia y gates refinados
+- **Qué no es validación de pago:** impresiones, clics y registros.
+- **Qué no es ingreso:** las reservas reembolsables.
+- **Qué se mide:** hogares pagadores independientes, CAC por hogar, conversión, reembolsos e intención por módulo y por paquete.
+- **Gates:**
+  - **≥ 5 hogares verificados por el procesador** → solo se considera un **vertical slice**, no los 13 mundos;
+  - **< 100 clics por prueba** → **INCONCLUSO**, nunca STOP automático;
+  - **STOP o pausa** solo con ≥ 2 pruebas razonables, 0 hogares y < 20 leads.
+- **Implementado en:** `business/analytics/analyze.py` (`decide()`) y `VALIDATION_PLAN.md` §0 y §4.
+
+## D-032 · 2026-12-17 · Art Pack 4.1: `brand.app_icon`
+- **Integrado:** solo el slot `brand.app_icon`, que pasó la validación con 0 errores y ya cumple el límite de peso de D-026.
+- **Sin cambios:** los demás recursos aprobados.
+- **Evidencia:** `docs/evidence/art-pack-v4_1/validacion.txt`.
+
+## D-027 (ratificada) · 2026-12-17
+El brief del sprint pedía 3 a 5 años, pero el fundador confirmó **3 a 6** («Ajusta todo a de 3 a 6»). La landing, los anuncios, los videos y las campañas dicen 3 a 6. El `age_range` de diseño del catálogo no cambia.

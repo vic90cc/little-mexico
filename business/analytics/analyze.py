@@ -79,6 +79,49 @@ def metrics(rows: list[dict]) -> dict:
     }
 
 
+# ---------- Escalera de evidencia y decisión (VALIDATION_PLAN §0 y §4, D-031) ----------
+# Umbrales de tráfico «razonable» por prueba (HIPÓTESIS del plan, no benchmarks).
+MIN_CLICKS_REASONABLE = 100
+MIN_LEADS_REASONABLE = 20
+GO_HOUSEHOLDS = 5
+
+
+def evidence_level(clicks: int, leads: int, verified_households: int) -> str:
+    """Nivel más alto alcanzado. Solo los hogares verificados por el procesador son evidencia de pago."""
+    if verified_households > 0:
+        return "pago_o_reserva_verificada"
+    if leads > 0:
+        return "intencion_registro"
+    if clicks > 0:
+        return "interes_clics"
+    return "sin_datos"
+
+
+def decide(tests: list[dict]) -> dict:
+    """tests: una entrada por prueba con clicks, leads y verified_households (reservas vigentes y únicas
+    del registro del procesador + compras reales; nunca reembolsadas, duplicadas ni de conocidos).
+
+    - GO_VERTICAL_SLICE: ≥ 5 hogares verificados. Habilita SOLO considerar un vertical slice (con
+      aprobación del fundador), no los 13 mundos.
+    - INCONCLUSO: tráfico insuficiente; nunca se clasifica STOP por falta de tráfico.
+    - PIVOT: hubo tráfico razonable y registros, pero no 5 hogares; se cambia una hipótesis.
+    - STOP_O_PAUSA: dos o más pruebas razonables sin ningún hogar verificado ni registros convincentes.
+    """
+    households = sum(t.get("verified_households", 0) for t in tests)
+    reasonable = [t for t in tests if t.get("clicks", 0) >= MIN_CLICKS_REASONABLE]
+    if households >= GO_HOUSEHOLDS:
+        return {"decision": "GO_VERTICAL_SLICE", "hogares": households,
+                "alcance": "solo considerar un vertical slice; requiere aprobación del fundador; no autoriza los 13 mundos"}
+    if not reasonable:
+        return {"decision": "INCONCLUSO", "hogares": households,
+                "motivo": f"tráfico insuficiente (< {MIN_CLICKS_REASONABLE} clics por prueba): no es STOP"}
+    strong_intent = any(t.get("leads", 0) >= MIN_LEADS_REASONABLE for t in reasonable)
+    if len(reasonable) >= 2 and households == 0 and not strong_intent:
+        return {"decision": "STOP_O_PAUSA", "hogares": 0, "motivo": "dos pruebas razonables sin pagos ni registros convincentes"}
+    return {"decision": "PIVOT", "hogares": households,
+            "motivo": "hay tráfico pero no 5 hogares: cambiar una sola hipótesis (mensaje, oferta o precio) e iterar"}
+
+
 def by(rows: list[dict], key: str) -> dict[str, dict]:
     groups: dict[str, list] = defaultdict(list)
     for r in rows:
@@ -114,7 +157,12 @@ def report(rows: list[dict], label: str) -> str:
                                       fmt(m["visit_to_lead"], "pct"), fmt(m["cpl"], "usd"),
                                       fmt(m["paid_households"]), fmt(m["cac"], "usd"),
                                       fmt(m["aov"], "usd"), fmt(m["arppu"], "usd")]) + " |")
-    out += ["", "Nota: leads ≠ validación. Solo pagos reales (no reembolsados) cuentan para GO (VALIDATION_PLAN.md)."]
+    t = metrics(rows)
+    d = decide([{"clicks": t["clicks"], "leads": t["leads"], "verified_households": t["paid_households"]}])
+    out += ["", f"Nivel de evidencia: **{evidence_level(t['clicks'], t['leads'], t['paid_households'])}** · decisión sugerida: **{d['decision']}** ({d.get('motivo') or d.get('alcance')})",
+            "", "Nota: impresiones, clics y registros ≠ validación de pago. Las reservas reembolsables cuentan como hogares solo si el "
+            "procesador las confirma (`tools/reservations/stripe_ledger.py`) y no son ingresos. Solo pagos o reservas vigentes "
+            "y no reembolsados cuentan para el gate (VALIDATION_PLAN.md §4)."]
     return "\n".join(out)
 
 

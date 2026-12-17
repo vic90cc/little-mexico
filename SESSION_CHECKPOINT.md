@@ -2,23 +2,61 @@
 
 > Léelo **primero** al iniciar cada sesión y actualízalo después de cada incremento relevante (D-021).
 
-**Última actualización:** 2026-12-17 · Experimento LA14 listo para aprobar (D-025). Art Packs 3.0 y 4.0 integrados (D-026): los 35 slots requeridos son finales.
+**Última actualización:** 2026-12-17 · Sprint **Prelaunch Readiness** terminado (D-028 a D-032). Todo está listo localmente; lo que sigue son acciones del fundador.
 
 ## Fase actual
 **Fase 0 — Validación comercial.** El gate GO **no** se ha superado: no hay pagos ni datos reales. El juego Flutter sigue pausado (`apps/mobile/PAUSED.md`). No se desarrollan mundos nuevos.
 
 ## Último checkpoint funcional
 - **Repositorio:** `vic90cc/radar-competitivo-ai-saas-de-inteligencia-competitiva`, rama `main`, en `/home/user/radar-competitivo-ai-saas-de-inteligencia-competitiva`.
-  - Contiene el historial completo de Little México; el README inicial se reemplazó.
-  - La carpeta antigua `/home/user/little-mexico` ya no se usa.
-- **Commit:** el último de `main` («Experimento LA14…»), ya subido.
-- **Verificación:** `bash scripts/check.sh` con exit 0: pytest 149, E2E 49/49; `dart analyze` sin hallazgos y `dart test` 35 (con `PATH=/opt/flutter/bin:$PATH`). Evidencia: `docs/evidence/la14/` y `docs/evidence/art-pack-v3-v4/`.
+- **Commit:** el último de `main` («Prelaunch Readiness…»), ya subido.
+- **Verificación:** `PATH=/opt/flutter/bin:$PATH bash scripts/check.sh` con exit 0:
+  - pytest 169;
+  - E2E 56/56;
+  - reservas en modo test 10/10;
+  - `dart analyze` sin hallazgos y `dart test` 35.
+  - Log: `docs/evidence/prelaunch-readiness/check_2026-12-17.log`.
 
 ## Tarea en ejecución
-Ninguna interrumpida. **El experimento LA14 está listo para aprobar:** 6 anuncios, 3 Reels, 14 días orgánicos y el plan. Se espera la aprobación de A1–A3. La edad ya está decidida: 3 a 6 años (D-027). El ZIP de auditoría se envió a ChatGPT y estamos esperando su respuesta.
+Ninguna interrumpida. Se espera al fundador (`FOUNDER_ACTIONS.md`):
+1. búsqueda de marca;
+2. **3 datos** (responsable, correo de contacto, subdominio);
+3. Netlify;
+4. revisión del arte y los anuncios;
+5. A3 (≤ $600 MXN);
+6. Stripe real en modo test;
+7. revisión legal y fiscal y A5.
+
+**Siguiente acción exacta de Claude** cuando lleguen los 3 datos:
+1. llenar `deploy/site.config.json`;
+2. `python3 tools/deploy/build_netlify.py`;
+3. sustituir `{DOMINIO}` en las URL de LA14 (`build_campaign.py`);
+4. rearmar el kit de Muse.
+
+## Sprint Prelaunch Readiness (2026-12-17)
+- **D-028, reserva:**
+  - `tools/reservations/stripe_ledger.py` y `evidence_test_mode.py`;
+  - en `tools/test_server/server.py`, el webhook firmado y `/api/reservation/status`;
+  - en `apps/landing/app.js`, el estado de la reserva consultado al servidor (nunca por URL);
+  - `build_netlify.py` bloquea los cobros;
+  - `docs/STRIPE_TEST_MODE.md` y `docs/RESERVATION_TERMS.md` (BORRADOR).
+- **D-029, CRO móvil:** `apps/landing/{index.html,styles.css,app.js}`, `tools/landing/measure_mobile.js`, `docs/evidence/cro-movil/` y `tests/landing/cro.test.js`.
+- **D-030, idiomas:**
+  - `tools/video/ad.html` y `render.js` (13 videos);
+  - `tools/art/stills.html` y `build_ad_stills.js`;
+  - `creative_by_lang` y `language_strategy` en `campaign.json`.
+- **D-031, gates:** `business/analytics/analyze.py` (`decide()`) y `VALIDATION_PLAN.md` §0 y §4.
+- **D-032, arte:** `content/art/final/brand/brand.app_icon.png`.
+- **Auditoría:** `tests/landing/audit.test.js` y `docs/review/AUDITORIA_PRELAUNCH.md`. Checklist: `docs/LAUNCH_CHECKLIST.md`.
+- **Revisión:** `tools/review/capture_landing.js` → `docs/evidence/prelaunch/` y `dist/Little_Mexico_Prelaunch_Review_v2.zip`.
+- **Decisión de edad:** el brief pedía 3–5, pero el fundador ratificó **3 a 6** (D-027).
+
+## Presupuesto y autorizaciones
+- **Gasto:** $0 MXN.
+- **Pendientes:** A8, A2, A1, A6, A3, A5 y A7. Los cobros reales están deshabilitados.
 
 ## Paquete de auditoría (después de LA14)
-- `tools/review/build_review_zip.py` → `dist/Little_Mexico_Prelaunch_Review.zip`. Las fuentes nuevas están en `docs/review/` (README, ESTADO_FORMULARIO_Y_RESERVA y BLOQUEOS_Y_APROBACIONES); las capturas y el log, en `docs/evidence/prelaunch/`.
+- `tools/review/build_review_zip.py` → `dist/Little_Mexico_Prelaunch_Review_v2.zip` (v1 enviado a ChatGPT; su revisión originó este sprint). Las fuentes nuevas están en `docs/review/` (README, ESTADO_FORMULARIO_Y_RESERVA y BLOQUEOS_Y_APROBACIONES); las capturas y el log, en `docs/evidence/prelaunch/`.
 - `docs/TEST_MODE.md` §3 decía que el modo live no existía. Ya se corrigió, según D-017.
 
 ## Archivos del incremento LA14 + Art Packs 3.0 y 4.0

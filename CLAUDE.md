@@ -3,7 +3,7 @@
 **Brief maestro:** [Little_Mexico_Prompt_Maestro_Claude_Code.md](Little_Mexico_Prompt_Maestro_Claude_Code.md). Es la fuente de verdad; este archivo lo resume sin copiarlo.
 
 ## Qué es
-Little México (nombre de trabajo; marca pendiente) es un parque cultural mexicano digital para niños de 3 a 5 años. El comprador es una persona adulta: primero familias mexicoamericanas en EUA (piloto en LA) y México como control.
+Little México (nombre de trabajo; marca pendiente) es un parque cultural mexicano digital para niños de 3 a 6 años (D-027). El comprador es una persona adulta: primero familias mexicoamericanas en EUA (piloto en LA) y México como control.
 
 **Modelo comercial (v2, D-011):** un mundo gratis + mundos y paquetes de **pago único**; sin suscripción obligatoria, anuncios ni monedas virtuales. Regla: `.claude/rules/monetization.md`.
 
@@ -22,7 +22,8 @@ Little México (nombre de trabajo; marca pendiente) es un parque cultural mexica
 ## Fase actual: **0 — Validación comercial** (ver PROJECT_STATUS.md)
 - **Permitido:** trabajo local y reversible (docs, landing, arte, análisis, pruebas).
 - **Prohibido hasta el GO:** construir el juego Flutter (`apps/mobile/` está en pausa), un backend, compras reales o cuentas de tienda. La lógica de compras se desarrolla solo como paquete Dart simulado.
-- **Gate GO:** ≥5 hogares independientes pagan o reservan por una vía aprobada y el fundador aprueba (business/VALIDATION_PLAN.md §4).
+- **Gate GO (D-031):** ≥5 hogares independientes confirmados **por el procesador** y la aprobación del fundador permiten **solo un vertical slice**. Las reservas no son ingreso. Menos de 100 clics por prueba = INCONCLUSO, no STOP (business/VALIDATION_PLAN.md §0 y §4).
+- **Cobros reales deshabilitados (D-028):** solo modo test; para activarlos hacen falta A5, revisión legal y fiscal, términos bilingües y pruebas satisfactorias.
 
 ## Siempre requiere aprobación del fundador
 Gastar, publicar, contactar a personas, captar datos, cobrar, hacer push, desplegar, instalar herramientas globales o aceptar licencias. Ver `.claude/rules/approvals-and-budget.md` y la lista A1–A8 en VALIDATION_PLAN.md §6.
@@ -74,10 +75,14 @@ python3 business/finops/scenarios.py && python3 business/finops/world_profitabil
 python3 business/prioritization/prioritize.py [--write]
 python3 business/muse/validate.py <archivos>
 python3 tools/campaign/build_campaign.py [--check]  # experimento LA14: valida campaign.json y genera ADS.md, calendario y CSVs
-node tools/video/render.js                     # los 7 videos (A1, B1, A2, B2 + Reels LA14-A/B/C) → content/video/ (Playwright + ffmpeg)
+node tools/video/render.js                     # los 13 videos (A1, B1, A2, B2 + Reels LA14-A/B/C en bilingüe, ES y EN; D-030) → content/video/ (Playwright + ffmpeg)
 node tools/art/build_ad_stills.js              # imágenes fijas de anuncios → content/ads/ y og.png
 python3 tools/deploy/build_netlify.py [--preview]  # carpeta publicable dist/netlify/ (requiere deploy/site.config.json; guía docs/LAUNCH_GUIDE.md)
-python3 tools/review/build_review_zip.py        # dist/Little_Mexico_Prelaunch_Review.zip (auditoría externa; escanea secretos y correos)
+python3 tools/review/build_review_zip.py        # dist/Little_Mexico_Prelaunch_Review_v2.zip (auditoría externa; escanea secretos y correos)
+node tools/review/capture_landing.js           # 8 capturas ES/EN · escritorio/móvil → docs/evidence/prelaunch/
+node tools/landing/measure_mobile.js           # mediciones del layout móvil (CRO, D-029)
+python3 tools/reservations/evidence_test_mode.py  # 10 flujos de la reserva en modo test → docs/evidence/stripe-test/ (D-028)
+python3 tools/reservations/stripe_ledger.py eventos.json [gasto_usd]  # conciliar eventos de Stripe exportados (modo test) → hogares, CAC, reembolsos
 python3 tools/muse/build_kit.py                # dist/MUSE_CAMPAIGN_KIT.zip (+ business/muse/MUSE_NEXT_PROMPT.md)
 python3 -m http.server -d apps/landing 8080    # vista previa en modo demo: http://localhost:8080/?lang=en&msg=spanish&offer=bundle3
 python3 tools/test_server/server.py            # MODO PRUEBA local (formulario y reserva simulada): http://127.0.0.1:8787/ (docs/TEST_MODE.md)

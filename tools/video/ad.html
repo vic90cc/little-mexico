@@ -178,16 +178,37 @@ const ADS={
   {a:8.35,b:12.15,html:`<div class="price" style="top:420px">
        <div class="big" style="font-size:66px;color:#38A169">1 mundo gratis</div><div class="en" style="font-size:44px">1 free world</div>
        <div style="height:40px"></div>
-       <div class="big" style="font-size:60px">Los demás:</div><b>${PRICE} c/u</b>
-       <div class="big" style="font-size:60px">pago único</div>
-       <div class="en" style="font-size:44px;margin-top:10px">Others: ${PRICE} each, one-time</div></div>
+       <div data-only="es bi"><div class="big" style="font-size:60px">Los demás:</div><b>${PRICE} c/u</b>
+       <div class="big" style="font-size:60px">pago único</div></div>
+       <div class="en" data-only="bi" style="font-size:44px;margin-top:10px">Others: ${PRICE} each, one-time</div>
+       <div data-only="en"><div class="big" style="font-size:60px">Others:</div><b>${PRICE} each</b>
+       <div class="big" style="font-size:60px">one-time purchase</div></div></div>
      <div class="c sub" style="top:1330px;font-size:52px">Sin anuncios · No ads</div>
      <div class="c fine" style="top:1440px">Precios experimentales: aún no hay nada a la venta<br>Experimental prices: nothing is for sale yet</div>`},
   END_CARD(11.85)]},
 };
-window.setup=(id)=>{const ad=ADS[id];document.documentElement.lang=ad.lang;document.getElementById('tag').textContent=ad.tag;
+// Versiones de un solo idioma de los Reels LA14 (sprint Prelaunch Readiness): LA14-X-reel-es / -en.
+// Se derivan de la bilingüe: mismas escenas y tiempos; cambia solo el texto.
+const MONO=[ // [bilingüe, solo ES, solo EN]
+  ['CONCEPTO · CONCEPT','CONCEPTO','CONCEPT'],
+  ['GRATIS · FREE','GRATIS','FREE'],
+  ['Únete a la beta · Join the beta','Únete a la beta','Join the parent beta'],
+  ['Sin anuncios · No ads','Sin anuncios','No ads'],
+  ['Precios experimentales: aún no hay nada a la venta<br>Experimental prices: nothing is for sale yet','Precios experimentales:<br>aún no hay nada a la venta','Experimental prices:<br>nothing is for sale yet'],
+  ['Para mamás, papás y tutores<br>For parents and caregivers','Para mamás, papás y tutores','For parents and caregivers'],
+  ['Día de Muertos · Juegos de mis abuelitos · Posadas','Día de Muertos · Juegos de mis abuelitos · Posadas',"Day of the Dead · Grandparents' Games · Posadas"],
+];
+for(const k of ['A','B','C'])for(const l of ['es','en'])ADS[`LA14-${k}-reel-${l}`]={...ADS[`LA14-${k}-reel`],lang:l,mono:l};
+const monoHtml=(html,l)=>MONO.reduce((h,[bi,es,en])=>h.split(bi).join(l==='es'?es:en),html);
+const keepOnly=(el,mode)=>el.querySelectorAll('[data-only]').forEach(e=>{if(!e.dataset.only.split(' ').includes(mode))e.remove()});
+const monoDom=(el,l)=>{keepOnly(el,l);
+  el.querySelectorAll('.en:not([data-only])').forEach(e=>{const prev=e.previousElementSibling;
+    if(l==='en'&&prev&&prev.matches('.big,.sub')){prev.innerHTML=e.innerHTML}e.remove()})};
+window.setup=(id)=>{const ad=ADS[id];document.documentElement.lang=ad.lang;
+  document.getElementById('tag').textContent=ad.mono?monoHtml(ad.tag,ad.mono):ad.tag;
   const root=document.getElementById('root');root.innerHTML='';
-  ad.scenes.forEach((s,i)=>{const d=document.createElement('div');d.className='scene';d.id='sc'+i;d.innerHTML=s.html;root.appendChild(d)});
+  ad.scenes.forEach((s,i)=>{const d=document.createElement('div');d.className='scene';d.id='sc'+i;
+    d.innerHTML=ad.mono?monoHtml(s.html,ad.mono):s.html;if(ad.mono)monoDom(d,ad.mono);else keepOnly(d,'bi');root.appendChild(d)});
   window.render=(t)=>ad.scenes.forEach((s,i)=>{const el=document.getElementById('sc'+i);el.style.opacity=win(t,s.a,s.b);if(s.anim&&t>=s.a-.4&&t<=s.b+.4)s.anim(t,el)});
   return ad.dur};
 </script></body></html>
