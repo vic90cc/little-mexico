@@ -1,6 +1,7 @@
 # Reserva de US$5 con Stripe: integración, QA en sandbox y paso a producción (D-038)
 
-> **Estado (2026-12-18):** integración lista en una **versión privada de QA** con el Payment Link de **sandbox**. En la landing pública el checkout sigue **apagado**. No hay cobros reales, gasto ni campañas.
+> **Estado (2026-12-18, actualizado tras las pruebas manuales del fundador):** QA de la reserva en **sandbox** completa, salvo conciliar la última transacción y probar un pago duplicado. El ZIP de producción **no tiene checkout** y sirve para restaurar la landing. No hay cobros reales, gasto ni campañas.
+> **Leyenda de evidencia:** **[C]** ejecutado y verificado por Claude con Playwright · **[F]** hecho por el fundador en su Dashboard; Claude no tiene acceso, así que se registra como **reportado por el fundador**.
 > Evidencias: `docs/evidence/stripe-sandbox/`.
 
 ## 1. Configuración visible del Payment Link (verificada el 2026-12-18 en el checkout real de Stripe)
@@ -8,13 +9,13 @@ Enlace: `https://buy.stripe.com/test_4gM28s5GS0yA86Ta5O7ss00` (cuenta «Little M
 
 | Esperado | Visto en Stripe | Estado |
 |---|---|---|
-| Producto «Little México – Early Access Reservation» | «**ittle** México – Early Access Reservation**.**» (falta la L y sobra el punto) | ❌ **Corregir** en Stripe |
+| Producto «Little México – Early Access Reservation» | 1.ª revisión: «ittle México…» · **re-verificación [C]**: «Little México – Early Access Reservation» (`reverificacion-checkout-*.png`) | ✅ corregido |
 | Precio 5 USD | **$5.00** (EN) · **USD 5.00** (ES) | ✅ |
 | Pago único, sin suscripción | Sin «per month»; descripción «No subscription» | ✅ |
 | Reembolsable / en desarrollo | Descripción «Currently in development. Fully refundable reservation.» | ✅ |
 | Nombre público del negocio | «Little Mexico QA.»: es el nombre visible y también el del estado de cuenta | ⚠️ En producción: «Little México» |
-| Datos mínimos | Correo, tarjeta, nombre del titular, país y ZIP. Stripe **Link** viene marcado por defecto y pide teléfono | ⚠️ Recomendado: desactivar Link (§4) |
-| Después del pago | Página de confirmación de Stripe («Thanks for your payment»). Todavía **no** redirige a `gracias.html` | ⏳ Configurar (§4) |
+| Datos mínimos | **Re-verificación [C]:** sin Link y sin campo de teléfono; solo correo, tarjeta, titular, país y ZIP | ✅ |
+| Después del pago | Redirige a `gracias.html` **[F]**, comprobado por el fundador | ✅ (reportado) |
 
 Capturas: `stripe-checkout-escritorio.png`, `stripe-checkout-movil.png`, `stripe-checkout-movil-es.png`.
 
@@ -65,11 +66,11 @@ Capturas: `stripe-checkout-escritorio.png`, `stripe-checkout-movil.png`, `stripe
 | 2 | Redirección a Stripe con `client_reference_id=<anuncio>__<idioma>` | A + S | ✅ La build redirige al enlace exacto (A). Stripe aceptó la URL con `client_reference_id` (S) |
 | 3 | Precio de 5 USD | S | ✅ $5.00 / USD 5.00 |
 | 4 | Sin suscripciones | S + A | ✅ sin cobro recurrente en Stripe ni en la landing |
-| 5 | Pago exitoso (4242 4242 4242 4242) | S | ✅ «Thanks for your payment», Visa ••••4242 — $5.00 (`pago-exitoso-despues.png`). **[F]** Falta comprobar en Dashboard → Pagos que aparece como *Succeeded* |
+| 5 | Pago exitoso (4242 4242 4242 4242) | S + F | ✅ «Thanks for your payment», Visa ••••4242 — $5.00 (`pago-exitoso-despues.png`). El fundador hizo además una reserva de punta a punta desde la landing de QA |
 | 6 | Pago rechazado (4000 0000 0000 0002) | S | ✅ «Your credit card was declined», sin cobro (`pago-rechazado-despues.png`) |
 | 7 | Abandono del checkout | S | ✅ Se abrió el checkout y se cerró sin pagar; no hubo cargo. La sesión vence sola en Stripe. Nota: Stripe no muestra un enlace de regreso a la landing |
-| 8 | Confirmación posterior al pago | S + A | ✅ Stripe confirma con su página (S). ✅ `gracias.html` ES/EN probada (A). ⏳ Falta configurar la redirección (§4) |
-| 9 | Reembolso completo | F | ⏳ **No ejecutado**: requiere el Dashboard. Reembolsa el pago de `qa-exitoso@example.com` (§5) |
+| 8 | Confirmación posterior al pago | A + F | ✅ `gracias.html` ES/EN probada (A, 105/105). ✅ Redirección configurada y comprobada **[F]** |
+| 9 | Reembolso completo | F | ✅ Reembolso de US$5 con estado **Refunded** **[F]**. ⏳ Falta conciliar la última transacción en el Dashboard |
 | 10 | Móvil y escritorio | A + S | ✅ 390 px y 1366 px: sin desbordamiento, en landing, reserva, gracias y checkout |
 | 11 | Regresión del formulario | A | ✅ `beta-padres-qa` en QA, `beta-padres` en la pública (54/54, D-037), 25/25 E2E en `live.test.js` |
 | 12 | Prevención de enlaces reales | A | ✅ pruebas de build (pytest) y de navegador (E2E D-038) |
@@ -77,6 +78,20 @@ Capturas: `stripe-checkout-escritorio.png`, `stripe-checkout-movil.png`, `stripe
 | 14 | Inglés y español | A + S | ✅ todo bilingüe. El checkout de Stripe se traduce, pero la descripción del producto está solo en inglés (⚠️ opcional: añadir una línea en español) |
 
 **Pagos de prueba creados en tu sandbox:** 1 exitoso (`qa-exitoso@example.com`, US$5), 1 rechazado (`qa-rechazado@example.com`) y 1 sesión abandonada. Las tres llevan `client_reference_id` que empieza con `QA-`. Son de prueba y nunca cuentan en las métricas.
+
+### 3b. Pruebas manuales del fundador (2026-12-18, reportadas)
+| Acción | Estado |
+|---|---|
+| Nombre del producto corregido | ✅ y re-verificado por C en el checkout |
+| Stripe Link deshabilitado | ✅ y re-verificado por C: sin Link ni teléfono |
+| «After payment» → `gracias.html` | ✅ [F] |
+| Reembolso de US$5 → *Refunded* | ✅ [F] |
+| ZIP de QA desplegado en Netlify (privado), imágenes y mundos verificados | ✅ [F] |
+| Reserva de punta a punta (landing QA → Stripe → `gracias.html`) | ✅ [F] |
+| Conciliar la última transacción en el Dashboard | ⏳ [F] |
+| Pago duplicado (mismo correo dos veces) y su reembolso | ⏳ no probado. Lo exige G4 |
+
+**Nota:** las re-verificaciones abrieron 2 sesiones de checkout (`QA-reverificacion__en/es`) sin pago. Vencen solas, no generan cargo y no cuentan.
 
 ## 4. Instrucciones exactas para «After payment»
 En Stripe (todavía en **Sandbox «Little Mexico QA»**):
@@ -137,7 +152,8 @@ En Stripe (todavía en **Sandbox «Little Mexico QA»**):
 - el resumen por anuncio de `stripe_ledger.py` se cruza con el reporte de Meta por id del anuncio.
 
 ## 8. Checklist de transición a producción (en orden; nada se activa sin A5)
-1. [ ] Reembolso de prueba hecho (§5) y «After payment» configurado y verificado en sandbox (§4).
+1. [x] Reembolso de prueba hecho (§5) y «After payment» configurado y verificado en sandbox (§4). Hecho por el fundador el 2026-12-18.
+1b. [ ] Conciliar la última transacción y probar un pago duplicado en sandbox (G4).
 2. [ ] Búsqueda de marca (G1) y revisión **legal**: aviso de privacidad (responsable seudónimo), términos de la reserva y preventa en California.
 3. [ ] Revisión **fiscal**: cómo declarar depósitos reembolsables en USD desde México.
 4. [ ] `docs/RESERVATION_TERMS.md` final, sin BORRADOR y con fecha.
@@ -164,20 +180,24 @@ En Stripe (todavía en **Sandbox «Little Mexico QA»**):
   - plazo de 120 días para el reembolso automático (`stripe_ledger.py` avisa 14 días antes);
   - corregir el nombre del producto.
 
-## 10. Estado GO / NO-GO para la validación comercial pagada
-**NO-GO (2026-12-18).** La parte técnica está lista y probada en sandbox. Faltan pasos que solo puedes hacer tú:
-- nombre del producto corregido;
-- «After payment» configurado;
-- reembolso de prueba;
-- revisión legal y fiscal;
-- cuenta live de Stripe;
-- A5;
-- sitio público;
-- formulario verificado en producción (G3).
+## 10. Estado GO / NO-GO para la validación comercial de 14 días
+**NO-GO (2026-12-18).** La parte técnica y la QA en sandbox están listas. Estos son los **únicos bloqueantes** que faltan, según la compuerta G1–G8 de `campaign.json` (`python3 tools/campaign/build_campaign.py --gate`):
 
-**GO** cuando los puntos 1–9 del §8 estén marcados.
+| # | Bloqueante | Gate | Quién | Esfuerzo aprox. |
+|---|---|---|---|---|
+| 1 | **Restaurar la landing sin cobros**: desplegar `little-mexico-landing-netlify.zip` sobre el sitio QA | G2 | F | 5 min |
+| 2 | **Conciliar en sandbox**: la última transacción y una prueba de pago duplicado (mismo correo dos veces, reembolsar uno) | G4 | F | 15 min |
+| 3 | **Formulario de producción**: un registro real llega a Forms → `beta-padres` y el aviso por correo | G3 | F | 5 min |
+| 4 | **Búsqueda de marca** «Little México» (USPTO, IMPI, tiendas, redes) | G1 | F | 30 min |
+| 5 | **Revisión legal y fiscal**: aviso de privacidad (responsable seudónimo), términos de la reserva sin BORRADOR, preventa en California, depósitos en USD desde México | G3, G5 | F + asesor | externo |
+| 6 | **Cuenta live de Stripe** activada (identidad, banco, datos fiscales), producto y Payment Link live con la misma configuración | G6 | F | 30–60 min + revisión de Stripe |
+| 7 | **Aprobación A5** por escrito, `deploy/reservation.config.json` con el enlace live, build con `--enable-reservation` y **sitio público** | G2, G6 | F + C | 15 min |
+| 8 | **Prueba de humo en producción**: un pago real tuyo de US$5 → recibo → reembolso → conciliación (tu correo en `known.txt`) | G7 | F | 15 min |
+| 9 | **Meta Ads**: revisión de arte y anuncios (A6), cuenta publicitaria y aprobación de gasto ≤ $600 MXN (A3) | G8 | F | 30 min |
 
-## 11. Archivos modificados o creados (D-038)
+Los puntos 1 a 4 dependen solo de ti y suman alrededor de 1 hora. El 5 es la ruta crítica, porque depende de un tercero. **GO** cuando G1–G8 estén en `done: true` con fecha y evidencia.
+
+## 11. Archivos modificados o creados (D-038; actualización del 2026-12-18: `campaign.json` → `launch_gate.progress`, `build_campaign.py` muestra el avance y nuevas capturas `reverificacion-checkout-*.png`)
 - `apps/landing/app.js`: CTA, términos, reembolso, guardas de enlaces, QA y enlace tras el registro.
 - `apps/landing/index.html`: elementos `res-qa`, `res-t6` y `ok-res`.
 - `apps/landing/styles.css`: estilos de la página de gracias.

@@ -22,8 +22,10 @@ Hola, Muse. Este kit es **la única referencia** para LA14. Si algo de un kit an
 ```
 [ ] G1 (F) Marca: búsqueda USPTO/IMPI/tiendas/redes sin conflicto evidente (A8)
 [ ] G2 (F+C) Landing publicada en Netlify con el dominio final; {DOMINIO} sustituido en campaign.json (A1)
+      avance: 2026-12-18: desplegada en https://playlittlemexico.netlify.app como sitio PRIVADO (QA). Falta: desplegar el ZIP de producción y hacer el sitio público.
 [ ] G3 (F) Formulario real: envío de prueba recibido en Netlify Forms y aviso por correo; aviso de privacidad con responsable aprobado (A2)
 [ ] G4 (F) Stripe en modo test real: pagado, rechazado, cancelado, duplicado y reembolso conciliados con stripe_ledger.py (docs/STRIPE_TEST_MODE.md §3)
+      avance: 2026-12-18 sandbox: pagado (4242), rechazado (0002) y abandono ejecutados por C en el checkout real; nombre del producto corregido y Link desactivado verificados por C en el checkout; After payment→gracias.html, reembolso Refunded y reserva de punta a punta reportados por F (Dashboard). Falta: conciliar la última transacción y probar un pago duplicado (mismo correo dos veces).
 [ ] G5 (F) Revisión legal y fiscal de la reserva y términos bilingües finales (sin BORRADOR)
 [ ] G6 (F+C) A5 aprobada por escrito; Payment Link live en la landing publicada
 [ ] G7 (F) Prueba de humo en producción: anuncio→URL con UTM→registro→reserva real de US$5 del fundador (marcada como conocida)→reembolso→conciliación

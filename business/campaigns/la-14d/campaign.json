@@ -1,785 +1,787 @@
 {
- "_status": "LISTO PARA APROBAR. Nada está publicado ni configurado en Meta. Gasto: $0 MXN. Cualquier publicación, pauta o gasto requiere aprobación del fundador (A1–A3).",
- "_source_of_truth": "FUENTE ÚNICA (D-035) de presupuesto, segmentación, identificadores, idiomas, UTM, calendario, reglas de paro, regla de ganador, esquema de métricas y compuerta de lanzamiento. tools/campaign/build_campaign.py lo valida y genera CONFIG.md, ADS.md, ORGANIC_CALENDAR.md, urls.csv, organic_calendar.csv y ads_manager_setup.csv. PLAN.md y VALIDATION_PLAN.md no repiten cifras: remiten aquí.",
- "campaign_id": "lm_la14",
- "decision": "D-025",
- "name": "Little México · Validación LA · 14 días · 3 ángulos",
- "market": {
-  "city": "Los Angeles, CA",
-  "country": "US",
-  "audience": "personas adultas (madres, padres y tutores) de niñas y niños de 3 a 5 años"
- },
- "landing": {
-  "base_url": "https://playlittlemexico.netlify.app/",
-  "note": "Subdominio solicitado por el fundador (Netlify). PENDIENTE confirmar que esté disponible al nombrar el proyecto en Netlify (G2). Sin parámetro lang: la landing usa el idioma del navegador y ofrece el botón ES/EN.",
-  "offer": "single",
-  "fixed_params": {
-   "utm_source": "meta",
-   "utm_medium": "paid_social"
-  }
- },
- "angles": {
-  "A": {
-   "name": "Identidad y raíces mexicanas",
-   "msg": "roots",
-   "utm_campaign": "lm_la14_A_raices",
-   "hypothesis": "H-A: las familias con raíces mexicanas responden más a la identidad cultural que a la promesa de aprendizaje: CTR de enlace de A ≥ 1.5× el de B y C."
+  "_status": "LISTO PARA APROBAR. Nada está publicado ni configurado en Meta. Gasto: $0 MXN. Cualquier publicación, pauta o gasto requiere aprobación del fundador (A1–A3).",
+  "_source_of_truth": "FUENTE ÚNICA (D-035) de presupuesto, segmentación, identificadores, idiomas, UTM, calendario, reglas de paro, regla de ganador, esquema de métricas y compuerta de lanzamiento. tools/campaign/build_campaign.py lo valida y genera CONFIG.md, ADS.md, ORGANIC_CALENDAR.md, urls.csv, organic_calendar.csv y ads_manager_setup.csv. PLAN.md y VALIDATION_PLAN.md no repiten cifras: remiten aquí.",
+  "campaign_id": "lm_la14",
+  "decision": "D-025",
+  "name": "Little México · Validación LA · 14 días · 3 ángulos",
+  "market": {
+    "city": "Los Angeles, CA",
+    "country": "US",
+    "audience": "personas adultas (madres, padres y tutores) de niñas y niños de 3 a 5 años"
   },
-  "B": {
-   "name": "Aprendizaje del español mediante juegos",
-   "msg": "spanish",
-   "utm_campaign": "lm_la14_B_espanol",
-   "hypothesis": "H-B: el aprendizaje del español atrae a un público más amplio (incluye familias no mexicanas y en inglés): costo por registro de B ≤ el de A y C."
-  },
-  "C": {
-   "name": "Pago único por módulos, sin mensualidades",
-   "msg": "nofee",
-   "utm_campaign": "lm_la14_C_pago_unico",
-   "hypothesis": "H-C: «sin mensualidades» reduce la fricción de compra: mayor tasa visita→registro y mayor proporción de registros con preferencia de pago «singles» o «bundle»."
-  }
- },
- "budget": {
-  "currency": "MXN",
-  "cap_total_mxn": 600,
-  "vat_assumption": 0.16,
-  "vat_note": "VERIFICAR en la cuenta: Meta puede sumar IVA (16%) a cuentas de México. Por eso los presupuestos suman $516 MXN: con IVA ≈ $599 MXN, dentro del tope de $600.",
-  "type": "lifetime por conjunto de anuncios (ABO), sin optimización de presupuesto de campaña, para que los 3 ángulos reciban el mismo gasto",
-  "ad_sets": [
-   {
-    "id": "LA14-A",
-    "angle": "A",
-    "budget_mxn": 172,
-    "paid_days": [
-     3,
-     9
-    ]
-   },
-   {
-    "id": "LA14-B",
-    "angle": "B",
-    "budget_mxn": 172,
-    "paid_days": [
-     3,
-     9
-    ]
-   },
-   {
-    "id": "LA14-C",
-    "angle": "C",
-    "budget_mxn": 172,
-    "paid_days": [
-     3,
-     9
-    ]
-   }
-  ],
-  "fx_assumption_mxn_per_usd": 18,
-  "fx_note": "HIPÓTESIS para estimar; registrar el gasto real en USD con el tipo de cambio del día del cargo."
- },
- "targeting": {
-  "location": {
-   "value": "Los Angeles, California (ciudad + 25 mi)",
-   "mode": "personas que viven en esta ubicación"
-  },
-  "age_min": 25,
-  "age_max": 49,
-  "languages": "sin restricción (el anuncio es bilingüe)",
-  "detailed_targeting": [
-   {
-    "value": "Padres con hijos en edad preescolar (3 a 5 años)",
-    "status": "VERIFICAR que siga existiendo en Ads Manager"
-   }
-  ],
-  "fallback": "Si las categorías de padres no existen o la audiencia es < 50,000 personas: solo ubicación + edad, con el mismo público en los 3 conjuntos.",
-  "advantage_plus_audience": "Desactivado (o con edad y ubicación como controles estrictos) para que los 3 ángulos compartan el mismo público",
-  "placements": [
-   "Facebook Feed",
-   "Instagram Feed",
-   "Instagram Reels",
-   "Facebook Reels",
-   "Instagram Stories"
-  ],
-  "excluded_placements": [
-   "Audience Network",
-   "Messenger",
-   "Threads"
-  ],
-  "same_audience_for_all_angles": true,
-  "not_used": [
-   "etnia, origen o «afinidad hispana/multicultural» (no permitido y contrario a la regla del proyecto)",
-   "intereses que sirvan de sustituto de etnia (p. ej. medios o comida mexicana)",
-   "listas de clientes, públicos similares o retargeting (no hay píxel ni datos)",
-   "cualquier dato de menores; menores de 18 como público"
-  ]
- },
- "objective": {
-  "meta_objective": "Tráfico",
-  "optimization": "Clics en el enlace",
-  "why": "La landing no tiene píxel (regla de privacidad): no se puede optimizar por registros ni vistas de página."
- },
- "ads": [
-  {
-   "id": "LA14-A-reel",
-   "angle": "A",
-   "ad_set": "LA14-A",
-   "format": "Reel 9:16 · 15 s",
-   "creative": "content/video/LA14-A-reel.mp4",
-   "placements": [
-    "Reels",
-    "Stories",
-    "Feed"
-   ],
-   "primary_text": {
-    "es": "¿Tus peques crecen lejos de México? Estamos creando Little México: juegos cortos con nuestras tradiciones, colores y primeras palabras para niñas y niños de 3 a 5 años. Sin anuncios dentro de la app. La app está en desarrollo y todavía no está disponible. Buscamos familias en Los Ángeles para la beta para padres.",
-    "en": "Raising little ones far from Mexico? We're building Little México: short games with Mexican traditions, colors and first words for kids ages 3–5. No ads inside the app. The app is in development and not available yet. We're looking for LA families to join the parent beta."
-   },
-   "headline": {
-    "es": "Un pedacito de México para jugar",
-    "en": "A little piece of Mexico to play with"
-   },
-   "description": {
-    "es": "Concepto en desarrollo · beta para padres",
-    "en": "Concept in development · parent beta"
-   },
-   "cta": "LEARN_MORE",
-   "creative_by_lang": {
-    "bilingual": "content/video/LA14-A-reel.mp4",
-    "es": "content/video/LA14-A-reel-es.mp4",
-    "en": "content/video/LA14-A-reel-en.mp4"
-   }
-  },
-  {
-   "id": "LA14-A-static",
-   "angle": "A",
-   "ad_set": "LA14-A",
-   "format": "Imagen 4:5 · 1080×1350",
-   "creative": "content/ads/LA14-A-static-1080x1350.png",
-   "placements": [
-    "Feed"
-   ],
-   "primary_text": {
-    "es": "Día de Muertos, las posadas, los juegos de los abuelitos… Queremos que los peques de 3 a 5 años los conozcan jugando, estén donde estén. Little México es un parque cultural mexicano en una app, con Milo el ajolote. La app está en desarrollo y todavía no está disponible. Únete a la beta para padres.",
-    "en": "Day of the Dead, posadas, the games our grandparents played… We want kids ages 3–5 to discover them through play, wherever they grow up. Little México is a Mexican cultural park in an app, with Milo the axolotl. The app is in development and not available yet. Join the parent beta."
-   },
-   "headline": {
-    "es": "Nuestras tradiciones, para jugar",
-    "en": "Mexican traditions to play with"
-   },
-   "description": {
-    "es": "Concepto en desarrollo",
-    "en": "Concept in development"
-   },
-   "cta": "LEARN_MORE",
-   "creative_by_lang": {
-    "bilingual": "content/ads/LA14-A-static-1080x1350.png",
-    "es": "content/ads/LA14-A-static-es-1080x1350.png",
-    "en": "content/ads/LA14-A-static-en-1080x1350.png"
-   }
-  },
-  {
-   "id": "LA14-B-reel",
-   "angle": "B",
-   "ad_set": "LA14-B",
-   "format": "Reel 9:16 · 15 s",
-   "creative": "content/video/LA14-B-reel.mp4",
-   "placements": [
-    "Reels",
-    "Stories",
-    "Feed"
-   ],
-   "primary_text": {
-    "es": "El nopal, la pirámide, la piñata… Primeras palabras en español con Milo, nuestro ajolote, en juegos cortos y visuales para peques de 3 a 5 años, con traducción al inglés. La app está en desarrollo y todavía no está disponible. Únete a la beta para padres en Los Ángeles.",
-    "en": "El nopal, la pirámide, la piñata… First Spanish words with Milo the axolotl, in short visual games for kids ages 3–5, with English support. The app is in development and not available yet. Join the parent beta in LA."
-   },
-   "headline": {
-    "es": "Español jugando con Milo",
-    "en": "Spanish through play with Milo"
-   },
-   "description": {
-    "es": "Concepto en desarrollo · beta para padres",
-    "en": "Concept in development · parent beta"
-   },
-   "cta": "SIGN_UP",
-   "creative_by_lang": {
-    "bilingual": "content/video/LA14-B-reel.mp4",
-    "es": "content/video/LA14-B-reel-es.mp4",
-    "en": "content/video/LA14-B-reel-en.mp4"
-   }
-  },
-  {
-   "id": "LA14-B-static",
-   "angle": "B",
-   "ad_set": "LA14-B",
-   "format": "Imagen 4:5 · 1080×1350",
-   "creative": "content/ads/LA14-B-static-1080x1350.png",
-   "placements": [
-    "Feed"
-   ],
-   "primary_text": {
-    "es": "¿Quieres que tus peques escuchen y practiquen español en casa? Estamos creando juegos de 1 a 3 minutos con palabras de México, cada una con su traducción al inglés. Para niñas y niños de 3 a 5 años, sin anuncios. La app está en desarrollo y todavía no está disponible.",
-    "en": "Want your little ones to hear and practice Spanish at home? We're building 1–3 minute games with words from Mexico, each with its English translation. For kids ages 3–5, no ads. The app is in development and not available yet."
-   },
-   "headline": {
-    "es": "Primeras palabras en español",
-    "en": "First Spanish words"
-   },
-   "description": {
-    "es": "Concepto en desarrollo",
-    "en": "Concept in development"
-   },
-   "cta": "SIGN_UP",
-   "creative_by_lang": {
-    "bilingual": "content/ads/LA14-B-static-1080x1350.png",
-    "es": "content/ads/LA14-B-static-es-1080x1350.png",
-    "en": "content/ads/LA14-B-static-en-1080x1350.png"
-   }
-  },
-  {
-   "id": "LA14-C-reel",
-   "angle": "C",
-   "ad_set": "LA14-C",
-   "format": "Reel 9:16 · 15 s",
-   "creative": "content/video/LA14-C-reel.mp4",
-   "placements": [
-    "Reels",
-    "Stories",
-    "Feed"
-   ],
-   "primary_text": {
-    "es": "Sin mensualidades: planeamos 13 mundos de cultura mexicana para peques de 3 a 5 años. Uno será gratis y los demás se comprarán una sola vez, a US$4.99 cada uno (precio experimental). Sin anuncios y sin suscripción obligatoria. La app está en desarrollo y todavía no está disponible. Nada está a la venta todavía.",
-    "en": "No monthly fees: we're planning 13 worlds of Mexican culture for kids ages 3–5. One will be free, and the others a one-time purchase of US$4.99 each (experimental price). No ads, no required subscription. The app is in development and not available yet. Nothing is for sale yet."
-   },
-   "headline": {
-    "es": "Elige tus aventuras, pago único",
-    "en": "Pick your adventures, pay once"
-   },
-   "description": {
-    "es": "Concepto en desarrollo · precios experimentales",
-    "en": "In development · experimental prices"
-   },
-   "cta": "LEARN_MORE",
-   "creative_by_lang": {
-    "bilingual": "content/video/LA14-C-reel.mp4",
-    "es": "content/video/LA14-C-reel-es.mp4",
-    "en": "content/video/LA14-C-reel-en.mp4"
-   }
-  },
-  {
-   "id": "LA14-C-static",
-   "angle": "C",
-   "ad_set": "LA14-C",
-   "format": "Imagen 4:5 · 1080×1350",
-   "creative": "content/ads/LA14-C-static-1080x1350.png",
-   "placements": [
-    "Feed"
-   ],
-   "primary_text": {
-    "es": "¿Otra suscripción más? Con Little México podrás elegir qué mundos comprar, una sola vez: 1 mundo gratis y los demás a US$4.99 cada uno (precio experimental), sin anuncios. Planeamos 13 mundos de cultura mexicana. La app está en desarrollo y todavía no está disponible. Únete a la beta y dinos cuál quieres primero.",
-    "en": "Another subscription? With Little México you'll choose which worlds to buy, once: 1 free world and the others US$4.99 each (experimental price), no ads. We're planning 13 worlds of Mexican culture. The app is in development and not available yet. Join the beta and tell us which one you want first."
-   },
-   "headline": {
-    "es": "Sin mensualidades",
-    "en": "No monthly fees"
-   },
-   "description": {
-    "es": "Concepto en desarrollo · precios experimentales",
-    "en": "In development · experimental prices"
-   },
-   "cta": "LEARN_MORE",
-   "creative_by_lang": {
-    "bilingual": "content/ads/LA14-C-static-1080x1350.png",
-    "es": "content/ads/LA14-C-static-es-1080x1350.png",
-    "en": "content/ads/LA14-C-static-en-1080x1350.png"
-   }
-  }
- ],
- "reels": [
-  {
-   "id": "LA14-A-reel",
-   "angle": "A",
-   "video": "content/video/LA14-A-reel.mp4",
-   "duration_s": 15,
-   "audio": "Sin voz. Recomendado: música libre de derechos de la biblioteca de Meta (aprobación del fundador); subtítulos ya incluidos en pantalla.",
-   "beats": [
-    {
-     "t": "0–3 s",
-     "visual": "Papel picado; Milo entra con un saludo",
-     "text_es": "¿Tus peques crecen lejos de México?",
-     "text_en": "Raising little ones far from Mexico?"
-    },
-    {
-     "t": "3–8 s",
-     "visual": "Aparecen los íconos de Día de Muertos, Juegos de mis abuelitos y Posadas",
-     "text_es": "Tradiciones para jugar",
-     "text_en": "Mexican traditions to play"
-    },
-    {
-     "t": "8–11 s",
-     "visual": "Paneo del mapa conceptual de Mi pueblito mágico",
-     "text_es": "Un pueblito mágico para explorar",
-     "text_en": "A magical village to explore"
-    },
-    {
-     "t": "11–15 s",
-     "visual": "Logotipo y botón de beta",
-     "text_es": "App en desarrollo · aún no disponible · Únete a la beta",
-     "text_en": "In development · not available yet · Join the beta"
+  "landing": {
+    "base_url": "https://playlittlemexico.netlify.app/",
+    "note": "Subdominio solicitado por el fundador (Netlify). PENDIENTE confirmar que esté disponible al nombrar el proyecto en Netlify (G2). Sin parámetro lang: la landing usa el idioma del navegador y ofrece el botón ES/EN.",
+    "offer": "single",
+    "fixed_params": {
+      "utm_source": "meta",
+      "utm_medium": "paid_social"
     }
-   ]
   },
-  {
-   "id": "LA14-B-reel",
-   "angle": "B",
-   "video": "content/video/LA14-B-reel.mp4",
-   "duration_s": 15,
-   "audio": "Sin voz en el archivo. Opcional: el fundador graba «el nopal», «la pirámide», «la piñata» (voz adulta, sin niños).",
-   "beats": [
-    {
-     "t": "0–3 s",
-     "visual": "Pregunta y nopal",
-     "text_es": "¿Qué es esto? · el nopal",
-     "text_en": "What is this? · the prickly pear cactus"
+  "angles": {
+    "A": {
+      "name": "Identidad y raíces mexicanas",
+      "msg": "roots",
+      "utm_campaign": "lm_la14_A_raices",
+      "hypothesis": "H-A: las familias con raíces mexicanas responden más a la identidad cultural que a la promesa de aprendizaje: CTR de enlace de A ≥ 1.5× el de B y C."
     },
-    {
-     "t": "3–5.5 s",
-     "visual": "Pirámide",
-     "text_es": "la pirámide",
-     "text_en": "the pyramid"
+    "B": {
+      "name": "Aprendizaje del español mediante juegos",
+      "msg": "spanish",
+      "utm_campaign": "lm_la14_B_espanol",
+      "hypothesis": "H-B: el aprendizaje del español atrae a un público más amplio (incluye familias no mexicanas y en inglés): costo por registro de B ≤ el de A y C."
     },
-    {
-     "t": "5.5–8 s",
-     "visual": "Piñata",
-     "text_es": "la piñata",
-     "text_en": "the piñata"
-    },
-    {
-     "t": "8–11 s",
-     "visual": "Ícono de Mis primeras palabras",
-     "text_es": "Primeras palabras en español, jugando",
-     "text_en": "First Spanish words, through play"
-    },
-    {
-     "t": "11–15 s",
-     "visual": "Logotipo y botón de beta",
-     "text_es": "App en desarrollo · aún no disponible · Únete a la beta",
-     "text_en": "In development · not available yet · Join the beta"
+    "C": {
+      "name": "Pago único por módulos, sin mensualidades",
+      "msg": "nofee",
+      "utm_campaign": "lm_la14_C_pago_unico",
+      "hypothesis": "H-C: «sin mensualidades» reduce la fricción de compra: mayor tasa visita→registro y mayor proporción de registros con preferencia de pago «singles» o «bundle»."
     }
-   ]
   },
-  {
-   "id": "LA14-C-reel",
-   "angle": "C",
-   "video": "content/video/LA14-C-reel.mp4",
-   "duration_s": 15,
-   "audio": "Sin voz. Recomendado: música libre de derechos de la biblioteca de Meta.",
-   "beats": [
+  "budget": {
+    "currency": "MXN",
+    "cap_total_mxn": 600,
+    "vat_assumption": 0.16,
+    "vat_note": "VERIFICAR en la cuenta: Meta puede sumar IVA (16%) a cuentas de México. Por eso los presupuestos suman $516 MXN: con IVA ≈ $599 MXN, dentro del tope de $600.",
+    "type": "lifetime por conjunto de anuncios (ABO), sin optimización de presupuesto de campaña, para que los 3 ángulos reciban el mismo gasto",
+    "ad_sets": [
+      {
+        "id": "LA14-A",
+        "angle": "A",
+        "budget_mxn": 172,
+        "paid_days": [
+          3,
+          9
+        ]
+      },
+      {
+        "id": "LA14-B",
+        "angle": "B",
+        "budget_mxn": 172,
+        "paid_days": [
+          3,
+          9
+        ]
+      },
+      {
+        "id": "LA14-C",
+        "angle": "C",
+        "budget_mxn": 172,
+        "paid_days": [
+          3,
+          9
+        ]
+      }
+    ],
+    "fx_assumption_mxn_per_usd": 18,
+    "fx_note": "HIPÓTESIS para estimar; registrar el gasto real en USD con el tipo de cambio del día del cargo."
+  },
+  "targeting": {
+    "location": {
+      "value": "Los Angeles, California (ciudad + 25 mi)",
+      "mode": "personas que viven en esta ubicación"
+    },
+    "age_min": 25,
+    "age_max": 49,
+    "languages": "sin restricción (el anuncio es bilingüe)",
+    "detailed_targeting": [
+      {
+        "value": "Padres con hijos en edad preescolar (3 a 5 años)",
+        "status": "VERIFICAR que siga existiendo en Ads Manager"
+      }
+    ],
+    "fallback": "Si las categorías de padres no existen o la audiencia es < 50,000 personas: solo ubicación + edad, con el mismo público en los 3 conjuntos.",
+    "advantage_plus_audience": "Desactivado (o con edad y ubicación como controles estrictos) para que los 3 ángulos compartan el mismo público",
+    "placements": [
+      "Facebook Feed",
+      "Instagram Feed",
+      "Instagram Reels",
+      "Facebook Reels",
+      "Instagram Stories"
+    ],
+    "excluded_placements": [
+      "Audience Network",
+      "Messenger",
+      "Threads"
+    ],
+    "same_audience_for_all_angles": true,
+    "not_used": [
+      "etnia, origen o «afinidad hispana/multicultural» (no permitido y contrario a la regla del proyecto)",
+      "intereses que sirvan de sustituto de etnia (p. ej. medios o comida mexicana)",
+      "listas de clientes, públicos similares o retargeting (no hay píxel ni datos)",
+      "cualquier dato de menores; menores de 18 como público"
+    ]
+  },
+  "objective": {
+    "meta_objective": "Tráfico",
+    "optimization": "Clics en el enlace",
+    "why": "La landing no tiene píxel (regla de privacidad): no se puede optimizar por registros ni vistas de página."
+  },
+  "ads": [
     {
-     "t": "0–3.5 s",
-     "visual": "Milo entra",
-     "text_es": "Sin mensualidades",
-     "text_en": "No monthly fees"
+      "id": "LA14-A-reel",
+      "angle": "A",
+      "ad_set": "LA14-A",
+      "format": "Reel 9:16 · 15 s",
+      "creative": "content/video/LA14-A-reel.mp4",
+      "placements": [
+        "Reels",
+        "Stories",
+        "Feed"
+      ],
+      "primary_text": {
+        "es": "¿Tus peques crecen lejos de México? Estamos creando Little México: juegos cortos con nuestras tradiciones, colores y primeras palabras para niñas y niños de 3 a 5 años. Sin anuncios dentro de la app. La app está en desarrollo y todavía no está disponible. Buscamos familias en Los Ángeles para la beta para padres.",
+        "en": "Raising little ones far from Mexico? We're building Little México: short games with Mexican traditions, colors and first words for kids ages 3–5. No ads inside the app. The app is in development and not available yet. We're looking for LA families to join the parent beta."
+      },
+      "headline": {
+        "es": "Un pedacito de México para jugar",
+        "en": "A little piece of Mexico to play with"
+      },
+      "description": {
+        "es": "Concepto en desarrollo · beta para padres",
+        "en": "Concept in development · parent beta"
+      },
+      "cta": "LEARN_MORE",
+      "creative_by_lang": {
+        "bilingual": "content/video/LA14-A-reel.mp4",
+        "es": "content/video/LA14-A-reel-es.mp4",
+        "en": "content/video/LA14-A-reel-en.mp4"
+      }
     },
     {
-     "t": "3.5–8.5 s",
-     "visual": "Aparecen los 13 íconos; Mi pueblito mágico marcado como gratis",
-     "text_es": "13 mundos planeados",
-     "text_en": "13 worlds planned"
+      "id": "LA14-A-static",
+      "angle": "A",
+      "ad_set": "LA14-A",
+      "format": "Imagen 4:5 · 1080×1350",
+      "creative": "content/ads/LA14-A-static-1080x1350.png",
+      "placements": [
+        "Feed"
+      ],
+      "primary_text": {
+        "es": "Día de Muertos, las posadas, los juegos de los abuelitos… Queremos que los peques de 3 a 5 años los conozcan jugando, estén donde estén. Little México es un parque cultural mexicano en una app, con Milo el ajolote. La app está en desarrollo y todavía no está disponible. Únete a la beta para padres.",
+        "en": "Day of the Dead, posadas, the games our grandparents played… We want kids ages 3–5 to discover them through play, wherever they grow up. Little México is a Mexican cultural park in an app, with Milo the axolotl. The app is in development and not available yet. Join the parent beta."
+      },
+      "headline": {
+        "es": "Nuestras tradiciones, para jugar",
+        "en": "Mexican traditions to play with"
+      },
+      "description": {
+        "es": "Concepto en desarrollo",
+        "en": "Concept in development"
+      },
+      "cta": "LEARN_MORE",
+      "creative_by_lang": {
+        "bilingual": "content/ads/LA14-A-static-1080x1350.png",
+        "es": "content/ads/LA14-A-static-es-1080x1350.png",
+        "en": "content/ads/LA14-A-static-en-1080x1350.png"
+      }
     },
     {
-     "t": "8.5–12 s",
-     "visual": "Tarjeta de precio",
-     "text_es": "1 mundo gratis · los demás US$4.99 c/u, pago único · sin anuncios · precios experimentales: aún no hay nada a la venta",
-     "text_en": "1 free world · others US$4.99 each, one-time · no ads · experimental prices: nothing is for sale yet"
+      "id": "LA14-B-reel",
+      "angle": "B",
+      "ad_set": "LA14-B",
+      "format": "Reel 9:16 · 15 s",
+      "creative": "content/video/LA14-B-reel.mp4",
+      "placements": [
+        "Reels",
+        "Stories",
+        "Feed"
+      ],
+      "primary_text": {
+        "es": "El nopal, la pirámide, la piñata… Primeras palabras en español con Milo, nuestro ajolote, en juegos cortos y visuales para peques de 3 a 5 años, con traducción al inglés. La app está en desarrollo y todavía no está disponible. Únete a la beta para padres en Los Ángeles.",
+        "en": "El nopal, la pirámide, la piñata… First Spanish words with Milo the axolotl, in short visual games for kids ages 3–5, with English support. The app is in development and not available yet. Join the parent beta in LA."
+      },
+      "headline": {
+        "es": "Español jugando con Milo",
+        "en": "Spanish through play with Milo"
+      },
+      "description": {
+        "es": "Concepto en desarrollo · beta para padres",
+        "en": "Concept in development · parent beta"
+      },
+      "cta": "SIGN_UP",
+      "creative_by_lang": {
+        "bilingual": "content/video/LA14-B-reel.mp4",
+        "es": "content/video/LA14-B-reel-es.mp4",
+        "en": "content/video/LA14-B-reel-en.mp4"
+      }
     },
     {
-     "t": "12–15 s",
-     "visual": "Logotipo y botón de beta",
-     "text_es": "App en desarrollo · aún no disponible · Únete a la beta",
-     "text_en": "In development · not available yet · Join the beta"
+      "id": "LA14-B-static",
+      "angle": "B",
+      "ad_set": "LA14-B",
+      "format": "Imagen 4:5 · 1080×1350",
+      "creative": "content/ads/LA14-B-static-1080x1350.png",
+      "placements": [
+        "Feed"
+      ],
+      "primary_text": {
+        "es": "¿Quieres que tus peques escuchen y practiquen español en casa? Estamos creando juegos de 1 a 3 minutos con palabras de México, cada una con su traducción al inglés. Para niñas y niños de 3 a 5 años, sin anuncios. La app está en desarrollo y todavía no está disponible.",
+        "en": "Want your little ones to hear and practice Spanish at home? We're building 1–3 minute games with words from Mexico, each with its English translation. For kids ages 3–5, no ads. The app is in development and not available yet."
+      },
+      "headline": {
+        "es": "Primeras palabras en español",
+        "en": "First Spanish words"
+      },
+      "description": {
+        "es": "Concepto en desarrollo",
+        "en": "Concept in development"
+      },
+      "cta": "SIGN_UP",
+      "creative_by_lang": {
+        "bilingual": "content/ads/LA14-B-static-1080x1350.png",
+        "es": "content/ads/LA14-B-static-es-1080x1350.png",
+        "en": "content/ads/LA14-B-static-en-1080x1350.png"
+      }
+    },
+    {
+      "id": "LA14-C-reel",
+      "angle": "C",
+      "ad_set": "LA14-C",
+      "format": "Reel 9:16 · 15 s",
+      "creative": "content/video/LA14-C-reel.mp4",
+      "placements": [
+        "Reels",
+        "Stories",
+        "Feed"
+      ],
+      "primary_text": {
+        "es": "Sin mensualidades: planeamos 13 mundos de cultura mexicana para peques de 3 a 5 años. Uno será gratis y los demás se comprarán una sola vez, a US$4.99 cada uno (precio experimental). Sin anuncios y sin suscripción obligatoria. La app está en desarrollo y todavía no está disponible. Nada está a la venta todavía.",
+        "en": "No monthly fees: we're planning 13 worlds of Mexican culture for kids ages 3–5. One will be free, and the others a one-time purchase of US$4.99 each (experimental price). No ads, no required subscription. The app is in development and not available yet. Nothing is for sale yet."
+      },
+      "headline": {
+        "es": "Elige tus aventuras, pago único",
+        "en": "Pick your adventures, pay once"
+      },
+      "description": {
+        "es": "Concepto en desarrollo · precios experimentales",
+        "en": "In development · experimental prices"
+      },
+      "cta": "LEARN_MORE",
+      "creative_by_lang": {
+        "bilingual": "content/video/LA14-C-reel.mp4",
+        "es": "content/video/LA14-C-reel-es.mp4",
+        "en": "content/video/LA14-C-reel-en.mp4"
+      }
+    },
+    {
+      "id": "LA14-C-static",
+      "angle": "C",
+      "ad_set": "LA14-C",
+      "format": "Imagen 4:5 · 1080×1350",
+      "creative": "content/ads/LA14-C-static-1080x1350.png",
+      "placements": [
+        "Feed"
+      ],
+      "primary_text": {
+        "es": "¿Otra suscripción más? Con Little México podrás elegir qué mundos comprar, una sola vez: 1 mundo gratis y los demás a US$4.99 cada uno (precio experimental), sin anuncios. Planeamos 13 mundos de cultura mexicana. La app está en desarrollo y todavía no está disponible. Únete a la beta y dinos cuál quieres primero.",
+        "en": "Another subscription? With Little México you'll choose which worlds to buy, once: 1 free world and the others US$4.99 each (experimental price), no ads. We're planning 13 worlds of Mexican culture. The app is in development and not available yet. Join the beta and tell us which one you want first."
+      },
+      "headline": {
+        "es": "Sin mensualidades",
+        "en": "No monthly fees"
+      },
+      "description": {
+        "es": "Concepto en desarrollo · precios experimentales",
+        "en": "In development · experimental prices"
+      },
+      "cta": "LEARN_MORE",
+      "creative_by_lang": {
+        "bilingual": "content/ads/LA14-C-static-1080x1350.png",
+        "es": "content/ads/LA14-C-static-es-1080x1350.png",
+        "en": "content/ads/LA14-C-static-en-1080x1350.png"
+      }
     }
-   ]
-  }
- ],
- "organic": [
-  {
-   "day": 1,
-   "platforms": [
-    "Instagram",
-    "Facebook"
-   ],
-   "format": "Imagen 4:5",
-   "angle": "A",
-   "asset": "content/ads/LA14-A-static-1080x1350.png",
-   "caption_es": "¡Hola! Somos Little México 🌵 Estamos creando un parque cultural mexicano en una app para peques de 3 a 5 años, con Milo, nuestro ajolote. Todavía está en desarrollo y queremos construirlo con familias como la tuya.",
-   "caption_en": "Hi! We're Little México. We're building a Mexican cultural park app for kids ages 3–5, with Milo the axolotl. It's still in development, and we want to build it with families like yours."
-  },
-  {
-   "day": 2,
-   "platforms": [
-    "Instagram",
-    "Facebook"
-   ],
-   "format": "Reel 15 s",
-   "angle": "B",
-   "asset": "content/video/LA14-B-reel.mp4",
-   "caption_es": "¿Cómo se dice en español? El nopal, la pirámide, la piñata. Así imaginamos los juegos de primeras palabras de Little México.",
-   "caption_en": "How do you say it in Spanish? El nopal, la pirámide, la piñata. This is how we imagine Little México's first-words games."
-  },
-  {
-   "day": 3,
-   "platforms": [
-    "Instagram",
-    "Facebook"
-   ],
-   "format": "Imagen 4:5",
-   "angle": "C",
-   "asset": "content/ads/LA14-C-static-1080x1350.png",
-   "caption_es": "Planeamos 13 mundos: Mi pueblito mágico será gratis y los demás se comprarán una sola vez. Sin mensualidades obligatorias y sin anuncios. Los precios son experimentales y nada está a la venta todavía. ¿Cuál quieres primero?",
-   "caption_en": "We're planning 13 worlds: My Magical Village will be free and the others a one-time purchase. No required monthly fees, no ads. Prices are experimental and nothing is for sale yet. Which one do you want first?"
-  },
-  {
-   "day": 4,
-   "platforms": [
-    "Instagram",
-    "Facebook"
-   ],
-   "format": "Imagen 1:1",
-   "angle": "B",
-   "asset": "content/art/final/vocab/vocab.nopal.png",
-   "caption_es": "Palabra del día: el nopal 🌵 En inglés: the prickly pear cactus. ¿Tus peques ya la conocen? Repítanla juntos en voz alta.",
-   "caption_en": "Word of the day: el nopal (the prickly pear cactus). Does your little one know it? Say it out loud together."
-  },
-  {
-   "day": 5,
-   "platforms": [
-    "Instagram",
-    "Facebook"
-   ],
-   "format": "Reel 15 s",
-   "angle": "A",
-   "asset": "content/video/LA14-A-reel.mp4",
-   "caption_es": "Día de Muertos, posadas, los juegos de los abuelitos… Queremos que los peques las conozcan jugando, estén donde estén.",
-   "caption_en": "Day of the Dead, posadas, our grandparents' games… We want kids to discover them through play, wherever they grow up."
-  },
-  {
-   "day": 6,
-   "platforms": [
-    "Instagram Stories",
-    "Facebook Stories"
-   ],
-   "format": "Historia con encuesta",
-   "angle": "A",
-   "asset": "content/art/final/worlds/world.mexican_kitchen.icon.png",
-   "caption_es": "Encuesta para mamás, papás y tutores: ¿qué mundo construimos primero? La cocina de la abuela / Juegos de mis abuelitos.",
-   "caption_en": "Poll for parents and caregivers: which world should we build first? Grandma's Kitchen / My Grandparents' Games."
-  },
-  {
-   "day": 7,
-   "platforms": [
-    "Instagram",
-    "Facebook"
-   ],
-   "format": "Carrusel",
-   "angle": "B",
-   "asset": "content/ads/LA14-B-static-1080x1350.png",
-   "caption_es": "Seis palabras para jugar en familia: el nopal, la pirámide, la piñata, el sol, la mariposa y el taco.",
-   "caption_en": "Six words to play with as a family: el nopal, la pirámide, la piñata, el sol, la mariposa and el taco.",
-   "condition": "Si la lotería ya pasó la revisión cultural (A6), se publica la Lotería de Milo imprimible en lugar del carrusel."
-  },
-  {
-   "day": 8,
-   "platforms": [
-    "Instagram",
-    "Facebook"
-   ],
-   "format": "Reel 15 s",
-   "angle": "C",
-   "asset": "content/video/LA14-C-reel.mp4",
-   "caption_es": "Sin mensualidades: compra solo las aventuras que quieras, una vez. Así estamos diseñando Little México. Los precios son experimentales.",
-   "caption_en": "No monthly fees: buy only the adventures you want, once. That's how we're designing Little México. Prices are experimental."
-  },
-  {
-   "day": 9,
-   "platforms": [
-    "Instagram",
-    "Facebook"
-   ],
-   "format": "Imagen 1:1",
-   "angle": "A",
-   "asset": "content/art/final/characters/character.milo.main.png",
-   "caption_es": "Les presentamos a Milo, un ajolote rosa con su poncho turquesa. Será quien acompañe a los peques por México. Es un personaje original de Little México.",
-   "caption_en": "Meet Milo, a pink axolotl in a turquoise poncho. He'll guide little ones through Mexico. He's an original Little México character."
-  },
-  {
-   "day": 10,
-   "platforms": [
-    "Instagram",
-    "Facebook"
-   ],
-   "format": "Imagen 1:1",
-   "angle": "B",
-   "asset": "content/art/final/vocab/vocab.piramide.png",
-   "caption_es": "Palabra del día: la pirámide. En inglés: the pyramid. En México hay pirámides de culturas antiguas; nuestra ilustración es una interpretación para niños, no la copia de un sitio real.",
-   "caption_en": "Word of the day: la pirámide (the pyramid). Our illustration is a kid-friendly interpretation, not a copy of a specific site."
-  },
-  {
-   "day": 11,
-   "platforms": [
-    "Instagram",
-    "Facebook"
-   ],
-   "format": "Pregunta (texto + imagen)",
-   "angle": "A",
-   "asset": "content/art/final/screens/screen.map.png",
-   "caption_es": "Pregunta para mamás, papás y tutores: ¿qué tradición o palabra de México te gustaría que tus peques aprendieran? Te leemos en los comentarios (por favor, no compartas nombres ni datos de tus hijos).",
-   "caption_en": "Question for parents and caregivers: which Mexican tradition or word would you love your kids to learn? Tell us in the comments (please don't share your children's names or details)."
-  },
-  {
-   "day": 12,
-   "platforms": [
-    "Instagram",
-    "Facebook"
-   ],
-   "format": "Imagen 1:1",
-   "angle": "C",
-   "asset": "content/ads/S-nofee-es-1080x1080.png",
-   "caption_es": "¿Por qué pago único? Queremos que compres solo los mundos que a tus peques les gusten, una sola vez, y que no caduquen. Sin mensualidades obligatorias. Los precios son experimentales.",
-   "caption_en": "Why one-time purchases? We want you to buy only the worlds your kids love, once, with no expiration. No required monthly fees. Prices are experimental."
-  },
-  {
-   "day": 13,
-   "platforms": [
-    "Instagram",
-    "Facebook"
-   ],
-   "format": "Reel 15 s",
-   "angle": "A",
-   "asset": "content/video/A2-roots-en.mp4",
-   "caption_es": "La lotería, los colores, las palabras… Juegos que crecimos jugando, ahora pensados para los peques.",
-   "caption_en": "Lotería, colors, words… The games we grew up with, reimagined for little ones."
-  },
-  {
-   "day": 14,
-   "platforms": [
-    "Instagram",
-    "Facebook"
-   ],
-   "format": "Imagen 4:5",
-   "angle": "B",
-   "asset": "content/ads/LA14-B-static-1080x1350.png",
-   "caption_es": "Gracias por acompañarnos estas dos semanas. La beta para padres sigue abierta: si quieres probar Little México primero y ayudarnos a decidir qué construir, el enlace está en el perfil.",
-   "caption_en": "Thanks for following along these two weeks. The parent beta is still open: if you'd like to try Little México first and help us decide what to build, the link is in our bio."
-  }
- ],
- "organic_rules": {
-  "disclaimer_es": "App en desarrollo · aún no disponible",
-  "disclaimer_en": "In development · not available yet",
-  "hashtags": [
-   "#LittleMexico",
-   "#EspañolParaNiños",
-   "#SpanishForKids",
-   "#CulturaMexicana",
-   "#BilingualKids",
-   "#LosAngeles"
   ],
-  "link": "Instagram: una sola URL fija en el perfil (utm_content=ig-bio), porque los enlaces del texto no son clicables. Facebook: una URL por publicación (utm_content=dia-NN-fb). Ver urls.csv.",
-  "moderation": "No pedir ni responder con datos de menores; ocultar comentarios que los incluyan. No responder dudas médicas o educativas con promesas. Responder con honestidad: «está en desarrollo»."
- },
- "language_strategy": {
-  "decision": "Sprint Prelaunch Readiness (D-030): versiones independientes ES y EN de los 3 ángulos, conservando la bilingüe.",
-  "recommended": "Un anuncio por creativo con la opción «Agregar idiomas / multiple languages» de Ads Manager (VERIFICAR disponibilidad): idioma predeterminado EN (texto y creativo en inglés) + traducción ES (texto y creativo en español). Meta muestra a cada persona la versión de su idioma de Facebook/Instagram.",
-  "fallback": "Si la opción de idiomas no está disponible para la cuenta o la ubicación: usar el texto bilingüe (ES arriba, EN abajo) con el creativo bilingüe.",
-  "why_not_more_ad_sets": "No se crean conjuntos por idioma: con $172 MXN por ángulo, dividir en ES/EN dejaría ~$86 por conjunto y resultados sin lectura. Los 3 conjuntos, los 6 anuncios y el presupuesto de $516 MXN (+ IVA) no cambian.",
-  "language_measurement": "El idioma de cada registro se mide con el campo `lang` del formulario (idioma del navegador o el que elija la persona); el desglose por idioma es secundario y direccional."
- },
- "schedule": {
-  "day_1": "PENDIENTE: se fija solo cuando launch_gate esté completo (no antes).",
-  "phases": [
-   {
-    "days": [
-     1,
-     2
-    ],
-    "what": "Orgánico de presentación; prueba diaria del embudo en producción con un correo propio (marcado como conocido)."
-   },
-   {
-    "days": [
-     3,
-     9
-    ],
-    "what": "Pauta pagada en los 3 conjuntos; revisión diaria de stop_rules (≈10 min)."
-   },
-   {
-    "days": [
-     10,
-     13
-    ],
-    "what": "Solo orgánico; responder comentarios; medir registros y reservas tardías."
-   },
-   {
-    "days": [
-     14,
-     14
-    ],
-    "what": "Cierre: exportar Meta, exportar eventos de Stripe, conciliar con stripe_ledger.py, llenar experiment_metrics.csv, aplicar winner_rule y decide()."
-   }
-  ]
- },
- "stop_rules": [
-  {
-   "id": "S1",
-   "scope": "anuncio",
-   "when": "gasto ≥ $50 MXN y 0 clics en el enlace",
-   "action": "pausar el anuncio"
-  },
-  {
-   "id": "S2",
-   "scope": "anuncio",
-   "when": "CTR de enlace < 0.4 % con ≥ 800 impresiones",
-   "action": "pausar el anuncio; el otro anuncio del ángulo sigue"
-  },
-  {
-   "id": "S3",
-   "scope": "conjunto",
-   "when": "CPC de enlace > US$1.50 con ≥ $100 MXN gastados en el conjunto",
-   "action": "pausar el conjunto"
-  },
-  {
-   "id": "S4",
-   "scope": "conjunto",
-   "when": "gasto ≥ 90 % del presupuesto del conjunto",
-   "action": "dejar terminar, sin recargar"
-  },
-  {
-   "id": "S5",
-   "scope": "anuncio",
-   "when": "reporte fundado de contenido engañoso o comentario cultural negativo fundado",
-   "action": "pausar y revisar con el fundador; no reanudar sin aprobación"
-  },
-  {
-   "id": "S6",
-   "scope": "anuncio",
-   "when": "rechazo por políticas de Meta",
-   "action": "corregir y reenviar; nunca eludir la revisión"
-  },
-  {
-   "id": "S7",
-   "scope": "campaña",
-   "when": "formulario o enlace de reserva caídos (prueba diaria)",
-   "action": "pausar todo hasta corregir"
-  },
-  {
-   "id": "S8",
-   "scope": "comentario",
-   "when": "comentario con datos de un menor (nombre, foto, escuela)",
-   "action": "ocultarlo de inmediato; no guardarlo"
-  }
- ],
- "stop_rules_note": "Si un ángulo pierde sus 2 anuncios por S1–S3 queda «sin tracción»; su dinero no se redistribuye (comparación a gasto igual).",
- "winner_rule": {
-  "metric": "CTR de enlace",
-  "min_ratio_vs_second": 1.5,
-  "min_link_clicks": 15,
-  "tiebreak": "más hogares con reserva verificada independiente; si empatan, más registros con pay_pref singles o bundle",
-  "else": "sin ganador claro; repetir solo con A4",
-  "not_decided_here": "El GO de desarrollo depende de decide() (≥5 hogares verificados → solo vertical slice), no de esta regla."
- },
- "metrics_schema": {
-  "file": "business/analytics/experiment_metrics.csv",
-  "grain": "una fila por anuncio (creative_id = id del anuncio) y por día",
-  "columns": {
-   "date_start": "YYYY-MM-DD",
-   "date_end": "YYYY-MM-DD",
-   "campaign_id": "lm_la14",
-   "creative_id": "id del anuncio (LA14-A-reel…) u orgánico (ig-bio, dia-NN-fb)",
-   "segment": "la_paid | la_organic",
-   "message_variant": "roots | spanish | nofee",
-   "offer_id": "single",
-   "locale": "en-US | es-MX | bilingual",
-   "geo": "US-LA",
-   "spend_usd": "gasto real convertido al tipo de cambio del día",
-   "impressions": "Meta",
-   "clicks": "clics en el enlace (Meta)",
-   "visits": "vacío (sin analítica)",
-   "leads": "registros con ese utm_content (Netlify Forms)",
-   "world_selections": "mundos elegidos, separados por ;",
-   "checkout_started": "vacío salvo que el procesador lo reporte",
-   "paid_households": "hogares independientes verificados (stripe_ledger.py), nunca conocidos ni pruebas",
-   "orders": "0 (no hay compras)",
-   "revenue_usd": "0 (las reservas no son ingreso)",
-   "refunds_usd": "reembolsos de reservas (stripe_ledger.py)",
-   "attribution_notes": "conocidos, duplicados, pruebas, incidencias"
-  },
-  "never": [
-   "correos",
-   "nombres",
-   "datos de menores"
-  ]
- },
- "reservation_attribution": {
-  "mechanism": "Payment Link de Stripe con client_reference_id = <utm_content>__<lang> (lo arma la landing; solo [A-Za-z0-9_-], ≤ 200 caracteres)",
-  "confirmation": "solo eventos del procesador (checkout.session.completed con payment_status=paid), conciliados con tools/reservations/stripe_ledger.py",
-  "classification": [
-   "independiente verificado",
-   "conocido (lista privada de hashes)",
-   "prueba (livemode=false)",
-   "duplicado (mismo hogar)",
-   "reembolsado",
-   "fallido o cancelado"
+  "reels": [
+    {
+      "id": "LA14-A-reel",
+      "angle": "A",
+      "video": "content/video/LA14-A-reel.mp4",
+      "duration_s": 15,
+      "audio": "Sin voz. Recomendado: música libre de derechos de la biblioteca de Meta (aprobación del fundador); subtítulos ya incluidos en pantalla.",
+      "beats": [
+        {
+          "t": "0–3 s",
+          "visual": "Papel picado; Milo entra con un saludo",
+          "text_es": "¿Tus peques crecen lejos de México?",
+          "text_en": "Raising little ones far from Mexico?"
+        },
+        {
+          "t": "3–8 s",
+          "visual": "Aparecen los íconos de Día de Muertos, Juegos de mis abuelitos y Posadas",
+          "text_es": "Tradiciones para jugar",
+          "text_en": "Mexican traditions to play"
+        },
+        {
+          "t": "8–11 s",
+          "visual": "Paneo del mapa conceptual de Mi pueblito mágico",
+          "text_es": "Un pueblito mágico para explorar",
+          "text_en": "A magical village to explore"
+        },
+        {
+          "t": "11–15 s",
+          "visual": "Logotipo y botón de beta",
+          "text_es": "App en desarrollo · aún no disponible · Únete a la beta",
+          "text_en": "In development · not available yet · Join the beta"
+        }
+      ]
+    },
+    {
+      "id": "LA14-B-reel",
+      "angle": "B",
+      "video": "content/video/LA14-B-reel.mp4",
+      "duration_s": 15,
+      "audio": "Sin voz en el archivo. Opcional: el fundador graba «el nopal», «la pirámide», «la piñata» (voz adulta, sin niños).",
+      "beats": [
+        {
+          "t": "0–3 s",
+          "visual": "Pregunta y nopal",
+          "text_es": "¿Qué es esto? · el nopal",
+          "text_en": "What is this? · the prickly pear cactus"
+        },
+        {
+          "t": "3–5.5 s",
+          "visual": "Pirámide",
+          "text_es": "la pirámide",
+          "text_en": "the pyramid"
+        },
+        {
+          "t": "5.5–8 s",
+          "visual": "Piñata",
+          "text_es": "la piñata",
+          "text_en": "the piñata"
+        },
+        {
+          "t": "8–11 s",
+          "visual": "Ícono de Mis primeras palabras",
+          "text_es": "Primeras palabras en español, jugando",
+          "text_en": "First Spanish words, through play"
+        },
+        {
+          "t": "11–15 s",
+          "visual": "Logotipo y botón de beta",
+          "text_es": "App en desarrollo · aún no disponible · Únete a la beta",
+          "text_en": "In development · not available yet · Join the beta"
+        }
+      ]
+    },
+    {
+      "id": "LA14-C-reel",
+      "angle": "C",
+      "video": "content/video/LA14-C-reel.mp4",
+      "duration_s": 15,
+      "audio": "Sin voz. Recomendado: música libre de derechos de la biblioteca de Meta.",
+      "beats": [
+        {
+          "t": "0–3.5 s",
+          "visual": "Milo entra",
+          "text_es": "Sin mensualidades",
+          "text_en": "No monthly fees"
+        },
+        {
+          "t": "3.5–8.5 s",
+          "visual": "Aparecen los 13 íconos; Mi pueblito mágico marcado como gratis",
+          "text_es": "13 mundos planeados",
+          "text_en": "13 worlds planned"
+        },
+        {
+          "t": "8.5–12 s",
+          "visual": "Tarjeta de precio",
+          "text_es": "1 mundo gratis · los demás US$4.99 c/u, pago único · sin anuncios · precios experimentales: aún no hay nada a la venta",
+          "text_en": "1 free world · others US$4.99 each, one-time · no ads · experimental prices: nothing is for sale yet"
+        },
+        {
+          "t": "12–15 s",
+          "visual": "Logotipo y botón de beta",
+          "text_es": "App en desarrollo · aún no disponible · Únete a la beta",
+          "text_en": "In development · not available yet · Join the beta"
+        }
+      ]
+    }
   ],
-  "refund_deadline_days_from": "business/catalog/catalog.json → reservation.refund_deadline_days"
- },
- "launch_gate": {
-  "rule": "No se activa la pauta (día 3) ni se fija el día 1 hasta que TODOS los puntos estén en done:true con fecha y evidencia. Lo valida build_campaign.py --gate.",
-  "items": [
-   {
-    "id": "G1",
-    "what": "Marca: búsqueda USPTO/IMPI/tiendas/redes sin conflicto evidente (A8)",
-    "owner": "F",
-    "done": false
-   },
-   {
-    "id": "G2",
-    "what": "Landing publicada en Netlify con el dominio final; {DOMINIO} sustituido en campaign.json (A1)",
-    "owner": "F+C",
-    "done": false
-   },
-   {
-    "id": "G3",
-    "what": "Formulario real: envío de prueba recibido en Netlify Forms y aviso por correo; aviso de privacidad con responsable aprobado (A2)",
-    "owner": "F",
-    "done": false
-   },
-   {
-    "id": "G4",
-    "what": "Stripe en modo test real: pagado, rechazado, cancelado, duplicado y reembolso conciliados con stripe_ledger.py (docs/STRIPE_TEST_MODE.md §3)",
-    "owner": "F",
-    "done": false
-   },
-   {
-    "id": "G5",
-    "what": "Revisión legal y fiscal de la reserva y términos bilingües finales (sin BORRADOR)",
-    "owner": "F",
-    "done": false
-   },
-   {
-    "id": "G6",
-    "what": "A5 aprobada por escrito; Payment Link live en la landing publicada",
-    "owner": "F+C",
-    "done": false
-   },
-   {
-    "id": "G7",
-    "what": "Prueba de humo en producción: anuncio→URL con UTM→registro→reserva real de US$5 del fundador (marcada como conocida)→reembolso→conciliación",
-    "owner": "F",
-    "done": false
-   },
-   {
-    "id": "G8",
-    "what": "Arte y anuncios revisados (A6) y cuenta de Meta Ads con gasto aprobado ≤ cap_total_mxn (A3)",
-    "owner": "F",
-    "done": false
-   }
-  ]
- }
+  "organic": [
+    {
+      "day": 1,
+      "platforms": [
+        "Instagram",
+        "Facebook"
+      ],
+      "format": "Imagen 4:5",
+      "angle": "A",
+      "asset": "content/ads/LA14-A-static-1080x1350.png",
+      "caption_es": "¡Hola! Somos Little México 🌵 Estamos creando un parque cultural mexicano en una app para peques de 3 a 5 años, con Milo, nuestro ajolote. Todavía está en desarrollo y queremos construirlo con familias como la tuya.",
+      "caption_en": "Hi! We're Little México. We're building a Mexican cultural park app for kids ages 3–5, with Milo the axolotl. It's still in development, and we want to build it with families like yours."
+    },
+    {
+      "day": 2,
+      "platforms": [
+        "Instagram",
+        "Facebook"
+      ],
+      "format": "Reel 15 s",
+      "angle": "B",
+      "asset": "content/video/LA14-B-reel.mp4",
+      "caption_es": "¿Cómo se dice en español? El nopal, la pirámide, la piñata. Así imaginamos los juegos de primeras palabras de Little México.",
+      "caption_en": "How do you say it in Spanish? El nopal, la pirámide, la piñata. This is how we imagine Little México's first-words games."
+    },
+    {
+      "day": 3,
+      "platforms": [
+        "Instagram",
+        "Facebook"
+      ],
+      "format": "Imagen 4:5",
+      "angle": "C",
+      "asset": "content/ads/LA14-C-static-1080x1350.png",
+      "caption_es": "Planeamos 13 mundos: Mi pueblito mágico será gratis y los demás se comprarán una sola vez. Sin mensualidades obligatorias y sin anuncios. Los precios son experimentales y nada está a la venta todavía. ¿Cuál quieres primero?",
+      "caption_en": "We're planning 13 worlds: My Magical Village will be free and the others a one-time purchase. No required monthly fees, no ads. Prices are experimental and nothing is for sale yet. Which one do you want first?"
+    },
+    {
+      "day": 4,
+      "platforms": [
+        "Instagram",
+        "Facebook"
+      ],
+      "format": "Imagen 1:1",
+      "angle": "B",
+      "asset": "content/art/final/vocab/vocab.nopal.png",
+      "caption_es": "Palabra del día: el nopal 🌵 En inglés: the prickly pear cactus. ¿Tus peques ya la conocen? Repítanla juntos en voz alta.",
+      "caption_en": "Word of the day: el nopal (the prickly pear cactus). Does your little one know it? Say it out loud together."
+    },
+    {
+      "day": 5,
+      "platforms": [
+        "Instagram",
+        "Facebook"
+      ],
+      "format": "Reel 15 s",
+      "angle": "A",
+      "asset": "content/video/LA14-A-reel.mp4",
+      "caption_es": "Día de Muertos, posadas, los juegos de los abuelitos… Queremos que los peques las conozcan jugando, estén donde estén.",
+      "caption_en": "Day of the Dead, posadas, our grandparents' games… We want kids to discover them through play, wherever they grow up."
+    },
+    {
+      "day": 6,
+      "platforms": [
+        "Instagram Stories",
+        "Facebook Stories"
+      ],
+      "format": "Historia con encuesta",
+      "angle": "A",
+      "asset": "content/art/final/worlds/world.mexican_kitchen.icon.png",
+      "caption_es": "Encuesta para mamás, papás y tutores: ¿qué mundo construimos primero? La cocina de la abuela / Juegos de mis abuelitos.",
+      "caption_en": "Poll for parents and caregivers: which world should we build first? Grandma's Kitchen / My Grandparents' Games."
+    },
+    {
+      "day": 7,
+      "platforms": [
+        "Instagram",
+        "Facebook"
+      ],
+      "format": "Carrusel",
+      "angle": "B",
+      "asset": "content/ads/LA14-B-static-1080x1350.png",
+      "caption_es": "Seis palabras para jugar en familia: el nopal, la pirámide, la piñata, el sol, la mariposa y el taco.",
+      "caption_en": "Six words to play with as a family: el nopal, la pirámide, la piñata, el sol, la mariposa and el taco.",
+      "condition": "Si la lotería ya pasó la revisión cultural (A6), se publica la Lotería de Milo imprimible en lugar del carrusel."
+    },
+    {
+      "day": 8,
+      "platforms": [
+        "Instagram",
+        "Facebook"
+      ],
+      "format": "Reel 15 s",
+      "angle": "C",
+      "asset": "content/video/LA14-C-reel.mp4",
+      "caption_es": "Sin mensualidades: compra solo las aventuras que quieras, una vez. Así estamos diseñando Little México. Los precios son experimentales.",
+      "caption_en": "No monthly fees: buy only the adventures you want, once. That's how we're designing Little México. Prices are experimental."
+    },
+    {
+      "day": 9,
+      "platforms": [
+        "Instagram",
+        "Facebook"
+      ],
+      "format": "Imagen 1:1",
+      "angle": "A",
+      "asset": "content/art/final/characters/character.milo.main.png",
+      "caption_es": "Les presentamos a Milo, un ajolote rosa con su poncho turquesa. Será quien acompañe a los peques por México. Es un personaje original de Little México.",
+      "caption_en": "Meet Milo, a pink axolotl in a turquoise poncho. He'll guide little ones through Mexico. He's an original Little México character."
+    },
+    {
+      "day": 10,
+      "platforms": [
+        "Instagram",
+        "Facebook"
+      ],
+      "format": "Imagen 1:1",
+      "angle": "B",
+      "asset": "content/art/final/vocab/vocab.piramide.png",
+      "caption_es": "Palabra del día: la pirámide. En inglés: the pyramid. En México hay pirámides de culturas antiguas; nuestra ilustración es una interpretación para niños, no la copia de un sitio real.",
+      "caption_en": "Word of the day: la pirámide (the pyramid). Our illustration is a kid-friendly interpretation, not a copy of a specific site."
+    },
+    {
+      "day": 11,
+      "platforms": [
+        "Instagram",
+        "Facebook"
+      ],
+      "format": "Pregunta (texto + imagen)",
+      "angle": "A",
+      "asset": "content/art/final/screens/screen.map.png",
+      "caption_es": "Pregunta para mamás, papás y tutores: ¿qué tradición o palabra de México te gustaría que tus peques aprendieran? Te leemos en los comentarios (por favor, no compartas nombres ni datos de tus hijos).",
+      "caption_en": "Question for parents and caregivers: which Mexican tradition or word would you love your kids to learn? Tell us in the comments (please don't share your children's names or details)."
+    },
+    {
+      "day": 12,
+      "platforms": [
+        "Instagram",
+        "Facebook"
+      ],
+      "format": "Imagen 1:1",
+      "angle": "C",
+      "asset": "content/ads/S-nofee-es-1080x1080.png",
+      "caption_es": "¿Por qué pago único? Queremos que compres solo los mundos que a tus peques les gusten, una sola vez, y que no caduquen. Sin mensualidades obligatorias. Los precios son experimentales.",
+      "caption_en": "Why one-time purchases? We want you to buy only the worlds your kids love, once, with no expiration. No required monthly fees. Prices are experimental."
+    },
+    {
+      "day": 13,
+      "platforms": [
+        "Instagram",
+        "Facebook"
+      ],
+      "format": "Reel 15 s",
+      "angle": "A",
+      "asset": "content/video/A2-roots-en.mp4",
+      "caption_es": "La lotería, los colores, las palabras… Juegos que crecimos jugando, ahora pensados para los peques.",
+      "caption_en": "Lotería, colors, words… The games we grew up with, reimagined for little ones."
+    },
+    {
+      "day": 14,
+      "platforms": [
+        "Instagram",
+        "Facebook"
+      ],
+      "format": "Imagen 4:5",
+      "angle": "B",
+      "asset": "content/ads/LA14-B-static-1080x1350.png",
+      "caption_es": "Gracias por acompañarnos estas dos semanas. La beta para padres sigue abierta: si quieres probar Little México primero y ayudarnos a decidir qué construir, el enlace está en el perfil.",
+      "caption_en": "Thanks for following along these two weeks. The parent beta is still open: if you'd like to try Little México first and help us decide what to build, the link is in our bio."
+    }
+  ],
+  "organic_rules": {
+    "disclaimer_es": "App en desarrollo · aún no disponible",
+    "disclaimer_en": "In development · not available yet",
+    "hashtags": [
+      "#LittleMexico",
+      "#EspañolParaNiños",
+      "#SpanishForKids",
+      "#CulturaMexicana",
+      "#BilingualKids",
+      "#LosAngeles"
+    ],
+    "link": "Instagram: una sola URL fija en el perfil (utm_content=ig-bio), porque los enlaces del texto no son clicables. Facebook: una URL por publicación (utm_content=dia-NN-fb). Ver urls.csv.",
+    "moderation": "No pedir ni responder con datos de menores; ocultar comentarios que los incluyan. No responder dudas médicas o educativas con promesas. Responder con honestidad: «está en desarrollo»."
+  },
+  "language_strategy": {
+    "decision": "Sprint Prelaunch Readiness (D-030): versiones independientes ES y EN de los 3 ángulos, conservando la bilingüe.",
+    "recommended": "Un anuncio por creativo con la opción «Agregar idiomas / multiple languages» de Ads Manager (VERIFICAR disponibilidad): idioma predeterminado EN (texto y creativo en inglés) + traducción ES (texto y creativo en español). Meta muestra a cada persona la versión de su idioma de Facebook/Instagram.",
+    "fallback": "Si la opción de idiomas no está disponible para la cuenta o la ubicación: usar el texto bilingüe (ES arriba, EN abajo) con el creativo bilingüe.",
+    "why_not_more_ad_sets": "No se crean conjuntos por idioma: con $172 MXN por ángulo, dividir en ES/EN dejaría ~$86 por conjunto y resultados sin lectura. Los 3 conjuntos, los 6 anuncios y el presupuesto de $516 MXN (+ IVA) no cambian.",
+    "language_measurement": "El idioma de cada registro se mide con el campo `lang` del formulario (idioma del navegador o el que elija la persona); el desglose por idioma es secundario y direccional."
+  },
+  "schedule": {
+    "day_1": "PENDIENTE: se fija solo cuando launch_gate esté completo (no antes).",
+    "phases": [
+      {
+        "days": [
+          1,
+          2
+        ],
+        "what": "Orgánico de presentación; prueba diaria del embudo en producción con un correo propio (marcado como conocido)."
+      },
+      {
+        "days": [
+          3,
+          9
+        ],
+        "what": "Pauta pagada en los 3 conjuntos; revisión diaria de stop_rules (≈10 min)."
+      },
+      {
+        "days": [
+          10,
+          13
+        ],
+        "what": "Solo orgánico; responder comentarios; medir registros y reservas tardías."
+      },
+      {
+        "days": [
+          14,
+          14
+        ],
+        "what": "Cierre: exportar Meta, exportar eventos de Stripe, conciliar con stripe_ledger.py, llenar experiment_metrics.csv, aplicar winner_rule y decide()."
+      }
+    ]
+  },
+  "stop_rules": [
+    {
+      "id": "S1",
+      "scope": "anuncio",
+      "when": "gasto ≥ $50 MXN y 0 clics en el enlace",
+      "action": "pausar el anuncio"
+    },
+    {
+      "id": "S2",
+      "scope": "anuncio",
+      "when": "CTR de enlace < 0.4 % con ≥ 800 impresiones",
+      "action": "pausar el anuncio; el otro anuncio del ángulo sigue"
+    },
+    {
+      "id": "S3",
+      "scope": "conjunto",
+      "when": "CPC de enlace > US$1.50 con ≥ $100 MXN gastados en el conjunto",
+      "action": "pausar el conjunto"
+    },
+    {
+      "id": "S4",
+      "scope": "conjunto",
+      "when": "gasto ≥ 90 % del presupuesto del conjunto",
+      "action": "dejar terminar, sin recargar"
+    },
+    {
+      "id": "S5",
+      "scope": "anuncio",
+      "when": "reporte fundado de contenido engañoso o comentario cultural negativo fundado",
+      "action": "pausar y revisar con el fundador; no reanudar sin aprobación"
+    },
+    {
+      "id": "S6",
+      "scope": "anuncio",
+      "when": "rechazo por políticas de Meta",
+      "action": "corregir y reenviar; nunca eludir la revisión"
+    },
+    {
+      "id": "S7",
+      "scope": "campaña",
+      "when": "formulario o enlace de reserva caídos (prueba diaria)",
+      "action": "pausar todo hasta corregir"
+    },
+    {
+      "id": "S8",
+      "scope": "comentario",
+      "when": "comentario con datos de un menor (nombre, foto, escuela)",
+      "action": "ocultarlo de inmediato; no guardarlo"
+    }
+  ],
+  "stop_rules_note": "Si un ángulo pierde sus 2 anuncios por S1–S3 queda «sin tracción»; su dinero no se redistribuye (comparación a gasto igual).",
+  "winner_rule": {
+    "metric": "CTR de enlace",
+    "min_ratio_vs_second": 1.5,
+    "min_link_clicks": 15,
+    "tiebreak": "más hogares con reserva verificada independiente; si empatan, más registros con pay_pref singles o bundle",
+    "else": "sin ganador claro; repetir solo con A4",
+    "not_decided_here": "El GO de desarrollo depende de decide() (≥5 hogares verificados → solo vertical slice), no de esta regla."
+  },
+  "metrics_schema": {
+    "file": "business/analytics/experiment_metrics.csv",
+    "grain": "una fila por anuncio (creative_id = id del anuncio) y por día",
+    "columns": {
+      "date_start": "YYYY-MM-DD",
+      "date_end": "YYYY-MM-DD",
+      "campaign_id": "lm_la14",
+      "creative_id": "id del anuncio (LA14-A-reel…) u orgánico (ig-bio, dia-NN-fb)",
+      "segment": "la_paid | la_organic",
+      "message_variant": "roots | spanish | nofee",
+      "offer_id": "single",
+      "locale": "en-US | es-MX | bilingual",
+      "geo": "US-LA",
+      "spend_usd": "gasto real convertido al tipo de cambio del día",
+      "impressions": "Meta",
+      "clicks": "clics en el enlace (Meta)",
+      "visits": "vacío (sin analítica)",
+      "leads": "registros con ese utm_content (Netlify Forms)",
+      "world_selections": "mundos elegidos, separados por ;",
+      "checkout_started": "vacío salvo que el procesador lo reporte",
+      "paid_households": "hogares independientes verificados (stripe_ledger.py), nunca conocidos ni pruebas",
+      "orders": "0 (no hay compras)",
+      "revenue_usd": "0 (las reservas no son ingreso)",
+      "refunds_usd": "reembolsos de reservas (stripe_ledger.py)",
+      "attribution_notes": "conocidos, duplicados, pruebas, incidencias"
+    },
+    "never": [
+      "correos",
+      "nombres",
+      "datos de menores"
+    ]
+  },
+  "reservation_attribution": {
+    "mechanism": "Payment Link de Stripe con client_reference_id = <utm_content>__<lang> (lo arma la landing; solo [A-Za-z0-9_-], ≤ 200 caracteres)",
+    "confirmation": "solo eventos del procesador (checkout.session.completed con payment_status=paid), conciliados con tools/reservations/stripe_ledger.py",
+    "classification": [
+      "independiente verificado",
+      "conocido (lista privada de hashes)",
+      "prueba (livemode=false)",
+      "duplicado (mismo hogar)",
+      "reembolsado",
+      "fallido o cancelado"
+    ],
+    "refund_deadline_days_from": "business/catalog/catalog.json → reservation.refund_deadline_days"
+  },
+  "launch_gate": {
+    "rule": "No se activa la pauta (día 3) ni se fija el día 1 hasta que TODOS los puntos estén en done:true con fecha y evidencia. Lo valida build_campaign.py --gate.",
+    "items": [
+      {
+        "id": "G1",
+        "what": "Marca: búsqueda USPTO/IMPI/tiendas/redes sin conflicto evidente (A8)",
+        "owner": "F",
+        "done": false
+      },
+      {
+        "id": "G2",
+        "what": "Landing publicada en Netlify con el dominio final; {DOMINIO} sustituido en campaign.json (A1)",
+        "owner": "F+C",
+        "done": false,
+        "progress": "2026-12-18: desplegada en https://playlittlemexico.netlify.app como sitio PRIVADO (QA). Falta: desplegar el ZIP de producción y hacer el sitio público."
+      },
+      {
+        "id": "G3",
+        "what": "Formulario real: envío de prueba recibido en Netlify Forms y aviso por correo; aviso de privacidad con responsable aprobado (A2)",
+        "owner": "F",
+        "done": false
+      },
+      {
+        "id": "G4",
+        "what": "Stripe en modo test real: pagado, rechazado, cancelado, duplicado y reembolso conciliados con stripe_ledger.py (docs/STRIPE_TEST_MODE.md §3)",
+        "owner": "F",
+        "done": false,
+        "progress": "2026-12-18 sandbox: pagado (4242), rechazado (0002) y abandono ejecutados por C en el checkout real; nombre del producto corregido y Link desactivado verificados por C en el checkout; After payment→gracias.html, reembolso Refunded y reserva de punta a punta reportados por F (Dashboard). Falta: conciliar la última transacción y probar un pago duplicado (mismo correo dos veces)."
+      },
+      {
+        "id": "G5",
+        "what": "Revisión legal y fiscal de la reserva y términos bilingües finales (sin BORRADOR)",
+        "owner": "F",
+        "done": false
+      },
+      {
+        "id": "G6",
+        "what": "A5 aprobada por escrito; Payment Link live en la landing publicada",
+        "owner": "F+C",
+        "done": false
+      },
+      {
+        "id": "G7",
+        "what": "Prueba de humo en producción: anuncio→URL con UTM→registro→reserva real de US$5 del fundador (marcada como conocida)→reembolso→conciliación",
+        "owner": "F",
+        "done": false
+      },
+      {
+        "id": "G8",
+        "what": "Arte y anuncios revisados (A6) y cuenta de Meta Ads con gasto aprobado ≤ cap_total_mxn (A3)",
+        "owner": "F",
+        "done": false
+      }
+    ]
+  }
 }

@@ -272,7 +272,7 @@ def gate_status(c: dict) -> tuple[bool, list[str]]:
     lines, ok = [], True
     for g in c["launch_gate"]["items"]:
         ok &= bool(g["done"])
-        lines.append(f"[{'x' if g['done'] else ' '}] {g['id']} ({g['owner']}) {g['what']}" + (f" · {g['date']} · {g['evidence']}" if g["done"] else ""))
+        lines.append(f"[{'x' if g['done'] else ' '}] {g['id']} ({g['owner']}) {g['what']}" + (f" · {g['date']} · {g['evidence']}" if g["done"] else (f"\n      avance: {g['progress']}" if g.get("progress") else "")))
     return ok, lines
 
 

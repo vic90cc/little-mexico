@@ -1,6 +1,6 @@
 {
   "_nota": "Evidencia generada por tools/reservations/evidence_test_mode.py. Simulación local del procesador; no es Stripe real. La prueba con Stripe en modo test la hace el fundador (docs/STRIPE_TEST_MODE.md).",
-  "fecha_utc": "2026-12-18T04:25:31+00:00",
+  "fecha_utc": "2026-12-18T05:15:38+00:00",
   "todos_ok": true,
   "flujos": [
     {

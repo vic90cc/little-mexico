@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Actualizado:** 2026-12-18 (reserva de US$5 integrada en una versión privada de QA con Stripe sandbox, D-038; ver SESSION_CHECKPOINT.md) · **Gate:** pendiente. Sin pagos ni datos reales, **no hay validación**.
+**Actualizado:** 2026-12-18 (QA de la reserva en Stripe sandbox completada con el fundador; ZIP de producción sin cobros listo; bloqueantes de LA14 en `docs/STRIPE_SANDBOX_QA.md` §10) · **Gate:** pendiente. Sin pagos ni datos reales, **no hay validación**.
 
 **Aprobado por el fundador:** ciudad piloto LA (D-003), formulario y reserva en modo prueba (D-010) y el **cambio a compras únicas por mundo y paquetes** (D-011, que reemplaza los precios de suscripción de D-009). Los precios v2 son hipótesis.
 
@@ -8,7 +8,7 @@
 
 | Área | Estado | Evidencia |
 |---|---|---|
-| **Reserva US$5 con Stripe Payment Link (D-038)** | 🟡 integrada y probada en **sandbox**: pago exitoso, rechazado y abandono ejecutados en el checkout real de Stripe; QA automatizada 105/105. Pendiente del fundador: nombre del producto, «After payment», reembolso de prueba. Checkout **apagado** en la landing pública (A5) | `docs/STRIPE_SANDBOX_QA.md`, `docs/evidence/stripe-sandbox/`, `dist/little-mexico-landing-QA-stripe-test.zip` |
+| **Reserva US$5 con Stripe Payment Link (D-038)** | 🟡 integrada y probada en **sandbox**: pago exitoso, rechazado y abandono ejecutados en el checkout real de Stripe; QA automatizada 105/105. Fundador (2026-12-18): nombre del producto corregido, Link desactivado (re-verificados por C), «After payment» → gracias.html, reembolso *Refunded* y reserva de punta a punta ✅. Falta conciliar la última transacción y probar un pago duplicado (G4). Checkout **apagado** en la landing pública (A5) | `docs/STRIPE_SANDBOX_QA.md`, `docs/evidence/stripe-sandbox/`, `dist/little-mexico-landing-QA-stripe-test.zip` |
 | **Landing en Netlify** (https://playlittlemexico.netlify.app, privada; responsable «playlittlemexico») | 🟡 desplegada por el fundador; error del formulario: causa raíz corregida (D-037). Falta desplegar el ZIP nuevo y confirmar el registro en el panel | `dist/little-mexico-landing-netlify.zip`, `docs/evidence/netlify-fix/` |
 | Medición del embudo sin rastreadores + resumen de registros | ✅ diseño y herramienta (2 pruebas) | `docs/FUNNEL_MEASUREMENT.md`, `tools/analytics/leads_summary.py` |
 | Pendientes legales y comerciales del lanzamiento público | ✅ identificados | `docs/LAUNCH_BLOCKERS.md` |
