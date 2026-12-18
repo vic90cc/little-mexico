@@ -98,4 +98,36 @@ def test_preview_build_with_test_link_sets_reservation_live_flag(tmp_path):
     r = bn.load_reservation(res(tmp_path, payment_link="https://buy.stripe.com/test_SYN12345678"), preview=True)
     out = bn.build(bn.load_config(write(tmp_path), preview=True), True, tmp_path / "site", r)
     cfg = (out / "config.js").read_text(encoding="utf-8")
-    assert 'reservationUrl: "https://buy.stripe.com/test_SYN12345678", reservationLive: true' in cfg
+    assert 'reservationUrl: "https://buy.stripe.com/test_SYN12345678", reservationQa: true' in cfg
+    assert "reservationLive" not in cfg
+
+
+def test_qa_build_d038(tmp_path):
+    """Versión privada de QA: solo enlace TEST, formulario separado, banner, noindex y página de gracias."""
+    qa = json.loads((ROOT / "deploy/reservation.qa.json").read_text(encoding="utf-8"))
+    assert qa["payment_link"].startswith("https://buy.stripe.com/test_")
+    assert not any(w in k.lower() for k in qa for w in ("secret", "key", "token"))
+    r = bn.load_reservation_qa(ROOT / "deploy/reservation.qa.json")
+    out = bn.build(bn.load_config(write(tmp_path), preview=False), False, tmp_path / "qa", r, qa=True)
+    cfg = (out / "config.js").read_text(encoding="utf-8")
+    assert "reservationQa: true" in cfg and "reservationLive" not in cfg
+    assert 'formName: "beta-padres-qa"' in cfg
+    html = (out / "index.html").read_text(encoding="utf-8")
+    assert "QA PRIVADA" in html and 'name="beta-padres-qa"' in html
+    assert "Disallow: /" in (out / "robots.txt").read_text(encoding="utf-8")
+    assert "X-Robots-Tag: noindex, nofollow" in (out / "_headers").read_text(encoding="utf-8")
+    assert (out / "gracias.html").exists() and "connect-src 'self'" in (out / "gracias.html").read_text(encoding="utf-8")
+
+
+def test_qa_refuses_live_links(tmp_path):
+    p = tmp_path / "qa.json"
+    p.write_text(json.dumps({"payment_link": "https://buy.stripe.com/SYN12345678"}), encoding="utf-8")
+    with pytest.raises(SystemExit, match="modo TEST"):
+        bn.load_reservation_qa(p)
+
+
+def test_public_build_has_thanks_page_without_checkout(tmp_path):
+    out = bn.build(bn.load_config(write(tmp_path), preview=False), False, tmp_path / "pub")
+    assert "reservationUrl: null" in (out / "config.js").read_text(encoding="utf-8")
+    g = (out / "gracias.html").read_text(encoding="utf-8")
+    assert "no confirma pagos" in g and "stripe.com" not in g.lower().replace("stripe te", "")

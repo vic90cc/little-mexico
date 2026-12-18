@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Actualizado:** 2026-12-17 (landing desplegada en Netlify como sitio privado; corrección del formulario D-037; ver SESSION_CHECKPOINT.md) · **Fase:** 0 (validación comercial) · **Gate:** pendiente. Sin pagos ni datos reales, **no hay validación**.
+**Actualizado:** 2026-12-18 (reserva de US$5 integrada en una versión privada de QA con Stripe sandbox, D-038; ver SESSION_CHECKPOINT.md) · **Gate:** pendiente. Sin pagos ni datos reales, **no hay validación**.
 
 **Aprobado por el fundador:** ciudad piloto LA (D-003), formulario y reserva en modo prueba (D-010) y el **cambio a compras únicas por mundo y paquetes** (D-011, que reemplaza los precios de suscripción de D-009). Los precios v2 son hipótesis.
 
@@ -8,6 +8,7 @@
 
 | Área | Estado | Evidencia |
 |---|---|---|
+| **Reserva US$5 con Stripe Payment Link (D-038)** | 🟡 integrada y probada en **sandbox**: pago exitoso, rechazado y abandono ejecutados en el checkout real de Stripe; QA automatizada 105/105. Pendiente del fundador: nombre del producto, «After payment», reembolso de prueba. Checkout **apagado** en la landing pública (A5) | `docs/STRIPE_SANDBOX_QA.md`, `docs/evidence/stripe-sandbox/`, `dist/little-mexico-landing-QA-stripe-test.zip` |
 | **Landing en Netlify** (https://playlittlemexico.netlify.app, privada; responsable «playlittlemexico») | 🟡 desplegada por el fundador; error del formulario: causa raíz corregida (D-037). Falta desplegar el ZIP nuevo y confirmar el registro en el panel | `dist/little-mexico-landing-netlify.zip`, `docs/evidence/netlify-fix/` |
 | Medición del embudo sin rastreadores + resumen de registros | ✅ diseño y herramienta (2 pruebas) | `docs/FUNNEL_MEASUREMENT.md`, `tools/analytics/leads_summary.py` |
 | Pendientes legales y comerciales del lanzamiento público | ✅ identificados | `docs/LAUNCH_BLOCKERS.md` |
@@ -63,7 +64,8 @@ Salidas completas: `docs/evidence/test-runs/2026-12-17/` (índice en su README.m
 
 | Comando | Resultado |
 |---|---|
-| **`bash scripts/check.sh` (corrección Netlify, D-037)** | exit 0: **pytest 182**, **E2E 59/59**, reservas 10/10, dart 35; build final verificada **54/54**. Reporte: `docs/evidence/netlify-fix/REPORTE.md` |
+| **`bash scripts/check.sh` (Stripe sandbox, D-038, 2026-12-18)** | exit 0: **pytest 186**, **E2E 60/60**, reservas 10/10, dart 35; QA `verify_qa_build.js` **105/105**; pública `verify_netlify_build.js` **54/54** |
+| `bash scripts/check.sh` (corrección Netlify, D-037) | exit 0: **pytest 182**, **E2E 59/59**, reservas 10/10, dart 35; build final verificada **54/54**. Reporte: `docs/evidence/netlify-fix/REPORTE.md` |
 | `bash scripts/check.sh` (Final Commercial Readiness) | exit 0: **pytest 180 passed**, **E2E 57/57**, reservas 10/10, `dart analyze` sin hallazgos, **dart 35 passed**, kit LA14 armado. Salida: `docs/evidence/final-readiness/check_2026-12-17.log` |
 | `bash scripts/check.sh` (Prelaunch Readiness) | exit 0: **pytest 169 passed**, **E2E 56/56**, reservas modo test **10/10 flujos**, `dart analyze` sin hallazgos, **dart 35 passed**. Salida: `docs/evidence/prelaunch-readiness/check_2026-12-17.log` |
 | `bash scripts/check.sh` (tras LA14) | exit 0: **pytest 149 passed**, **E2E 49/49**, `dart analyze` sin hallazgos, **dart 35 passed**. Salida: `docs/evidence/la14/check_2026-12-17.log` |

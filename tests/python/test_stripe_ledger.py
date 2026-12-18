@@ -59,14 +59,14 @@ def _paid(i, email, live=True, ref="LA14-A-reel__en", created=1_000):
 def test_live_requires_allow_live_and_counts_only_independent_households_d034():
     evs = []
     for i in range(6):
-        evs += _paid(i, f"familia{i}@example.com")
-    evs += _paid(9, "familia0@example.com")                                     # duplicado del hogar 0
-    evs += _paid(10, "yo@example.com")                                          # el fundador (conocido)
+        evs += _paid(i, f"familia{i}@mail.com")
+    evs += _paid(9, "familia0@mail.com")                                     # duplicado del hogar 0
+    evs += _paid(10, "yo@mail.com")                                          # el fundador (conocido)
     evs += [{"id": "evt_R1", "type": "charge.refunded", "livemode": True, "created": 2_000,
              "data": {"object": {"payment_intent": "pi_L5", "amount_refunded": 500}}}]
     blocked = sl.Ledger()
     assert all(blocked.apply(e) == "rejected_live" for e in evs)
-    led = sl.Ledger(allow_live=True, known={sl.household_key("YO@example.com ")})
+    led = sl.Ledger(allow_live=True, known={sl.household_key("YO@mail.com ")})
     for e in evs:
         led.apply(e)
     s = led.summary(ad_spend_usd=28.0, now=1_000 + 5 * sl.DAY)
@@ -76,6 +76,11 @@ def test_live_requires_allow_live_and_counts_only_independent_households_d034():
     assert s["cac_por_hogar_usd"] == 5.6
     assert s["por_idioma"]["en"] >= 5 and s["por_anuncio_independientes"] == {"LA14-A-reel": 5}
     assert s["depositos_live_vigentes_usd"] == 35.0 and s["ingreso_reconocido_usd"] == 0.0
+    e = s["embudo_live"]   # D-038: bruto, reembolsos, comisiones estimadas, neto, CPA
+    assert e["pagos_confirmados"] == 8 and e["familias_unicas_que_pagaron"] == 5
+    assert e["ingreso_bruto_usd"] == 40.0 and e["reembolsado_usd"] == 5.0
+    assert e["comisiones_stripe_estimadas_usd"] == 3.56 and e["neto_estimado_usd"] == 31.44
+    assert s["cpa_por_pago_usd"] == 3.5
     assert "@" not in json.dumps(s)
 
 
@@ -103,3 +108,11 @@ def test_cli_merges_overlapping_exports_and_known_list(tmp_path, capsys):
     assert sl.main([str(FIX), str(FIX), "--known", str(known)]) == 0
     out = capsys.readouterr().out
     assert '"hogares_con_reserva_vigente": 2' in out and "@" not in out and '"conocido": 1' in out
+
+
+def test_live_qa_references_and_example_emails_are_test_d038():
+    led = sl.Ledger(allow_live=True)
+    for e in _paid(1, "qa-exitoso@example.com") + _paid(2, "real1@gmail.test.invalid", ref="QA-humo__es") + _paid(3, "familia@mail.com"):
+        led.apply(e)
+    c = led.summary()["clasificacion"]
+    assert c.get("prueba") == 2 and c.get("independiente") == 1

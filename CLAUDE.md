@@ -24,7 +24,7 @@ Little México (nombre de trabajo; marca pendiente) es un parque cultural mexica
 - **Prohibido hasta el GO:** construir el juego Flutter (`apps/mobile/` está en pausa), un backend, compras reales o cuentas de tienda. La lógica de compras se desarrolla solo como paquete Dart simulado.
 - **Gate GO (D-031):** ≥5 hogares independientes confirmados **por el procesador** y la aprobación del fundador permiten **solo un vertical slice**. Las reservas no son ingreso. Menos de 100 clics por prueba = INCONCLUSO, no STOP (business/VALIDATION_PLAN.md §0 y §4).
 - **Diseño y funcionalidades congelados** (Final Commercial Readiness): solo lo necesario para publicar, cobrar reservas con A5 y medir. No mundos, personajes, juegos ni Flutter.
-- **Cobros reales deshabilitados (D-028):** solo modo test; para activarlos hacen falta A5, revisión legal y fiscal, términos bilingües y pruebas satisfactorias.
+- **Cobros reales deshabilitados (D-028):** solo modo test (Payment Link de sandbox en la versión privada de QA, D-038; `docs/STRIPE_SANDBOX_QA.md`); para activarlos hacen falta A5, revisión legal y fiscal, términos bilingües y pruebas satisfactorias.
 
 ## Siempre requiere aprobación del fundador
 Gastar, publicar, contactar a personas, captar datos, cobrar, hacer push, desplegar, instalar herramientas globales o aceptar licencias. Ver `.claude/rules/approvals-and-budget.md` y la lista A1–A8 en VALIDATION_PLAN.md §6.
@@ -79,6 +79,8 @@ python3 tools/campaign/build_campaign.py [--check|--gate]  # LA14: campaign.json
 node tools/video/render.js                     # los 13 videos (A1, B1, A2, B2 + Reels LA14-A/B/C en bilingüe, ES y EN; D-030) → content/video/ (Playwright + ffmpeg)
 node tools/art/build_ad_stills.js              # imágenes fijas de anuncios → content/ads/ y og.png
 python3 tools/deploy/build_netlify.py --config private/site.config.json [--enable-reservation]  # build REAL (datos del responsable fuera de git; reserva solo con A5, D-036)
+python3 tools/deploy/build_netlify.py --config private/site.config.json --qa  # versión PRIVADA de QA: Stripe sandbox, formulario beta-padres-qa, noindex (D-038)
+node tools/review/verify_qa_build.js            # QA: CTA, términos, redirección a Stripe test, gracias.html, privacidad: 105 comprobaciones (D-038)
 node tools/review/verify_netlify_build.js       # verifica dist/netlify como sitio privado de Netlify: 54 comprobaciones (D-037)
 python3 tools/analytics/leads_summary.py private/netlify/beta-padres.csv --known private/known.txt  # registros agregados, sin correos
 python3 tools/review/build_review_zip.py        # dist/Little_Mexico_Prelaunch_Review_v2.zip (auditoría externa; escanea secretos y correos)

@@ -286,3 +286,21 @@ El brief del sprint pedía 3 a 5 años, pero el fundador confirmó **3 a 6** («
 - **Responsable visible:** «playlittlemexico». Los datos del responsable viven solo en `private/site.config.json`, fuera de git.
 - **Medición del embudo:** solo agregados de Meta, Netlify Forms y Stripe, sin píxel ni analítica (`docs/FUNNEL_MEASUREMENT.md`, `tools/analytics/leads_summary.py`). Netlify Analytics (de pago) no se usa sin aprobación.
 - **Pendientes de lanzamiento público:** `docs/LAUNCH_BLOCKERS.md`. Destaca la revisión legal del aviso con un responsable seudónimo.
+
+## D-038 · 2026-12-18 · Reserva de US$5 con Payment Link: QA en sandbox separada de producción
+- **CTA aprobado por el fundador:** «Reserve Early Access — $5» / «Reserva tu acceso anticipado — $5 USD». Los términos junto al CTA dicen: en desarrollo, sin fecha de lanzamiento, sin suscripción, cómo pedir el reembolso, solo 18+.
+- **QA y producción separadas:**
+  - `build_netlify.py --qa` solo acepta enlaces `test_` de `deploy/reservation.qa.json`, usa el formulario `beta-padres-qa`, muestra un banner de QA y es `noindex`;
+  - la build pública sigue **sin checkout** hasta A5;
+  - el enlace live solo entra con `--enable-reservation` (D-036);
+  - `app.js` rechaza en el navegador cualquier mezcla de enlace y modo.
+- **Confirmación:** `gracias.html` («After payment») **no confirma pagos**. La confirmación es el recibo de Stripe y la conciliación se hace en el Dashboard o con `stripe_ledger.py`. Sin backend ni webhooks en producción durante la validación.
+- **Métricas:**
+  - clic en el CTA = sesión de checkout creada en Stripe;
+  - `embudo_live` incluye bruto, reembolsos, comisiones estimadas, neto, familias únicas y CPA;
+  - son prueba (nunca cuentan): eventos test, correos `@example.com` o `.test`, y referencias `QA-` o `prueba`.
+- **Hallazgos en el sandbox real (2026-12-18):**
+  - el nombre del producto dice «ittle México…» (lo corrige el fundador);
+  - «After payment» todavía muestra la página de Stripe;
+  - Link pide teléfono (se recomienda apagarlo).
+- **GO/NO-GO:** NO-GO para la validación pagada hasta completar `docs/STRIPE_SANDBOX_QA.md` §8.

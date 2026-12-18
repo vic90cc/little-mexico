@@ -1,6 +1,6 @@
 # Verificación de la build de Netlify
 
-Fecha: 2026-12-17 · carpeta: `dist/netlify` · servidor local que imita un sitio PRIVADO de Netlify (exige cookie) + Netlify Forms
+Fecha: 2026-12-18 · carpeta: `dist/netlify` · servidor local que imita un sitio PRIVADO de Netlify (exige cookie) + Netlify Forms
 
 **Resultado: 54/54 comprobaciones OK**
 

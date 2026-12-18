@@ -1,0 +1,8 @@
+{
+  "_instrucciones": "Versión PRIVADA de QA (D-038). Solo Payment Links de Stripe en modo TEST (sandbox «Little Mexico QA»). Es una URL pública: nunca pongas claves aquí. El enlace live va en deploy/reservation.config.json y solo después de A5.",
+  "payment_link": "https://buy.stripe.com/test_4gM28s5GS0yA86Ta5O7ss00",
+  "product": "Little México – Early Access Reservation",
+  "amount_usd": 5,
+  "mode": "one_time",
+  "after_payment_redirect": "https://playlittlemexico.netlify.app/gracias.html"
+}

@@ -151,6 +151,7 @@
         <div class="success" id="success" role="status" hidden>
           <strong data-i18n="ok_h">¡Gracias!</strong>
           <span id="ok-p" data-i18n="ok_p">Modo demostración: este formulario todavía no envía ni guarda ningún dato.</span>
+          <a href="#reserva" id="ok-res" hidden></a>
         </div>
         <p class="err" id="send-err" role="alert" hidden data-i18n="e_send">No pudimos registrarte. Inténtalo de nuevo en unos minutos.</p>
       </form>
@@ -158,15 +159,17 @@
 
     <section id="reserva" class="reserve" aria-labelledby="res-h" hidden>
       <h2 id="res-h" data-i18n="res_h">Reserva de Familia Fundadora</h2>
+      <p class="honest" id="res-qa" role="note" hidden></p>
       <p class="sub"><span data-i18n="res_sub">Opcional y 100% reembolsable. La beta para padres sigue siendo gratuita.</span> <strong class="res-amount"></strong></p>
       <div class="card terms">
         <h3 data-i18n="res_terms_h">Términos de la reserva</h3>
         <ul>
           <li data-i18n="res_t1">Reservas un lugar prioritario en la beta de la app y tu voto para elegir el primer mundo de pago único que construiremos.</li>
-          <li data-i18n="res_t2">La app todavía no existe. La reserva no es la compra de ningún mundo ni un crédito para compras dentro de la app.</li>
+          <li data-i18n="res_t2">La app está en desarrollo y todavía no tiene fecha de lanzamiento. La reserva no es la compra de ningún mundo ni un crédito para compras dentro de la app, y no es una suscripción: es un solo pago.</li>
           <li data-i18n="res_t3">Reembolso total cuando lo pidas, sin preguntas, hasta el lanzamiento.</li>
           <li id="res-t4"></li>
-          <li data-i18n="res_t5">Solo personas adultas. El cobro lo procesa un tercero; nunca pedimos datos de menores.</li>
+          <li data-i18n="res_t5">Solo personas adultas. El cobro lo procesa Stripe; nunca vemos ni guardamos los datos de tu tarjeta y nunca pedimos datos de menores.</li>
+          <li id="res-t6"></li>
         </ul>
       </div>
       <label class="check"><input type="checkbox" id="res-accept"> <span data-i18n="res_accept">Tengo 18 años o más y acepto los términos de la reserva.</span></label>

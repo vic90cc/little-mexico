@@ -241,7 +241,7 @@ test('reserva en el sitio publicado (D-036): solo con build habilitada; texto ho
   await ctx.close();
   // Config equivalente a una build con Payment Link (aquí de modo test; el navegador no sale a Stripe).
   const cfg = fs.readFileSync(path.join(OUT, 'config.js'), 'utf8')
-    .replace('reservationUrl: null', 'reservationUrl: "https://buy.stripe.com/test_SYN12345678", reservationLive: true');
+    .replace('reservationUrl: null', 'reservationUrl: "https://buy.stripe.com/test_SYN12345678", reservationQa: true');
   configOverride = cfg;
   try {
     ({ ctx, page } = await open('?lang=en&msg=roots&offer=single&utm_campaign=lm_la14_A_raices&utm_content=LA14-A-reel'));
@@ -250,6 +250,7 @@ test('reserva en el sitio publicado (D-036): solo con build habilitada; texto ho
     assert.match(notyet, /optional, 100% refundable US\$5 reservation/);
     assert.doesNotMatch(notyet, /not charging/);
     assert.doesNotMatch(await page.textContent('#reserva'), /printable|lotería/i, 'los imprimibles no son incentivo (D-034)');
+    assert.equal(await page.isVisible('#res-qa'), true, 'la build QA avisa que es sandbox');
     let target = null;
     await page.route('https://buy.stripe.com/**', (r) => { target = r.request().url(); r.abort(); });
     await page.check('#res-accept');
@@ -265,6 +266,41 @@ test('reserva en el sitio publicado (D-036): solo con build habilitada; texto ho
   } finally {
     configOverride = null;
   }
+});
+
+test('D-038: CTA aprobado, términos y reembolso; guardas contra mezclar enlaces test y live', async () => {
+  const base0 = fs.readFileSync(path.join(OUT, 'config.js'), 'utf8');
+  const withRes = (s) => base0.replace('reservationUrl: null', s);
+  try {
+    configOverride = withRes('reservationUrl: "https://buy.stripe.com/test_SYN12345678", reservationQa: true');
+    let { ctx, page } = await open('?lang=en');
+    assert.equal((await page.textContent('#res-btn')).trim(), 'Reserve Early Access — $5');
+    const terms = await page.textContent('#reserva');
+    assert.match(terms, /in development and has no launch date/);
+    assert.match(terms, /not a subscription/);
+    assert.match(terms, /How to get a refund: email \S+@\S+ from the address you paid with/);
+    assert.match(terms, /18 or older/);
+    assert.doesNotMatch(terms, /\/month|per month|monthly/i);
+    await page.click('button[data-lang=es]');
+    assert.equal((await page.textContent('#res-btn')).trim(), 'Reserva tu acceso anticipado — $5 USD');
+    assert.match(await page.textContent('#reserva'), /Cómo pedir tu reembolso/);
+    // Sin aceptar 18+ y términos no se sale a Stripe.
+    let target = null;
+    await page.route('https://buy.stripe.com/**', (r) => { target = r.request().url(); r.abort(); });
+    await page.click('#res-btn').catch(() => {});
+    await page.waitForTimeout(200);
+    assert.equal(target, null); assert.equal(await page.isVisible('#res-err'), true);
+    await ctx.close();
+    // Mezclas prohibidas: enlace TEST marcado como live, enlace LIVE en build QA, dominio ajeno → reserva oculta.
+    for (const bad of ['reservationUrl: "https://buy.stripe.com/test_SYN12345678", reservationLive: true',
+                       'reservationUrl: "https://buy.stripe.com/SYN12345678", reservationQa: true',
+                       'reservationUrl: "https://evil.example.com/test_SYN12345678", reservationQa: true']) {
+      configOverride = withRes(bad);
+      ({ ctx, page } = await open('?lang=es'));
+      assert.equal(await page.isHidden('#reserva'), true, bad);
+      await ctx.close();
+    }
+  } finally { configOverride = null; }
 });
 
 

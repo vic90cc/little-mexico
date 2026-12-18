@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gracias · Little México</title>
+  <meta name="robots" content="noindex">
+  <!-- Página de agradecimiento tras el pago (After payment de Stripe, D-038). NO confirma pagos: la
+       confirmación es el recibo de Stripe y la conciliación se hace en el Dashboard de Stripe.
+       Sin analítica, sin píxeles, sin recursos de terceros; no lee ni muestra datos del pago. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; frame-src 'none'">
+  <link rel="icon" href="assets/art/web/brand.favicon-64-1ed44c06a4.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="mode-banner" id="qa-banner" role="note" hidden></div>
+  <div class="papel" aria-hidden="true"></div>
+  <header class="top">
+    <a class="brand" href="./" aria-label="Little México">
+      <img class="logo" src="assets/art/web/brand.logo.horizontal-400-c0ea92686f.webp" alt="Little México" width="200" height="50">
+    </a>
+    <span class="badge" data-t="badge">Concepto · en desarrollo</span>
+    <nav class="lang" aria-label="Idioma / Language">
+      <button type="button" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="reserve thanks" aria-labelledby="t-h">
+      <h1 id="t-h" data-t="h">¡Gracias por apoyar a Little México!</h1>
+      <p class="lead" data-t="p1">Gracias por participar desde el inicio en este proyecto para familias con peques de 3 a 5 años.</p>
+      <div class="card terms">
+        <h2 data-t="h_pay">Sobre tu pago</h2>
+        <ul>
+          <li data-t="pay1">Esta página no confirma pagos. Si completaste el pago, Stripe te envió un recibo por correo: ese recibo es la confirmación de tu reserva.</li>
+          <li data-t="pay2">Si no te llegó el recibo, revisa tu carpeta de spam o escríbenos.</li>
+        </ul>
+        <h2 data-t="h_dev">La app está en desarrollo</h2>
+        <ul>
+          <li data-t="dev1">Little México todavía no está disponible y no tiene fecha de lanzamiento. Te escribiremos solo sobre la beta para padres y el avance del proyecto.</li>
+          <li data-t="dev2">Tu reserva no es la compra de ningún mundo ni una suscripción: fue un solo pago de US$5.</li>
+        </ul>
+        <h2 data-t="h_ref">Reembolso</h2>
+        <ul>
+          <li data-t="ref1">Tu reserva es 100% reembolsable. Para pedir el reembolso, escribe a <a class="mail" href="mailto:playlittlemexico@gmail.com">playlittlemexico@gmail.com</a> desde el correo con el que pagaste.</li>
+          <li data-t="ref2">Lo devolvemos completo a tu tarjeta a través de Stripe; tu banco puede tardar de 5 a 10 días hábiles en reflejarlo.</li>
+        </ul>
+      </div>
+      <a class="btn primary" href="./" data-t="back">Volver a Little México</a>
+    </section>
+  </main>
+  <footer>
+    <p data-t="foot">© 2026 Little México · Nombre de trabajo · Concepto, no es un producto disponible.</p>
+  </footer>
+  <script src="config.js"></script>
+  <script src="gracias.js"></script>
+</body>
+</html>

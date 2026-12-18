@@ -10,7 +10,7 @@
 | 2 | Clics en el enlace | Meta Ads Manager | Igual | id del anuncio |
 | 3 | Visitas a la landing | **No se mide** (sin analítica). Se usan los clics del paso 2 como aproximación | — | — |
 | 4 | Registro en la beta | Netlify Forms (`beta-padres`) | Exportar el CSV → `private/netlify/` → `tools/analytics/leads_summary.py` | `utm_content` (id del anuncio), `lang` |
-| 5 | Reserva iniciada | Stripe (sesiones de checkout creadas y vencidas) | Exportar eventos → `stripe_ledger.py` | `client_reference_id = <anuncio>__<idioma>` |
+| 5 | Reserva iniciada = **clic en el CTA** (cada clic abre una sesión de checkout) | Stripe (sesiones creadas y vencidas) | Exportar eventos → `stripe_ledger.py` → `embudo_live.reservas_iniciadas_clics_en_cta` | `client_reference_id = <anuncio>__<idioma>` |
 | 6 | **Reserva pagada verificada** | Stripe (`checkout.session.completed` pagado) | `stripe_ledger.py --allow-live --known` | igual |
 | 7 | Reembolsos y duplicados | Stripe (`charge.refunded`) | igual | igual |
 
@@ -24,12 +24,14 @@
 - **Clic → reserva** = hogares con reserva ÷ clics.
 - **CAC por hogar** = gasto ÷ hogares independientes verificados.
 - **Tasa de reembolso** = reembolsos ÷ reservas pagadas.
+- **CPA** = gasto ÷ pagos confirmados (`cpa_por_pago_usd`). **CAC** = gasto ÷ familias únicas (`cac_por_hogar_usd`).
+- **Bruto / neto** (`embudo_live`): bruto = pagos live; neto = bruto − reembolsos − comisiones (ESTIMACIÓN 2.9 % + US$0.30; la cifra real está en Stripe → Balance). Son depósitos, no ingreso (D-038).
 - **Intención:** mundos elegidos (`por_worlds`) y `pay_pref` (singles = mundo individual, bundle = paquete), que miden interés por los módulos y paquetes de pago único.
 - **Decisión:** `decide()` en `business/analytics/analyze.py` (GO a vertical slice, PIVOT, INCONCLUSO o STOP).
 
 ## 3. Exclusiones (para no inflar la señal)
 - **Conocidos:** `private/known.txt` (familia, amistades, el fundador), con un correo o hash por línea, se usa en ambos scripts.
-- **Pruebas:** correos `@example.com`, `utm_content` que empieza con `prueba`, eventos de Stripe en modo test y simulaciones locales.
+- **Pruebas:** correos `@example.com`, `utm_content` o `client_reference_id` que empieza con `prueba` o `QA-`, eventos de Stripe en modo test (`livemode=false`), simulaciones locales y el formulario `beta-padres-qa`.
 - **Duplicados:** mismo correo, ya sea en el registro o en la reserva.
 
 ## 4. Rutina semanal (15 min, domingo)

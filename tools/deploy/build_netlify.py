@@ -4,6 +4,9 @@
   python3 tools/deploy/build_netlify.py            # exige deploy/site.config.json completo
   python3 tools/deploy/build_netlify.py --preview  # vista previa local con datos de ejemplo (NO publicar)
   python3 tools/deploy/build_netlify.py --config otra.json
+  python3 tools/deploy/build_netlify.py --config private/site.config.json --qa
+      # versión PRIVADA de QA (D-038): Payment Link de Stripe en modo TEST (deploy/reservation.qa.json),
+      # formulario separado «<form_name>-qa», banner de QA y noindex → dist/netlify-qa/ y su ZIP
 
 Salida: dist/netlify/ (arrastrar a Netlify Drop) y dist/little-mexico-landing-netlify.zip.
 No publica nada, no usa red y no toca apps/landing (que sigue en modo demo).
@@ -89,20 +92,42 @@ def load_reservation(path: pathlib.Path, preview: bool) -> dict:
         errs.append("payment_link inválido (debe ser https://buy.stripe.com/…)")
     if errs:
         raise SystemExit("Reserva NO habilitada:\n  - " + "\n  - ".join(errs))
-    return {"payment_link": link}
+    return {"payment_link": link, "kind": "test" if LINK_TEST.match(link) else "live"}
 
 
-def build(cfg: dict, preview: bool, out: pathlib.Path = OUT, reservation: dict | None = None) -> pathlib.Path:
+RES_QA = ROOT / "deploy/reservation.qa.json"
+
+
+def load_reservation_qa(path: pathlib.Path) -> dict:
+    """Versión privada de QA (D-038): SOLO acepta Payment Links de Stripe en modo test (sandbox)."""
+    r = json.loads(path.read_text(encoding="utf-8"))
+    link = r.get("payment_link", "").strip()
+    if not LINK_TEST.match(link):
+        raise SystemExit("QA: deploy/reservation.qa.json debe tener un Payment Link de modo TEST (https://buy.stripe.com/test_…); "
+                         "los enlaces live nunca van en la build de QA")
+    bad = [k for k in r if any(w in k.lower() for w in ("secret", "key", "token", "password"))]
+    if bad:
+        raise SystemExit(f"QA: campos no permitidos: {', '.join(bad)}")
+    return {"payment_link": link, "kind": "test"}
+
+
+def build(cfg: dict, preview: bool, out: pathlib.Path = OUT, reservation: dict | None = None, qa: bool = False) -> pathlib.Path:
     OUT = out
+    if qa:
+        assert reservation and reservation["kind"] == "test", "la build QA solo lleva un Payment Link de modo test"
+        cfg = {**cfg, "form_name": cfg["form_name"] + "-qa"}   # los registros de QA nunca se mezclan con los reales
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(SRC, OUT)
     js = lambda v: json.dumps(v, ensure_ascii=False)
-    res = (f"reservationUrl: {js(reservation['payment_link'])}, reservationLive: true" if reservation
-           else "reservationUrl: null")
+    # test → reservationQa (solo QA o vista previa); live → reservationLive (solo con A5). app.js rechaza mezclas.
+    res = ("reservationUrl: null" if not reservation else
+           f"reservationUrl: {js(reservation['payment_link'])}, "
+           + ("reservationQa: true" if reservation["kind"] == "test" else "reservationLive: true"))
     (OUT / "config.js").write_text(
         "// GENERADO por tools/deploy/build_netlify.py — modo live (Netlify Forms). "
-        + ("Reserva HABILITADA con --enable-reservation (D-036).\n" if reservation else "Reserva desactivada (requiere A5).\n")
+        + ("QA PRIVADA: Stripe en modo test, sin cobros reales (D-038).\n" if qa else
+           "Reserva HABILITADA con --enable-reservation (D-036).\n" if reservation else "Reserva desactivada (requiere A5).\n")
         + f"window.LM_CONFIG = {{ mode: \"live\", leadEndpoint: \"/\", formName: {js(cfg['form_name'])}, "
         f"controller: {js(cfg['controller'].strip())}, contactEmail: {js(cfg['contact_email'].strip())}, "
         f"privacyVersion: {js(cfg['privacy_version'])}, {res} }};\n", encoding="utf-8")
@@ -125,18 +150,28 @@ def build(cfg: dict, preview: bool, out: pathlib.Path = OUT, reservation: dict |
     html = html.replace("  <script src=\"config.js\"></script>", static_form + "  <script src=\"config.js\"></script>")
     if preview:
         html = html.replace('<body>', '<body>\n  <div style="background:#B3261E;color:#fff;text-align:center;padding:8px;font-weight:700">VISTA PREVIA CON DATOS DE EJEMPLO · NO PUBLICAR</div>', 1)
+    if qa:
+        html = html.replace('<body>', '<body>\n  <div style="background:#5B2A86;color:#fff;text-align:center;padding:8px;font-weight:700">QA PRIVADA · STRIPE SANDBOX · SIN COBROS REALES · NO ANUNCIAR</div>', 1)
     (OUT / "index.html").write_text(html, encoding="utf-8")
+    g = (OUT / "gracias.html").read_text(encoding="utf-8")
+    g, n = re.subn(r'<meta http-equiv="Content-Security-Policy" content="[^"]*">',
+                   f'<meta http-equiv="Content-Security-Policy" content="{CSP.replace(" frame-ancestors \'none\';", "")}">', g)
+    assert n == 1, "CSP no encontrada en gracias.html"
+    (OUT / "gracias.html").write_text(g, encoding="utf-8")
     (OUT / "_headers").write_text(
         "/*\n"
         f"  Content-Security-Policy: {CSP}\n"
         "  X-Content-Type-Options: nosniff\n"
         "  Referrer-Policy: strict-origin-when-cross-origin\n"
         "  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()\n"
-        "  X-Frame-Options: DENY\n", encoding="utf-8")
-    (OUT / "robots.txt").write_text("User-agent: *\nDisallow:\n", encoding="utf-8")
-    if out != DIST / "netlify":
+        "  X-Frame-Options: DENY\n"
+        + ("  X-Robots-Tag: noindex, nofollow\n" if qa else "")
+        + "/gracias.html\n  X-Robots-Tag: noindex\n", encoding="utf-8")
+    (OUT / "robots.txt").write_text("User-agent: *\nDisallow:" + (" /" if qa else "") + "\n", encoding="utf-8")
+    if out not in (DIST / "netlify", DIST / "netlify-qa"):
         return out
-    zipbase = DIST / ("little-mexico-landing-netlify" + ("-PREVIEW" if preview else ""))
+    zipbase = DIST / ("little-mexico-landing-QA-stripe-test" if qa else
+                      "little-mexico-landing-netlify" + ("-PREVIEW" if preview else ""))
     shutil.make_archive(str(zipbase), "zip", OUT)
     return zipbase.with_suffix(".zip")
 
@@ -149,12 +184,21 @@ def main() -> None:
     ap.add_argument("--enable-reservation", action="store_true",
                     help="incluye el Payment Link de deploy/reservation.config.json (A5; ver docs/RESERVATIONS_LIVE.md)")
     ap.add_argument("--reservation-config", default=str(RES_CFG))
+    ap.add_argument("--qa", action="store_true",
+                    help="versión PRIVADA de QA con Stripe en modo test (deploy/reservation.qa.json; D-038)")
     a = ap.parse_args()
+    if a.qa and (a.enable_reservation or a.preview):
+        raise SystemExit("--qa no se combina con --enable-reservation ni --preview")
     cfg = load_config(pathlib.Path(a.config), a.preview)
-    reservation = load_reservation(pathlib.Path(a.reservation_config), a.preview) if a.enable_reservation else None
-    out = pathlib.Path(a.out).resolve() if a.out else OUT
-    z = build(cfg, a.preview, out, reservation)
+    if a.qa:
+        reservation = load_reservation_qa(RES_QA)
+    else:
+        reservation = load_reservation(pathlib.Path(a.reservation_config), a.preview) if a.enable_reservation else None
+    out = pathlib.Path(a.out).resolve() if a.out else (DIST / "netlify-qa" if a.qa else OUT)
+    z = build(cfg, a.preview, out, reservation, qa=a.qa)
     print(f"Listo: {out}\nZIP:   {z}")
+    if a.qa:
+        print("AVISO: versión de QA con Stripe en modo test. Despliégala SOLO en un sitio privado; nunca la anuncies.")
     if a.preview:
         print("AVISO: vista previa con datos de ejemplo. No la publiques.")
 

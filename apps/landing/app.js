@@ -16,7 +16,13 @@
   var CAT = window.CATALOG;
   var EXP = window.EXPERIMENTS;
   // Reserva: en modo test con URL local; en live SOLO si la build se hizo con --enable-reservation (A5, D-036).
-  var RES_ON = !!CFG.reservationUrl && (TEST || CAT.reservation.enabled || (LIVE && CFG.reservationLive === true));
+  // Guardas contra enlaces equivocados (D-038): una build QA solo acepta Payment Links de Stripe en modo TEST
+  // y una build live solo acepta enlaces live. Cualquier mezcla deja la reserva oculta.
+  var RES_URL = CFG.reservationUrl || "";
+  var STRIPE_TEST_LINK = /^https:\/\/buy\.stripe\.com\/test_[A-Za-z0-9]{8,64}$/.test(RES_URL);
+  var STRIPE_LIVE_LINK = /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]{8,64}$/.test(RES_URL) && !STRIPE_TEST_LINK;
+  var QA = LIVE && CFG.reservationQa === true && STRIPE_TEST_LINK;
+  var RES_ON = !!RES_URL && (TEST || QA || (LIVE && CFG.reservationLive === true && STRIPE_LIVE_LINK));
   var MAX_WORLDS = 3;
 
   var I18N = {
@@ -122,13 +128,17 @@
       res_sub: "Opcional y 100% reembolsable. La beta para padres sigue siendo gratuita.",
       res_terms_h: "Términos de la reserva",
       res_t1: "Reservas un lugar prioritario en la beta de la app y tu voto para elegir el primer mundo de pago único que construiremos.",
-      res_t2: "La app todavía no existe. La reserva no es la compra de ningún mundo ni un crédito para compras dentro de la app.",
+      res_t2: "La app está en desarrollo y todavía no tiene fecha de lanzamiento. La reserva no es la compra de ningún mundo ni un crédito para compras dentro de la app, y no es una suscripción: es un solo pago.",
       res_t3: "Reembolso total cuando lo pidas, sin preguntas, hasta el lanzamiento.",
       res_t4: "Si no entregamos la beta en {d} días desde tu reserva, te devolvemos el dinero automáticamente.",
-      res_t5: "Solo personas adultas. El cobro lo procesa un tercero; nunca pedimos datos de menores.",
+      res_t5: "Solo personas adultas. El cobro lo procesa Stripe; nunca vemos ni guardamos los datos de tu tarjeta y nunca pedimos datos de menores.",
+      res_t6: "Cómo pedir tu reembolso: escribe a {e} desde el correo con el que pagaste. Lo devolvemos completo a tu tarjeta a través de Stripe; tu banco puede tardar de 5 a 10 días hábiles en reflejarlo.",
       res_accept: "Tengo 18 años o más y acepto los términos de la reserva.",
       e_res: "Acepta los términos para continuar.",
-      res_btn: "Reservar mi lugar · {p} reembolsables",
+      res_btn: "Reserva tu acceso anticipado — {p} USD",
+      res_qa: "QA · Stripe en modo de prueba (sandbox): no se cobra dinero real. Usa solo tarjetas de prueba.",
+      sticky_note_res: "App en desarrollo · reserva opcional y reembolsable",
+      ok_res_link: "¿Quieres asegurar tu lugar? Reserva tu acceso anticipado (opcional y reembolsable) ↓",
       res_btn_test: "Probar reserva · {p} (simulación, sin cobro)",
       res_ok_h: "¡Reserva recibida!",
       res_ok_p: "El procesador de pagos confirmó tu reserva. Recibirás su recibo por correo. Gracias por apoyar a Little México desde el inicio.",
@@ -259,13 +269,17 @@
       res_sub: "Optional and 100% refundable. The parent beta is still free.",
       res_terms_h: "Reservation terms",
       res_t1: "You reserve priority access to the app beta and a vote on the first one-time-purchase world we build.",
-      res_t2: "The app does not exist yet. The reservation is not a purchase of any world or a credit for in-app purchases.",
+      res_t2: "The app is in development and has no launch date yet. The reservation is not a purchase of any world or a credit for in-app purchases, and it is not a subscription: it is a single payment.",
       res_t3: "Full refund whenever you ask, no questions asked, until launch.",
       res_t4: "If we don't deliver the beta within {d} days of your reservation, we refund you automatically.",
-      res_t5: "Adults only. Payment is processed by a third party; we never ask for children's data.",
+      res_t5: "Adults only. Payment is processed by Stripe; we never see or store your card details and we never ask for children's data.",
+      res_t6: "How to get a refund: email {e} from the address you paid with. We refund the full amount to your card through Stripe; your bank may take 5 to 10 business days to show it.",
       res_accept: "I am 18 or older and accept the reservation terms.",
       e_res: "Please accept the terms to continue.",
-      res_btn: "Reserve my spot · {p} refundable",
+      res_btn: "Reserve Early Access — {p}",
+      res_qa: "QA · Stripe test mode (sandbox): no real money is charged. Use test cards only.",
+      sticky_note_res: "App in development · optional refundable reservation",
+      ok_res_link: "Want to secure your spot? Reserve early access (optional and refundable) ↓",
       res_btn_test: "Test reservation · {p} (simulation, no charge)",
       res_ok_h: "Reservation received!",
       res_ok_p: "The payment processor confirmed your reservation. You'll get its receipt by email. Thank you for supporting Little México from the start.",
@@ -452,12 +466,18 @@
       document.getElementById("mode-banner").textContent = t.live_broken;
     }
     var amount = "US$" + CAT.reservation.amount_usd;
+    var ctaAmount = "$" + CAT.reservation.amount_usd;  // CTA aprobado: «— $5 USD» (ES) y «— $5» (EN)
     document.querySelector(".res-amount").textContent = amount;
     document.getElementById("res-t4").textContent = fmt(t.res_t4, "d", CAT.reservation.refund_deadline_days);
-    document.getElementById("res-btn").textContent = fmt(TEST ? t.res_btn_test : t.res_btn, "p", amount);
+    document.getElementById("res-btn").textContent = TEST ? fmt(t.res_btn_test, "p", amount) : fmt(t.res_btn, "p", ctaAmount);
+    document.getElementById("res-t6").textContent = t.res_t6.replace("{e}", CFG.contactEmail || "playlittlemexico@gmail.com");
+    document.getElementById("res-qa").textContent = t.res_qa;
+    document.getElementById("ok-res").textContent = t.ok_res_link;
     if (RES_ON) {  // con reserva activa, la página no puede decir «no cobramos nada» (honestidad)
       document.querySelector("[data-i18n=notyet_3]").textContent = fmt(t.notyet_3_res, "p", amount);
       document.querySelector("[data-i18n=price_sub]").textContent = t.price_sub_res;
+      var sn = document.querySelector("[data-i18n=sticky_note]");
+      if (sn) sn.textContent = t.sticky_note_res;
     }
   }
 
@@ -568,6 +588,8 @@
   var reserve = document.getElementById("reserva");
   if (RES_ON) {
     reserve.hidden = false;
+    document.getElementById("res-qa").hidden = !QA;
+    document.getElementById("ok-res").hidden = false;  // tras registrarse: enlace a la reserva opcional
     var resErr = document.getElementById("res-err");
     document.getElementById("res-btn").addEventListener("click", function (ev) {
       ev.preventDefault();

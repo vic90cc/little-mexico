@@ -2,7 +2,7 @@
 
 > Léelo **primero** al iniciar cada sesión y actualízalo después de cada incremento relevante (D-021).
 
-**Última actualización:** 2026-12-17 · La landing está desplegada en Netlify (privada) por el fundador. Error del formulario: causa raíz corregida (D-037, `credentials: same-origin`). ZIP nuevo listo. Compuerta G1–G8 cerrada.
+**Última actualización:** 2026-12-18 · Reserva de US$5 (D-038) integrada en la versión privada de QA con el Payment Link de Stripe **sandbox** y probada en el checkout real (exitoso, rechazado, abandono). La landing pública sigue sin checkout. NO-GO para la validación pagada hasta completar `docs/STRIPE_SANDBOX_QA.md` §8.
 
 ## Fase actual
 **Fase 0 — Validación comercial.** El gate GO **no** se ha superado: no hay pagos ni datos reales. El juego Flutter sigue pausado (`apps/mobile/PAUSED.md`). No se desarrollan mundos nuevos.
@@ -22,6 +22,8 @@ Ninguna interrumpida. Se espera al fundador: `docs/OPERATIONS_GUIDE.md`, empezan
 - **Verificación:** `check.sh` con exit 0: pytest 180, E2E 57/57 y dart 35. Log: `docs/evidence/final-readiness/`.
 
 **Netlify:** https://playlittlemexico.netlify.app (privado). Responsable visible «playlittlemexico» (`private/site.config.json`, fuera de git). El fundador debe desplegar el ZIP nuevo y confirmar el registro en el panel; con eso se marcan G2 y G3. Si persiste un 401 con la protección activa, probar el sitio público (LAUNCH_GUIDE §5b).
+**Stripe (D-038):** el enlace de sandbox está en `deploy/reservation.qa.json`. El entorno de la sesión «little-mexico» permite los dominios de Stripe necesarios para el checkout. Pendiente del fundador: nombre del producto, «After payment», reembolso de prueba, cuenta live, A5.
+**Build QA:** `python3 tools/deploy/build_netlify.py --config private/site.config.json --qa && node tools/review/verify_qa_build.js`
 **Regenerar la build:** `python3 tools/deploy/build_netlify.py --config private/site.config.json && node tools/review/verify_netlify_build.js`
 
 **Al llegar el resumen de Stripe test:** compararlo con `docs/STRIPE_TEST_MODE.md` §3 y marcar G4 en `launch_gate` (con fecha y evidencia).

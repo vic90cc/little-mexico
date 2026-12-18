@@ -100,6 +100,9 @@ class Ledger:
             if rec.get("created") is None:
                 rec["created"] = obj.get("created", event.get("created"))
             details = obj.get("customer_details") or {}
+            _em = (details.get("email") or obj.get("customer_email") or "").strip().lower()
+            if _em.endswith("@example.com") or _em.endswith(".test"):
+                rec["test_email"] = True   # correos de prueba: nunca cuentan (D-038); no se guarda el correo
             rec["household"] = household_key(details.get("email") or obj.get("customer_email")) or rec["household"]
             rec["payment_intent"] = obj.get("payment_intent") or rec["payment_intent"]
             ref = (obj.get("metadata") or {}).get("utm_content") or obj.get("client_reference_id")
@@ -165,8 +168,9 @@ class Ledger:
             return "duplicado"
         if rec["household"] in self.known:
             return "conocido"
-        if rec["origin"] != "stripe_live":
-            return "prueba"
+        ref = str(rec.get("utm_content") or "")
+        if rec["origin"] != "stripe_live" or rec.get("test_email") or ref.startswith(("QA-", "prueba")):
+            return "prueba"   # modo test, simulación, correo de prueba o referencia QA-/prueba (D-038)
         return "independiente" if rec["household"] else "sin_correo"
 
     def deadlines(self, now: int | None = None) -> dict:
@@ -229,8 +233,25 @@ class Ledger:
             out["por_idioma"][lg] = out["por_idioma"].get(lg, 0) + 1
             if self.classify(sid) == "independiente":
                 out["por_anuncio_independientes"][k] = out["por_anuncio_independientes"].get(k, 0) + 1
+        # Embudo y dinero (D-038). Solo Stripe LIVE cuenta como comercial; test y simulaciones quedan fuera.
+        live = [r for r in recs if r.get("origin") == "stripe_live"]
+        live_charged = [r for r in live if r["status"] in ("paid", "refunded")]
+        gross = sum(r["amount"] for r in live_charged) / 100
+        refunded = sum(r["refunded"] for r in live_charged) / 100
+        fees = sum(0.029 * r["amount"] / 100 + 0.30 for r in live_charged)  # ESTIMACIÓN: tarifa EUA 2.9% + US$0.30; Stripe no devuelve la comisión al reembolsar
+        out["embudo_live"] = {
+            "reservas_iniciadas_clics_en_cta": len(live),   # cada clic en el CTA abre una sesión de checkout en Stripe
+            "pagos_confirmados": len(live_charged),
+            "familias_unicas_que_pagaron": independent,
+            "ingreso_bruto_usd": round(gross, 2),
+            "reembolsado_usd": round(refunded, 2),
+            "comisiones_stripe_estimadas_usd": round(fees, 2),
+            "neto_estimado_usd": round(gross - refunded - fees, 2),
+            "nota": "Bruto/neto de depósitos reembolsables, no ingreso reconocido. Comisiones = ESTIMACIÓN; la cifra real está en Stripe → Balance.",
+        }
         if ad_spend_usd is not None:
             out["cac_por_hogar_usd"] = round(ad_spend_usd / independent, 2) if independent else None
+            out["cpa_por_pago_usd"] = round(ad_spend_usd / len(live_charged), 2) if live_charged else None
         return out
 
 

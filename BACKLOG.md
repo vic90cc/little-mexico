@@ -61,7 +61,7 @@ Presupuesto de tiempo del fundador: 4 h/semana. Gasto acumulado: $0 de $5,000 MX
 | 9 | Aprobar **A3** y lanzar **LA14** (D-025): 3 conjuntos × $172 MXN, días 3–9, 6 anuncios | F | 60 | Checklist de `business/campaigns/la-14d/PLAN.md` §9 completo | ⛔ A3 · todo preparado (anuncios, Reels, calendario, CSV para Ads Manager) |
 | 9b | Corregir la incongruencia de edades entre anuncios y landing | F → C | 5 | Decisión del fundador | ✅ 3 a 6 años (D-027) |
 | 10 | Decidir **A5**: reserva reembolsable de US$5 (Stripe) | F | 30 | Payment Link probado en test; términos revisados | ⛔ A5 · parte C ✅ (D-028): confirmación por evento firmado, 10/10 flujos, cobros reales bloqueados en el build |
-| 10b | Correr Stripe **real en modo test** con tu cuenta (`docs/STRIPE_TEST_MODE.md` §3) y exportar los eventos para `stripe_ledger.py` | F | 30 | Pagado, fallido, cancelado y reembolsado vistos en el panel de Stripe y conciliados | ⏳ |
+| 10b | Stripe **sandbox** con el Payment Link real (D-038) | C+F | 30 | Pagado, fallido, cancelado y reembolsado | 🟡 C ✅ exitoso, rechazado y abandono ejecutados en el checkout real (`docs/STRIPE_SANDBOX_QA.md`) · F ⏳ reembolso, «After payment», nombre del producto |
 | 10c | Revisión legal y fiscal de la reserva y de los términos bilingües (`docs/RESERVATION_TERMS.md`, BORRADOR) | F | — | Términos aprobados por escrito | ⏳ (posible costo: pedir aprobación) |
 
 ## Sprint Final Commercial Readiness (2026-12-17): congelado salvo publicar, cobrar con A5 y medir
@@ -72,7 +72,7 @@ Presupuesto de tiempo del fundador: 4 h/semana. Gasto acumulado: $0 de $5,000 MX
 | FR-2 | `campaign.json` como fuente única, `CONFIG.md`, compuerta G1–G8 (D-035) | ✅ |
 | FR-3 | Kit ligero de Muse `MUSE_LA14_KIT.zip` | ✅ |
 | FR-4 | Build de Netlify: vista previa ✅; final ⏳ (faltan tus 3 datos) | 🟡 |
-| FR-5 | Prueba real de Stripe en modo test (guía lista) | ⏳ F |
+| FR-5 | Prueba real de Stripe en modo test | 🟡 D-038: C ✅ (3 flujos en sandbox) · F ⏳ reembolso y «After payment» |
 | FR-6 | Despliegue mínimo de reservas reales (D-036): diseñado y bloqueado sin A5 | ✅ C · ⛔ A5 |
 | FR-7 | Imprimibles fuera del incentivo (D-034) | ✅ |
 | FR-8 | Clasificación de reservas: prueba, conocidos, duplicados, reembolsos (D-034) | ✅ |
